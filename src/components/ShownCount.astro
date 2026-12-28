@@ -1,0 +1,27 @@
+---
+import type { ShownNumber } from '../lib/receipts/proof.ts';
+
+/**
+ * The one way a number is drawn (BR2.1, BR2.5): a link to its record, keyed
+ * for `verify:built`, named for screen readers (A13).
+ */
+interface Props {
+  number: ShownNumber;
+  /** Visible text; defaults to "<value> <label>". */
+  text?: string;
+}
+
+const { number, text } = Astro.props;
+const label = number.label ?? number.key;
+const visible = text ?? `${number.value} ${label}`;
+---
+
+<a
+  class="shown"
+  href={number.href}
+  data-shown={number.key}
+  data-testid="receipt-link"
+  aria-label={`${number.value} ${label}, source record`}
+>
+  {visible}
+</a>

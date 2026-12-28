@@ -1,0 +1,18 @@
+---
+import { COUNTED_ON_PREFIX } from '../lib/site/copy.ts';
+import type { CountedOnView } from '../lib/site/types.ts';
+
+/** "Counted from the record on <date>", linked to the export's commit (BR4.6). */
+interface Props {
+  counted: CountedOnView;
+}
+
+const { counted } = Astro.props;
+---
+
+<p class="counted-on">
+  {COUNTED_ON_PREFIX}{' '}
+  <a href={counted.href} data-testid="counted-on-link">
+    <time datetime={counted.date}>{counted.date}</time>
+  </a>
+</p>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype v7: loops of loops</title>
+<style>
+  :root { --bg:#0B0D10; --text:#E8EAED; --muted:#8A9099; --line:#5A6573; --signal:#5CF2C4; --human:#FFD166; --fail:#FF7A7A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+  .wrap { max-width:1240px; margin:0 auto; padding:28px 20px 48px; }
+  .proto { font:12px ui-monospace,monospace; color:var(--muted); border:1px solid #2a3038; display:inline-block; padding:2px 8px; border-radius:4px; }
+  h1 { font-size:clamp(26px,4vw,44px); line-height:1.1; margin:16px 0 6px; letter-spacing:-0.02em; }
+  h2 { font-size:18px; margin:34px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 14px; max-width:75ch; }
+  svg { width:100%; height:auto; display:block; }
+  text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .lbl { fill:var(--muted); font-size:11px; }
+  .lbl.hd { fill:var(--text); font-size:13px; letter-spacing:.08em; }
+  .arc { fill:none; stroke:var(--line); stroke-width:1.6; }
+  .arc.on { stroke:var(--signal); }
+  .arc.back.on { stroke:var(--fail); stroke-dasharray:3 3; }
+  .arc.back.changes.on { stroke:var(--human); stroke-dasharray:3 3; }
+  .dot { fill:#12161c; stroke:var(--line); stroke-width:1.4; }
+  .dot.on { fill:var(--signal); stroke:var(--signal); }
+  .dot.now { fill:#fff; stroke:#fff; filter:url(#glow); }
+  .dot.fail { fill:var(--fail); stroke:var(--fail); }
+  .laps { fill:var(--text); font-size:11px; }
+  .chain { stroke:var(--line); stroke-width:1.4; fill:none; }
+  .chain.on { stroke:var(--signal); }
+  .chain.skip { stroke-dasharray:4 4; }
+  .edge { stroke:#2a3038; stroke-width:1; fill:none; }
+  .edge.on { stroke:rgba(92,242,196,.3); }
+  .hedge { stroke:rgba(255,209,102,.12); stroke-width:1; fill:none; }
+  .hedge.on { stroke:rgba(255,209,102,.75); stroke-width:1.4; }
+  .pill { fill:#12161c; stroke:var(--signal); stroke-width:1.5; }
+  .pill.h { stroke:var(--human); }
+  .pill.h.on { fill:rgba(255,209,102,.15); filter:url(#glowh); }
+  .pulse { fill:#fff; filter:url(#glow); }
+  .bar { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+  .counter { font:14px ui-monospace,monospace; color:var(--signal); min-height:3em; white-space:pre-line; margin-top:6px; }
+  button { background:#12161c; color:var(--text); border:1px solid #3a4350; border-radius:6px; padding:6px 14px; font:13px ui-monospace,monospace; cursor:pointer; }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--signal); outline-offset:2px; }
+  input[type=range] { flex:1 1 300px; accent-color:var(--signal); }
+  .stats { display:flex; gap:28px; flex-wrap:wrap; margin-top:12px; font:13px ui-monospace,monospace; color:var(--muted); }
+  .stats b { display:block; font-size:28px; color:var(--text); font-weight:600; }
+  .legend { display:grid; grid-template-columns:minmax(300px,520px) 1fr; gap:28px; align-items:start; margin-top:8px; }
+  @media (max-width:800px) { .legend { grid-template-columns:1fr; } }
+  .zoom { border:1px solid #2a3038; border-radius:10px; padding:10px 12px 14px; }
+  .zcap { font:13px ui-monospace,monospace; color:var(--signal); min-height:2.8em; white-space:pre-line; }
+  .zl { fill:var(--text); font-size:13px; }
+  .zm { fill:var(--muted); font-size:11.5px; }
+  .keys { font-size:14.5px; color:var(--muted); }
+  .keys p { margin:0 0 12px; }
+  .keys b { color:var(--text); }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:50%; vertical-align:middle; margin-right:5px; }
+  .card { position:fixed; pointer-events:none; background:#0f1318; border:1px solid var(--signal); border-radius:8px; padding:10px 12px; font:13px ui-monospace,monospace; max-width:360px; opacity:0; transition:opacity .15s; }
+  .card b { color:var(--signal); }
+  .note { margin-top:24px; color:var(--muted); font-size:13px; max-width:80ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="proto">PROTOTYPE v7 · loops of loops, from this build's record</span>
+  <h1>I build in high-trust loops.</h1>
+  <p class="sub">Every step of this site is a loop: an agent does the work, a reviewer agent verifies it. If the check fails, the loop goes round again. When it passes, I review it and the next loop starts. The orchestrator runs the loops one after another.</p>
+
+  <svg id="g" viewBox="0 0 1200 600" aria-hidden="true">
+    <defs>
+      <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glowh" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <marker id="ar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5A6573"/></marker>
+    </defs>
+    <g id="E"></g><g id="N"></g><g id="P"></g>
+  </svg>
+  <div class="bar">
+    <button id="play">Pause</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Step through the build">
+  </div>
+  <div class="counter" id="counter"></div>
+  <div class="stats" id="stats"></div>
+
+  <h2>How to read one loop</h2>
+  <div class="legend">
+    <div class="zoom">
+      <svg id="z" viewBox="0 0 520 250" aria-label="One loop, zoomed in: the agent works, the reviewer verifies; a failed check goes back round, a passed check goes to Oskari and on to the next step">
+        <defs>
+          <marker id="zar" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8A9099"/></marker>
+        </defs>
+        <g id="ZE"></g><g id="ZN"></g><g id="ZP"></g>
+      </svg>
+      <div class="zcap" id="zcap"></div>
+    </div>
+    <div class="keys">
+      <p><b>One ring is one step</b> of building this site, like writing the requirements or the code. It has two points: <span class="sw" style="background:var(--signal)"></span><b>work</b> on the left, where an agent writes the draft or fixes it, and <b>verify</b> on the right, where a reviewer agent checks it.</p>
+      <p><b>Fails</b> <span class="sw" style="background:var(--fail)"></span>: the verify point turns red and the loop goes back round underneath, carrying what the reviewer found to the agent to fix. <b>Passes</b> <span class="sw" style="background:var(--signal)"></span>: the loop leaves the ring.</p>
+      <p><b>My review</b> <span class="sw" style="background:var(--human)"></span>: at the big steps the passed work comes to me. If I approve, it moves on to the next ring. If I ask for changes, it goes back round (gold dashes).</p>
+      <p><b>×3</b> inside a ring: it went round three times. <b>Dashed exit</b>: the record shows the fix but no second check before it moved on.</p>
+      <p>Replayed in record order, not real time.</p>
+    </div>
+  </div>
+  <p class="note">Prototype notes: each ring is a step with a review file in the record; each trip round is one review file; pass or fail is that review's verdict. Finding counts are a rough read of each review's table. Hover a ring for its laps.</p>
+</div>
+<div class="card" id="card"></div>
+<script>
+var steps = [{"key":"ideation/intent-capture","group":"IDEATION","name":"Intent Capture","passes":[{"verdict":"READY","n":1,"findings":3,"settled":0,"fixed":0,"via":"","agent":"aidlc-product-lead-agent","href":"ideation/intent-capture/reviews/review-01.md"}],"dev":false,"approval":"oskari","href":"ideation/intent-capture"},{"key":"ideation/rough-mockups","group":"IDEATION","name":"Rough Mockups","passes":[{"verdict":"READY","n":1,"findings":6,"settled":0,"fixed":6,"via":"fixed, then re-checked by the next review pass","agent":"aidlc-product-lead-agent","href":"ideation/rough-mockups/reviews/review-01.md"},{"verdict":"READY","n":2,"findings":7,"settled":2,"fixed":2,"via":"the review marks them resolved","agent":"aidlc-product-lead-agent","href":"ideation/rough-mockups/reviews/review-02.md"}],"dev":false,"approval":"oskari","href":"ideation/rough-mockups"},{"key":"inception/requirements-analysis","group":"INCEPTION","name":"Requirements Analysis","passes":[{"verdict":"READY","n":1,"findings":7,"settled":0,"fixed":7,"via":"fixed, then re-checked by the next review pass","agent":"aidlc-product-lead-agent","href":"inception/requirements-analysis/reviews/review-01.md"},{"verdict":"READY","n":2,"findings":9,"settled":7,"fixed":9,"via":"fixed, then re-checked by the next review pass","agent":"aidlc-product-lead-agent","href":"inception/requirements-analysis/reviews/review-02.md"},{"verdict":"READY","n":3,"findings":7,"settled":0,"fixed":7,"via":"the step diary records them fixed","agent":"aidlc-product-lead-agent","href":"inception/requirements-analysis/reviews/review-03.md"}],"dev":false,"approval":"oskari","href":"inception/requirements-analysis"},{"key":"inception/refined-mockups","group":"INCEPTION","name":"Refined Mockups","passes":[{"verdict":"READY","n":1,"findings":7,"settled":0,"fixed":7,"via":"fixed, then re-checked by the next review pass","agent":"aidlc-product-lead-agent","href":"inception/refined-mockups/reviews/review-01.md"},{"verdict":"READY","n":2,"findings":9,"settled":7,"fixed":9,"via":"fixed, then re-checked by the next review pass","agent":"aidlc-product-lead-agent","href":"inception/refined-mockups/reviews/review-02.md"},{"verdict":"NOT-READY","n":3,"findings":14,"settled":0,"fixed":14,"via":"fixed, then re-checked by the next review pass","agent":"aidlc-product-lead-agent","href":"inception/refined-mockups/reviews/review-03.md"},{"verdict":"NOT-READY","n":4,"findings":10,"settled":0,"fixed":10,"via":"the step diary records them fixed","agent":"aidlc-product-lead-agent","href":"inception/refined-mockups/reviews/review-04.md"}],"dev":false,"approval":"waiting","href":"inception/refined-mockups"},{"key":"inception/domain-design","group":"INCEPTION","name":"Domain Design","passes":[{"verdict":"READY","n":1,"findings":5,"settled":0,"fixed":5,"via":"fixed, then re-checked by the next review pass","agent":"aidlc-architecture-reviewer-agent","href":"inception/domain-design/reviews/review-01.md"},{"verdict":"READY","n":2,"findings":6,"settled":5,"fixed":5,"via":"the review marks them resolved","agent":"aidlc-architecture-reviewer-agent","href":"inception/domain-design/reviews/review-02.md"}],"dev":false,"approval":"reopened","href":"inception/domain-design"},{"key":"inception/units-generation","group":"INCEPTION","name":"Units Generation","passes":[{"verdict":"READY","n":1,"findings":5,"settled":0,"fixed":5,"via":"fixed, then re-checked by the next review pass","agent":"aidlc-architecture-reviewer-agent","href":"inception/units-generation/reviews/review-01.md"},{"verdict":"READY","n":2,"findings":7,"settled":5,"fixed":5,"via":"the review marks them resolved","agent":"aidlc-architecture-reviewer-agent","href":"inception/units-generation/reviews/review-02.md"}],"dev":false,"approval":"reopened","href":"inception/units-generation"},{"key":"construction/u1-skeleton/functional-design","group":"U1 SKELETON","name":"Functional Design","passes":[{"verdict":"READY","n":1,"findings":8,"settled":0,"fixed":8,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u1-skeleton/functional-design/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u1-skeleton/functional-design"},{"key":"construction/u1-skeleton/nfr-requirements","group":"U1 SKELETON","name":"NFR Requirements","passes":[{"verdict":"READY","n":1,"findings":10,"settled":0,"fixed":10,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u1-skeleton/nfr-requirements/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u1-skeleton/nfr-requirements"},{"key":"construction/u1-skeleton/nfr-design","group":"U1 SKELETON","name":"NFR Design","passes":[{"verdict":"READY","n":1,"findings":8,"settled":0,"fixed":8,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u1-skeleton/nfr-design/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u1-skeleton/nfr-design"},{"key":"construction/u1-skeleton/infrastructure-design","group":"U1 SKELETON","name":"Infrastructure Design","passes":[{"verdict":"READY","n":1,"findings":8,"settled":0,"fixed":8,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u1-skeleton/infrastructure-design/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u1-skeleton/infrastructure-design"},{"key":"construction/u1-skeleton/code-generation","group":"U1 SKELETON","name":"Code Generation","passes":[{"verdict":"READY","n":1,"findings":4,"settled":0,"fixed":0,"via":"","agent":"aidlc-architecture-reviewer-agent","href":"construction/u1-skeleton/code-generation/reviews/review-01.md"}],"dev":true,"approval":"auto","href":"construction/u1-skeleton/code-generation"},{"key":"construction/u2-brand-data/functional-design","group":"U2 BRAND DATA","name":"Functional Design","passes":[{"verdict":"READY","n":1,"findings":6,"settled":0,"fixed":6,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u2-brand-data/functional-design/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u2-brand-data/functional-design"},{"key":"construction/u2-brand-data/nfr-requirements","group":"U2 BRAND DATA","name":"NFR Requirements","passes":[{"verdict":"READY","n":1,"findings":7,"settled":0,"fixed":7,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u2-brand-data/nfr-requirements/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u2-brand-data/nfr-requirements"},{"key":"construction/u2-brand-data/nfr-design","group":"U2 BRAND DATA","name":"NFR Design","passes":[{"verdict":"READY","n":1,"findings":9,"settled":0,"fixed":9,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u2-brand-data/nfr-design/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u2-brand-data/nfr-design"},{"key":"construction/u2-brand-data/infrastructure-design","group":"U2 BRAND DATA","name":"Infrastructure Design","passes":[{"verdict":"READY","n":1,"findings":4,"settled":0,"fixed":4,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u2-brand-data/infrastructure-design/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u2-brand-data/infrastructure-design"},{"key":"construction/u2-brand-data/code-generation","group":"U2 BRAND DATA","name":"Code Generation","passes":[{"verdict":"READY","n":1,"findings":5,"settled":0,"fixed":0,"via":"","agent":"aidlc-architecture-reviewer-agent","href":"construction/u2-brand-data/code-generation/reviews/review-01.md"}],"dev":true,"approval":"auto","href":"construction/u2-brand-data/code-generation"},{"key":"construction/u3-receipts/functional-design","group":"U3 RECEIPTS","name":"Functional Design","passes":[{"verdict":"NOT-READY","n":1,"findings":11,"settled":0,"fixed":11,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u3-receipts/functional-design/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u3-receipts/functional-design"},{"key":"construction/u3-receipts/nfr-requirements","group":"U3 RECEIPTS","name":"NFR Requirements","passes":[{"verdict":"READY","n":1,"findings":9,"settled":0,"fixed":9,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u3-receipts/nfr-requirements/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u3-receipts/nfr-requirements"},{"key":"construction/u3-receipts/nfr-design","group":"U3 RECEIPTS","name":"NFR Design","passes":[{"verdict":"READY","n":1,"findings":9,"settled":0,"fixed":9,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u3-receipts/nfr-design/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u3-receipts/nfr-design"},{"key":"construction/u3-receipts/infrastructure-design","group":"U3 RECEIPTS","name":"Infrastructure Design","passes":[{"verdict":"NOT-READY","n":1,"findings":5,"settled":0,"fixed":5,"via":"the step diary records them fixed","agent":"aidlc-architecture-reviewer-agent","href":"construction/u3-receipts/infrastructure-design/reviews/review-01.md"}],"dev":false,"approval":"auto","href":"construction/u3-receipts/infrastructure-design"}];
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+function plural(n,w){return n+' '+w+(n===1?'':'s');}
+function short(a){return a.replace('aidlc-','').replace('-agent','');}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- laps per step, from the record ----------
+// each pass: work, then verify. Fail (NOT-READY): back round to fix. Pass with a later pass: Oskari sent it back with changes.
+steps.forEach(function(s){
+  s.laps=s.passes.map(function(p,k){
+    var last=k===s.passes.length-1, fail=p.verdict==='NOT-READY';
+    var prev=k?s.passes[k-1]:null;
+    var work=k===0?'agent writes the draft':(prev.verdict==='NOT-READY'?'agent fixes the '+plural(prev.findings,'finding'):'agent reworks it with Oskari\'s changes');
+    var after = fail ? (last ? (s.approval==='waiting'?'rework':'fixed-unchecked') : 'back') : (last ? 'exit' : 'changes');
+    return {p:p,k:k,fail:fail,work:work,after:after};
+  });
+});
+
+// ---------- main graph ----------
+var E=document.getElementById('E'), Nn=document.getElementById('N'), Pp=document.getElementById('P');
+var O={x:430,y:50}, H={x:870,y:50};
+el('rect',{x:O.x-120,y:O.y-22,width:240,height:44,rx:22,class:'pill'},Nn);
+el('text',{x:O.x,y:O.y+5,'text-anchor':'middle',class:'lbl hd'},Nn).textContent='ORCHESTRATOR';
+var hp=el('rect',{x:H.x-110,y:H.y-22,width:220,height:44,rx:22,class:'pill h'},Nn);
+var ht=el('text',{x:H.x,y:H.y+5,'text-anchor':'middle',class:'lbl hd'},Nn); ht.textContent='OSKARI · REVIEWS'; ht.setAttribute('fill','#FFD166');
+var perRow=Math.ceil(steps.length/2), RR=30, x0=80, dx=(1200-2*x0)/(perRow-1);
+var pos=steps.map(function(s,i){var row=i<perRow?0:1, j=row?i-perRow:i; return {x:row?1200-x0-j*dx:x0+j*dx, y:row?430:230, dir:row?-1:1};});
+var gs=null;
+steps.forEach(function(s,i){ if(s.group!==gs){gs=s.group; el('text',{x:pos[i].x-RR,y:pos[i].y+RR+46,class:'lbl'},Nn).textContent=s.group;}});
+function wPt(p){return {x:p.x-p.dir*RR,y:p.y};}
+function vPt(p){return {x:p.x+p.dir*RR,y:p.y};}
+function topA(p,f){return p.dir>0?Math.PI+f*Math.PI:-f*Math.PI;}
+function botA(p,f){return p.dir>0?f*Math.PI:Math.PI-f*Math.PI;}
+var chain=[];
+for(var i=0;i<steps.length-1;i++){var a=pos[i],b=pos[i+1],v=vPt(a),w=wPt(b),d;
+  if(a.y===b.y) d='M'+v.x+','+v.y+' L'+(w.x-a.dir*4)+','+w.y;
+  else d='M'+v.x+','+v.y+' C'+(v.x+110)+','+v.y+' '+(w.x+110)+','+w.y+' '+(w.x+4)+','+w.y;
+  chain.push(el('path',{d:d,class:'chain','marker-end':'url(#ar)'},E));}
+var dE=steps.map(function(s,i){var p=pos[i];return el('path',{d:'M'+O.x+','+(O.y+22)+' C'+O.x+','+((O.y+p.y)/2)+' '+p.x+','+(p.y-RR-60)+' '+p.x+','+(p.y-RR-3),class:'edge'},E);});
+var hE=steps.map(function(s,i){if(s.approval==='auto')return null;var v=vPt(pos[i]);return el('path',{d:'M'+v.x+','+v.y+' C'+(v.x+20)+','+(v.y-90)+' '+H.x+','+(H.y+120)+' '+H.x+','+(H.y+22),class:'hedge'},E);});
+var R_=steps.map(function(s,i){var p=pos[i],w=wPt(p),v=vPt(p),sw=p.dir>0?1:0;
+  var top=el('path',{d:'M'+w.x+','+w.y+' A'+RR+','+RR+' 0 0 '+sw+' '+v.x+','+v.y,class:'arc'},Nn);
+  var bot=el('path',{d:'M'+v.x+','+v.y+' A'+RR+','+RR+' 0 0 '+sw+' '+w.x+','+w.y,class:'arc back'},Nn);
+  var wd=el('circle',{cx:w.x,cy:w.y,r:5,class:'dot'},Nn), vd=el('circle',{cx:v.x,cy:v.y,r:5,class:'dot'},Nn);
+  var nm=el('text',{x:p.x,y:p.y+RR+20,'text-anchor':'middle',class:'lbl'},Nn); nm.textContent=s.name.length>16?s.name.slice(0,15)+'…':s.name;
+  var lp=el('text',{x:p.x,y:p.y+4,'text-anchor':'middle',class:'laps'},Nn);
+  var hit=el('circle',{cx:p.x,cy:p.y,r:RR+6,fill:'transparent'},Nn); hit.style.cursor='pointer';
+  hit.addEventListener('mouseenter',function(ev){show(i,ev);}); hit.addEventListener('mousemove',mv); hit.addEventListener('mouseleave',hide);
+  return {top:top,bot:bot,wd:wd,vd:vd,lp:lp};});
+
+// timeline
+var D={work:0.9,verify:0.7,back:0.8,exit:0.8};
+var seg=[], tt=0.8;
+steps.forEach(function(s,i){s.t0=tt; s.laps.forEach(function(l){
+  seg.push({i:i,l:l,kind:'work',t0:tt,t1:tt+D.work}); tt+=D.work;
+  seg.push({i:i,l:l,kind:'verify',t0:tt,t1:tt+D.verify}); tt+=D.verify;
+  if(l.after==='back'||l.after==='changes'){seg.push({i:i,l:l,kind:'back',t0:tt,t1:tt+D.back}); tt+=D.back;}
+  else if(l.after==='fixed-unchecked'){seg.push({i:i,l:l,kind:'fixonly',t0:tt,t1:tt+D.back}); tt+=D.back; seg.push({i:i,l:l,kind:'exit',t0:tt,t1:tt+D.exit}); tt+=D.exit;}
+  else if(l.after==='exit'){seg.push({i:i,l:l,kind:'exit',t0:tt,t1:tt+D.exit}); tt+=D.exit;}
+  else {seg.push({i:i,l:l,kind:'rework',t0:tt,t1:tt+D.back}); tt+=D.back;}
+}); s.t1=tt;});
+var T=tt, HOLD=3, t=reduce?T:0, playing=!reduce, last=null;
+var pulse=el('circle',{r:4,class:'pulse',opacity:0},Pp), gp=el('circle',{r:4,class:'pulse',opacity:0,style:'fill:#FFD166'},Pp);
+var counter=document.getElementById('counter'), scrub=document.getElementById('scrub'), btn=document.getElementById('play');
+function at(p,a){return {x:p.x+RR*Math.cos(a),y:p.y+RR*Math.sin(a)};}
+function put(c,q){c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('opacity',1);}
+function render(){
+  pulse.setAttribute('opacity',0); gp.setAttribute('opacity',0); hp.classList.remove('on');
+  var g=null; for(var n=0;n<seg.length;n++){if(t>=seg[n].t0&&t<seg[n].t1){g=seg[n];break;}}
+  steps.forEach(function(s,i){var r=R_[i], done=t>=s.t1, started=t>=s.t0;
+    var lapsDone=s.laps.filter(function(l){var e=seg.filter(function(x){return x.l===l;}); return t>=e[e.length-1].t1;}).length;
+    var shown=Math.min(s.laps.length, lapsDone+(started&&!done?1:0));
+    r.lp.textContent = shown>1 ? '×'+shown : '';
+    r.wd.setAttribute('class','dot'+(started?' on':''));
+    r.vd.setAttribute('class','dot'+(done?' on':''));
+    r.top.setAttribute('class','arc'+(done?' on':''));
+    var anyBack=s.laps.some(function(l){return l.after==='back'||l.after==='changes';});
+    var lastBack=null; s.laps.forEach(function(l){if((l.after==='back'||l.after==='changes')&&lapsDone>l.k) lastBack=l;});
+    r.bot.setAttribute('class','arc back'+(lastBack?' on'+(lastBack.after==='changes'?' changes':''):''));
+    dE[i].setAttribute('class','edge'+(started?' on':''));
+    if(hE[i]) hE[i].setAttribute('class','hedge'+(done&&s.approval==='oskari'?' on':''));
+    if(i<chain.length){var lastL=s.laps[s.laps.length-1]; chain[i].setAttribute('class','chain'+(done?' on':'')+(lastL.after==='fixed-unchecked'?' skip':''));}
+  });
+  if(g){var s=steps[g.i], p=pos[g.i], r=R_[g.i], l=g.l, f=(t-g.t0)/(g.t1-g.t0), head='> '+s.group+' · '+s.name+'  (lap '+(l.k+1)+')\n  ';
+    if(g.kind==='work'){put(pulse,at(p,topA(p,f))); r.wd.setAttribute('class','dot now'); counter.textContent=head+'work · '+l.work;}
+    else if(g.kind==='verify'){put(pulse,vPt(p));
+      if(f<0.45){r.vd.setAttribute('class','dot now'); counter.textContent=head+'verify · reviewer '+short(l.p.agent)+' checks it';}
+      else if(l.fail){r.vd.setAttribute('class','dot fail'); counter.textContent=head+'verify · fails · '+plural(l.p.findings,'finding');}
+      else {r.vd.setAttribute('class','dot on'); counter.textContent=head+'verify · passes'+(l.p.findings?' · '+plural(l.p.findings,'small note')+' to tidy':'');}}
+    else if(g.kind==='back'){put(pulse,at(p,botA(p,f))); r.bot.setAttribute('class','arc back on'+(l.after==='changes'?' changes':''));
+      if(l.after==='changes'){r.vd.setAttribute('class','dot on'); hp.classList.add('on'); counter.textContent=head+'passed · Oskari asks for changes · back round';}
+      else {r.vd.setAttribute('class','dot fail'); counter.textContent=head+'back round · the findings go to the agent to fix';}}
+    else if(g.kind==='fixonly'){put(pulse,at(p,botA(p,f))); r.vd.setAttribute('class','dot fail'); r.bot.setAttribute('class','arc back on'); counter.textContent=head+'back round · agent fixes the '+plural(l.p.findings,'finding')+' · the record shows no second check';}
+    else if(g.kind==='rework'){put(pulse,at(p,botA(p,f))); r.vd.setAttribute('class','dot fail'); r.bot.setAttribute('class','arc back on'); hp.classList.add('on'); counter.textContent=head+'back round · being reworked now, then checked again';}
+    else if(g.kind==='exit'){var v=vPt(p);
+      if(s.approval==='oskari'&&hE[g.i]){var q=hE[g.i].getPointAtLength(hE[g.i].getTotalLength()*f); put(gp,q); hp.classList.add('on'); counter.textContent=head+'passed · Oskari reviews it and approves · on to the next loop';}
+      else if(s.approval==='reopened'){counter.textContent=head+'passed · approved earlier, reopened after Oskari changed the site\'s direction';}
+      else {counter.textContent=head+'passed · on to the next loop (Oskari set these steps to continue on their own)';}
+      if(g.i<chain.length){var c=chain[g.i]; put(pulse,c.getPointAtLength(c.getTotalLength()*f));} else put(pulse,v);}
+  } else counter.textContent = t>=T ? '> '+steps.length+' loops · every step verified before it moved on' : '> starting';
+  scrub.value=Math.round(t/T*1000);
+}
+function tick(ts){if(last!==null&&playing){t+=(ts-last)/1000; if(t>T+HOLD)t=0;} last=ts; render(); requestAnimationFrame(tick);}
+btn.onclick=function(){playing=!playing; btn.textContent=playing?'Pause':'Play';};
+if(!playing) btn.textContent='Play';
+scrub.oninput=function(e){t=e.target.value/1000*T; playing=false; btn.textContent='Play'; render();};
+var tp=steps.reduce(function(a,s){return a+s.passes.length;},0), tf=steps.reduce(function(a,s){return a+s.passes.reduce(function(b,p){return b+p.findings;},0);},0);
+var fails=steps.reduce(function(a,s){return a+s.passes.filter(function(p){return p.verdict==='NOT-READY';}).length;},0);
+var osk=steps.filter(function(s){return s.approval==='oskari';}).length;
+document.getElementById('stats').innerHTML='<div><b>'+steps.length+'</b>loops</div><div><b>'+tp+'</b>checks by reviewer agents</div><div><b>'+fails+'</b>checks failed and sent back</div><div><b>~'+tf+'</b>findings fixed</div><div><b>'+osk+'</b>steps reviewed and approved by Oskari</div>';
+var card=document.getElementById('card');
+function show(i,ev){var s=steps[i]; card.innerHTML='<b>'+s.group+' · '+s.name+'</b><br>'+s.laps.map(function(l){return 'lap '+(l.k+1)+': '+(l.fail?'failed':'passed')+' · '+plural(l.p.findings,'finding')+' · '+short(l.p.agent);}).join('<br>'); card.style.opacity=1; mv(ev);}
+function mv(ev){card.style.left=Math.min(ev.clientX+14,innerWidth-380)+'px'; card.style.top=(ev.clientY+14)+'px';}
+function hide(){card.style.opacity=0;}
+requestAnimationFrame(tick);
+
+// ---------- zoomed-in loop for the legend ----------
+(function(){
+  var ZE=document.getElementById('ZE'), ZN=document.getElementById('ZN'), ZP=document.getElementById('ZP'), cap=document.getElementById('zcap');
+  var c={x:180,y:120}, R=70, w={x:c.x-R,y:c.y}, v={x:c.x+R,y:c.y};
+  var top=el('path',{d:'M'+w.x+','+w.y+' A'+R+','+R+' 0 0 1 '+v.x+','+v.y,class:'arc','marker-end':'url(#zar)'},ZE);
+  var bot=el('path',{d:'M'+v.x+','+v.y+' A'+R+','+R+' 0 0 1 '+w.x+','+w.y,class:'arc back','marker-end':'url(#zar)'},ZE);
+  var ex=el('path',{d:'M'+(v.x+8)+','+v.y+' L'+(v.x+118)+','+v.y,class:'arc','marker-end':'url(#zar)'},ZE);
+  var gate=el('rect',{x:v.x+122,y:v.y-16,width:120,height:32,rx:16,class:'pill h'},ZN);
+  var gt=el('text',{x:v.x+182,y:v.y+4,'text-anchor':'middle',class:'zm'},ZN); gt.textContent='Oskari reviews'; gt.setAttribute('fill','#FFD166');
+  el('text',{x:v.x+182,y:v.y+36,'text-anchor':'middle',class:'zm'},ZN).textContent='then the next loop';
+  var wd=el('circle',{cx:w.x,cy:w.y,r:8,class:'dot'},ZN), vd=el('circle',{cx:v.x,cy:v.y,r:8,class:'dot'},ZN);
+  el('text',{x:w.x-14,y:w.y-14,'text-anchor':'end',class:'zl'},ZN).textContent='1 work';
+  el('text',{x:w.x-14,y:w.y+4,'text-anchor':'end',class:'zm'},ZN).textContent='agent writes';
+  el('text',{x:w.x-14,y:w.y+19,'text-anchor':'end',class:'zm'},ZN).textContent='or fixes';
+  el('text',{x:v.x+14,y:v.y-28,class:'zl'},ZN).textContent='2 verify';
+  el('text',{x:v.x+14,y:v.y-13,class:'zm'},ZN).textContent='reviewer agent';
+  el('text',{x:c.x,y:c.y-R-12,'text-anchor':'middle',class:'zm'},ZN).textContent='the work goes to the reviewer';
+  var bl=el('text',{x:c.x,y:c.y+R+22,'text-anchor':'middle',class:'zm'},ZN); bl.textContent='fails → back round with the findings';
+  el('text',{x:v.x+62,y:v.y+20,'text-anchor':'middle',class:'zm'},ZN).textContent='passes';
+  var pu=el('circle',{r:5,class:'pulse',opacity:0},ZP);
+  var Z=[{k:'work',d:1.4,c:'1 work · the agent writes the draft'},{k:'verify-fail',d:1.3,c:'2 verify · the reviewer finds 3 problems · fails'},{k:'back',d:1.3,c:'fails → back round: the findings go to the agent'},{k:'work',d:1.4,c:'1 work · the agent fixes the 3 problems'},{k:'verify-pass',d:1.3,c:'2 verify · the reviewer checks again · passes'},{k:'exit',d:1.4,c:'passes → Oskari reviews it → the next loop starts'},{k:'hold',d:1.2,c:'passes → Oskari reviews it → the next loop starts'}];
+  var ZT=Z.reduce(function(a,z){return a+z.d;},0), zt=0, zl=null;
+  function zr(){var acc=0,z=Z[0],f=0; for(var n=0;n<Z.length;n++){if(zt<acc+Z[n].d){z=Z[n];f=(zt-acc)/Z[n].d;break;} acc+=Z[n].d;}
+    wd.setAttribute('class','dot on'); vd.setAttribute('class','dot'); top.setAttribute('class','arc'); bot.setAttribute('class','arc back'); ex.setAttribute('class','arc'); gate.setAttribute('class','pill h'); pu.setAttribute('opacity',1);
+    if(z.k==='work'){var a=Math.PI+f*Math.PI; put(pu,{x:c.x+R*Math.cos(a),y:c.y+R*Math.sin(a)}); top.setAttribute('class','arc on'); wd.setAttribute('class','dot now');}
+    else if(z.k==='verify-fail'){put(pu,v); vd.setAttribute('class',f<0.4?'dot now':'dot fail');}
+    else if(z.k==='back'){var b=f*Math.PI; put(pu,{x:c.x+R*Math.cos(b),y:c.y+R*Math.sin(b)}); vd.setAttribute('class','dot fail'); bot.setAttribute('class','arc back on');}
+    else if(z.k==='verify-pass'){put(pu,v); vd.setAttribute('class',f<0.4?'dot now':'dot on');}
+    else {vd.setAttribute('class','dot on'); ex.setAttribute('class','arc on'); gate.setAttribute('class','pill h on'); put(pu,{x:v.x+Math.min(1,f*1.3)*118,y:v.y}); if(z.k==='hold')pu.setAttribute('opacity',0);}
+    cap.textContent=z.c;}
+  function ztick(ts){if(zl!==null&&!reduce){zt+=(ts-zl)/1000; if(zt>=ZT)zt=0;} zl=ts; zr(); if(!reduce) requestAnimationFrame(ztick);}
+  if(reduce){zt=ZT-0.1; zr(); cap.textContent='1 work → 2 verify → fails: back round with the findings · passes: Oskari reviews it, then the next loop';}
+  else requestAnimationFrame(ztick);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+---
+import type { MethodVariant } from '../../lib/site/types.ts';
+import GeneralDiagram from '../diagrams/GeneralDiagram.astro';
+
+/** The guide-card-thumbnail slot: the general diagram at thumbnail size, decorative (BR4.2). */
+interface Props {
+  variant: MethodVariant;
+}
+
+const { variant } = Astro.props;
+---
+
+<GeneralDiagram variant={variant} size="thumbnail" slotName="guide-card-thumbnail" />

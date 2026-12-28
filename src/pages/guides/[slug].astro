@@ -1,0 +1,51 @@
+---
+import { getEntry, render } from 'astro:content';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import NoteLayout from '../../layouts/NoteLayout.astro';
+import { getSiteData } from '../../lib/site/data.ts';
+import { pageId } from '../../lib/site/page-id.ts';
+import { beginPage } from '../../lib/site/shown.ts';
+import { agentSummaries, contextSummaries } from '../../lib/site/views/agents.ts';
+import { pieceHref } from '../../lib/site/views/home.ts';
+import { workedStepView } from '../../lib/site/views/worked-step.ts';
+import { getWriting } from '../../lib/writing/build.ts';
+import type { Piece } from '../../lib/writing/types.ts';
+
+// One page per guide and note; both share /guides/<slug>/ (FR5.2, BR1.4).
+export async function getStaticPaths() {
+  const { guides, notes } = await getWriting();
+  return [...guides, ...notes].map((piece) => ({ params: { slug: piece.slug }, props: { piece } }));
+}
+
+interface Props {
+  piece: Piece;
+}
+
+const { piece } = Astro.props;
+const data = await getSiteData();
+const page = pageId(pieceHref(piece.slug));
+beginPage(page);
+
+const entry = await getEntry(piece.kind === 'guide' ? 'guides' : 'notes', piece.slug);
+if (entry === undefined) {
+  throw new Error(`site: ${piece.file} has no rendered content entry for ${piece.slug}`);
+}
+const { Content } = await render(entry);
+const title = `${piece.title} · ${data.brand.data.profile.name}`;
+
+const worked = piece.kind === 'guide' ? workedStepView(data, piece, page) : null;
+const agents =
+  piece.kind === 'guide' && piece.workAnchor === '#agent-graph'
+    ? { agents: agentSummaries(data, page), context: contextSummaries(data, page) }
+    : null;
+---
+
+{piece.kind === 'guide' ? (
+  <GuideLayout guide={piece} title={title} worked={worked} agents={agents}>
+    <Content />
+  </GuideLayout>
+) : (
+  <NoteLayout note={piece} title={title}>
+    <Content />
+  </NoteLayout>
+)}

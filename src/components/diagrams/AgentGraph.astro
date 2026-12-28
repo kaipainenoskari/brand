@@ -1,0 +1,40 @@
+---
+import { layoutAgentGraph } from '../../lib/diagrams/layout-agent-graph.ts';
+import { AGENT_GRAPH_FIGCAPTION, labelCut } from '../../lib/site/copy.ts';
+import type { AgentsView } from '../../lib/site/types.ts';
+import { agentGraphModel } from '../../lib/site/views/diagrams.ts';
+import '../../styles/diagrams.css';
+import SvgParts from './SvgParts.astro';
+
+/**
+ * The agent graph (u6 frontend-components "AgentGraph"; FR2.8, BR3.4): the
+ * orchestrator on top, the agents in a row (a column on phones), the shared
+ * context below, each line labelled with its verb. Its counts are U5's
+ * ShownNumbers; U5's AgentTable after it is its text version.
+ */
+interface Props {
+  view: AgentsView;
+  slotName: string;
+  page: string;
+}
+
+const { view, slotName, page } = Astro.props;
+const model = agentGraphModel(view);
+const wide = layoutAgentGraph(model, 'wide');
+const phone = layoutAgentGraph(model, 'phone');
+wide.cuts.forEach((label) => console.warn(labelCut(page, label)));
+const box = (layout: { viewBox: readonly [number, number] }) => {
+  const [width, height] = layout.viewBox;
+  return { viewBox: `0 0 ${width} ${height}`, width, height };
+};
+---
+
+<figure class="dg" data-slot={slotName}>
+  <svg class="w" aria-hidden="true" {...box(wide)}>
+    <SvgParts parts={wide.parts} wide />
+  </svg>
+  <svg class="ph" aria-hidden="true" {...box(phone)}>
+    <SvgParts parts={phone.parts} />
+  </svg>
+  <figcaption>{AGENT_GRAPH_FIGCAPTION}</figcaption>
+</figure>

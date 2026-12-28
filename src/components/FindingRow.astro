@@ -1,0 +1,21 @@
+---
+import { REVIEW_LINK } from '../lib/site/copy.ts';
+import type { FindingRowView } from '../lib/site/types.ts';
+
+/** One finding (BR4.4): id, outcome word, severity, first sentence and its review file. */
+interface Props {
+  finding: FindingRowView;
+}
+
+const { finding } = Astro.props;
+---
+
+<li>
+  <span class="mono">{finding.findingId}</span>
+  <span class="muted"> {finding.outcome}</span>
+  {finding.severity !== null && <span class="muted"> [{finding.severity}]</span>}
+  <span> {finding.sentence}</span>
+  <a href={finding.href} data-testid="finding-review-link">
+    {REVIEW_LINK}
+  </a>
+</li>

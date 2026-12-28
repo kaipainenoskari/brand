@@ -1,0 +1,56 @@
+---
+import CountedOn from '../components/CountedOn.astro';
+import DiagramSlot from '../components/DiagramSlot.astro';
+import MethodCard from '../components/MethodCard.astro';
+import NoteListItem from '../components/NoteListItem.astro';
+import ReceiptCard from '../components/ReceiptCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteData } from '../lib/site/data.ts';
+import { beginPage } from '../lib/site/shown.ts';
+import { countedOn } from '../lib/site/views/counted-on.ts';
+import { cardViews, HOME_PAGE, latestItems, methodCards } from '../lib/site/views/home.ts';
+
+// Home (W2; FR1.2, FR2.3 to FR2.5, FR3.3). All text comes from the brand data, the export and copy.ts.
+const data = await getSiteData();
+beginPage(HOME_PAGE);
+const profile = data.brand.data.profile;
+const methods = methodCards(data);
+const cards = cardViews(data, HOME_PAGE);
+const latest = latestItems(data);
+const counted = countedOn(data.exported);
+---
+
+<BaseLayout title={profile.name} description={profile.identityLine} current="home" night>
+  <DiagramSlot name="home-hero" data={{ title: profile.identityLine }} />
+  <div class="wrap">
+    {methods.length > 0 && (
+      <section aria-labelledby="method">
+        <h2 id="method">The method</h2>
+        <div class="card-grid">
+          {methods.map((card) => (
+            <MethodCard card={card} />
+          ))}
+        </div>
+      </section>
+    )}
+    <section aria-labelledby="proof">
+      <h2 id="proof">The proof</h2>
+      <div class="receipt-grid">
+        {cards.map((card) => (
+          <ReceiptCard card={card} />
+        ))}
+      </div>
+      <CountedOn counted={counted} />
+    </section>
+    {latest.length > 0 && (
+      <section aria-labelledby="latest">
+        <h2 id="latest">Latest guides and notes</h2>
+        <ol class="piece-list">
+          {latest.map((item) => (
+            <NoteListItem item={item} compact />
+          ))}
+        </ol>
+      </section>
+    )}
+  </div>
+</BaseLayout>

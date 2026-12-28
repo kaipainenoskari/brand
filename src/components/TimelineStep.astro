@@ -1,0 +1,58 @@
+---
+import {
+  NO_FINDINGS,
+  NOT_REVIEWED,
+  RECORD_LINK,
+  REVIEWED,
+  SEE_FINDINGS,
+} from '../lib/site/copy.ts';
+import type { TimelineStepView } from '../lib/site/types.ts';
+import Approval from './Approval.astro';
+import ShownCount from './ShownCount.astro';
+import ShownCounts from './ShownCounts.astro';
+
+/** One step on the Work timeline: native details, closed (interaction spec "TimelineStep"). */
+interface Props {
+  step: TimelineStepView;
+}
+
+const { step } = Astro.props;
+const { loop } = step;
+---
+
+<details class="timeline-step">
+  <summary>
+    <span class="step-name">{step.stepName}</span>
+    {step.line !== null ? (
+      <span class="muted">{step.line}</span>
+    ) : (
+      <ShownCounts numbers={step.fallbackCounts} />
+    )}
+  </summary>
+  <p>
+    <span class="muted">{loop.reviewed ? REVIEWED : NOT_REVIEWED}</span>
+    <ShownCounts numbers={[loop.decisions, loop.reviews, loop.findings, loop.settled]} />
+    <Approval approval={loop.approval} />
+  </p>
+  {step.agents.length > 0 && (
+    <ul class="lines-list">
+      {step.agents.map((agent) => (
+        <li>
+          {agent.role} {agent.name} <ShownCount number={agent.runs} />
+        </li>
+      ))}
+    </ul>
+  )}
+  {step.findingsId === null ? (
+    <p class="muted">{NO_FINDINGS}</p>
+  ) : (
+    <p>
+      <a href={`#${step.findingsId}`}>{SEE_FINDINGS}</a>
+    </p>
+  )}
+  <p>
+    <a href={step.recordHref} data-testid="step-record-link">
+      {RECORD_LINK}
+    </a>
+  </p>
+</details>

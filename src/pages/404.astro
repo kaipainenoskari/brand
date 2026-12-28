@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  DESCRIPTIONS,
+  GO_HOME,
+  NOT_FOUND_TEXT,
+  NOT_FOUND_TITLE,
+  READ_GUIDES,
+} from '../lib/site/copy.ts';
+import { getSiteData } from '../lib/site/data.ts';
+import { beginPage } from '../lib/site/shown.ts';
+
+// Page not found (BR1.8): two ways back.
+const data = await getSiteData();
+beginPage('/404');
+---
+
+<BaseLayout
+  title={`${NOT_FOUND_TITLE} · ${data.brand.data.profile.name}`}
+  description={DESCRIPTIONS.notFound}
+  current="none"
+>
+  <h1>{NOT_FOUND_TITLE}</h1>
+  <p>{NOT_FOUND_TEXT}</p>
+  <p class="not-found-links">
+    <a href="/" data-testid="not-found-home">
+      {GO_HOME}
+    </a>
+    <a href="/guides/" data-testid="not-found-guides">
+      {READ_GUIDES}
+    </a>
+  </p>
+</BaseLayout>

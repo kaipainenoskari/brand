@@ -1,0 +1,107 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u3-receipts",
+  "upstream_ids": [
+    "NFR11",
+    "FR2.7",
+    "FR2.8",
+    "NFR6",
+    "NFR6.5",
+    "C-06.2",
+    "C-06.3",
+    "NFR8.3",
+    "NFR8.4",
+    "NFR10.10",
+    "NFR11.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "NFR11.2, NFR11.3"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "NFR6.4"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.2",
+      "note": "rev 2 rows: NFR8.3, NFR8.4, NFR10.10, C-06.2 (rev 2), C-06.3"
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "NFR10.6, NFR10.7, NFR10.8, NFR10.9",
+      "note": "rev 2 rows: NFR8.3, NFR8.4, NFR10.10, C-06.2 (rev 2), C-06.3"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "NFR5.10"
+    },
+    {
+      "id": "C-06",
+      "status": "OK",
+      "target": "C-06.1, C-06.2",
+      "note": "rev 2 rows: NFR8.3, NFR8.4, NFR10.10, C-06.2 (rev 2), C-06.3"
+    },
+    {
+      "id": "FR2.7",
+      "status": "OK",
+      "target": "security-requirements.md",
+      "also": [
+        "C-06.2"
+      ]
+    },
+    {
+      "id": "FR2.8",
+      "status": "OK",
+      "target": "security-requirements.md",
+      "also": [
+        "C-06.3",
+        "NFR8.3"
+      ]
+    },
+    {
+      "id": "NFR6.5",
+      "status": "OK",
+      "target": "security-requirements.md"
+    },
+    {
+      "id": "C-06.2",
+      "status": "OK",
+      "target": "security-requirements.md"
+    },
+    {
+      "id": "C-06.3",
+      "status": "OK",
+      "target": "security-requirements.md"
+    },
+    {
+      "id": "NFR8.3",
+      "status": "OK",
+      "target": "security-requirements.md"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "OK",
+      "target": "security-requirements.md"
+    },
+    {
+      "id": "NFR10.10",
+      "status": "OK",
+      "target": "security-requirements.md"
+    },
+    {
+      "id": "NFR11.3",
+      "status": "OK",
+      "target": "tech-stack-decisions.md",
+      "also": [
+        "TS-10"
+      ]
+    }
+  ]
+}

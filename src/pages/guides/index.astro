@@ -1,0 +1,34 @@
+---
+import GuideCard from '../../components/GuideCard.astro';
+import NoteListItem from '../../components/NoteListItem.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DESCRIPTIONS, NO_NOTES } from '../../lib/site/copy.ts';
+import { getSiteData } from '../../lib/site/data.ts';
+import { beginPage } from '../../lib/site/shown.ts';
+import { guideListView } from '../../lib/site/views/guides.ts';
+
+// The Guides page (FR5.3): guides first, then notes, newest first.
+const data = await getSiteData();
+beginPage('/guides');
+const view = guideListView(data);
+const name = data.brand.data.profile.name;
+---
+
+<BaseLayout title={`Guides · ${name}`} description={DESCRIPTIONS.guides} current="guides">
+  <h1>Guides</h1>
+  <div class="card-grid">
+    {view.guides.map((guide) => (
+      <GuideCard guide={guide} />
+    ))}
+  </div>
+  <h2 id="notes">Notes</h2>
+  {view.notes.length > 0 ? (
+    <ol class="piece-list">
+      {view.notes.map((item) => (
+        <NoteListItem item={item} />
+      ))}
+    </ol>
+  ) : (
+    <p class="muted">{NO_NOTES}</p>
+  )}
+</BaseLayout>

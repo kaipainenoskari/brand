@@ -1,0 +1,56 @@
+{
+  "stage": "functional-design",
+  "unit": "u6-diagrams",
+  "upstream_ids": [
+    "FR2.3",
+    "FR2.7",
+    "FR2.8",
+    "FR3.5",
+    "FR4.3",
+    "FR4.4",
+    "FR4.5",
+    "FR4.6"
+  ],
+  "coverage": [
+    {
+      "id": "FR2.3",
+      "status": "OK",
+      "target": "BR1.1, BR1.2, BR3.5"
+    },
+    {
+      "id": "FR2.7",
+      "status": "OK",
+      "target": "BR1.4, BR2.1, BR3.1, BR3.2"
+    },
+    {
+      "id": "FR2.8",
+      "status": "OK",
+      "target": "BR3.4"
+    },
+    {
+      "id": "FR3.5",
+      "status": "OK",
+      "target": "BR4.1, BR4.2"
+    },
+    {
+      "id": "FR4.3",
+      "status": "OK",
+      "target": "BR3.4, BR5.2"
+    },
+    {
+      "id": "FR4.4",
+      "status": "OK",
+      "target": "BR3.3, BR5.2"
+    },
+    {
+      "id": "FR4.5",
+      "status": "OK",
+      "target": "BR1.6, BR2.6, BR5.1, BR5.3"
+    },
+    {
+      "id": "FR4.6",
+      "status": "OK",
+      "target": "BR1.3, BR1.5, BR2.2, BR2.3, BR2.4, BR2.5, BR5.4"
+    }
+  ]
+}

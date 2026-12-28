@@ -1,0 +1,60 @@
+{
+  "stage": "functional-design",
+  "unit": "u4-writing",
+  "upstream_ids": [
+    "FR3.3",
+    "FR5.1",
+    "FR5.2",
+    "FR5.3",
+    "FR5.4"
+  ],
+  "coverage": [
+    {
+      "id": "FR3.3",
+      "status": "OK",
+      "target": "BR3.3, BR3.1"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "BR1.7, BR3.4"
+    },
+    {
+      "id": "FR5.2",
+      "status": "OK",
+      "target": "BR1.2, BR1.1, BR1.3, BR1.4, BR1.5, BR1.6, BR1.8, BR1.9"
+    },
+    {
+      "id": "FR5.3",
+      "status": "OK",
+      "target": "BR3.2, BR3.1"
+    },
+    {
+      "id": "FR5.4",
+      "status": "OK",
+      "target": "BR2.1, BR2.2, BR2.3, BR2.4, BR2.5, BR2.6, BR2.7"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR3.4",
+      "status": "N/A",
+      "target": "featured list for the LinkedIn checklist (U8), from components.md Writing dependents"
+    },
+    {
+      "id": "BR1.10",
+      "status": "N/A",
+      "target": "NFR2 heading rule from NFR Requirements review"
+    },
+    {
+      "id": "BR1.11",
+      "status": "N/A",
+      "target": "NFR5 raw-HTML rule from NFR Requirements review"
+    },
+    {
+      "id": "BR1.12",
+      "status": "N/A",
+      "target": "NFR6 privacy rule from NFR Requirements review"
+    }
+  ]
+}

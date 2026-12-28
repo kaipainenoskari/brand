@@ -1,0 +1,20 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u5-site-pages",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8", "NFR9", "NFR10", "NFR11", "NFR12", "NFR13"],
+  "coverage": [
+    { "id": "NFR1", "status": "OK", "target": "NFR1.1, NFR1.2, NFR1.3, NFR1.4, NFR1.5, NFR1.6" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.3, NFR2.4, NFR2.5" },
+    { "id": "NFR3", "status": "OK", "target": "NFR3.1" },
+    { "id": "NFR4", "status": "OK", "target": "NFR4.1, NFR4.2" },
+    { "id": "NFR5", "status": "N/A", "target": "u1-skeleton, u7-github-profile: U5 adds no secret, token or build-time network call; U1's NFR5.1 to NFR5.9 apply unchanged" },
+    { "id": "NFR6", "status": "OK", "target": "NFR6.7, NFR6.8, NFR6.9, NFR6.10" },
+    { "id": "NFR7", "status": "OK", "target": "NFR7.5" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.6" },
+    { "id": "NFR9", "status": "N/A", "target": "u1-skeleton: U5 adds no hosted service or paid dependency; the static pages stay on the host's free tier set up for the skeleton" },
+    { "id": "NFR10", "status": "OK", "target": "NFR10.13, NFR10.14, NFR10.15, NFR10.16" },
+    { "id": "NFR11", "status": "OK", "target": "NFR11.5" },
+    { "id": "NFR12", "status": "OK", "target": "NFR12.1" },
+    { "id": "NFR13", "status": "OK", "target": "NFR13.3" }
+  ]
+}

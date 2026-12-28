@@ -1,0 +1,27 @@
+---
+import BackLink from '../components/BackLink.astro';
+import SourcesList from '../components/SourcesList.astro';
+import type { Note } from '../lib/writing/types.ts';
+import BaseLayout from './BaseLayout.astro';
+
+/** A note: the guide page without the diagram slot and the generated block. */
+interface Props {
+  note: Note;
+  title: string;
+}
+
+const { note, title } = Astro.props;
+---
+
+<BaseLayout title={title} description={note.gist} current="guides" noindex={note.draft}>
+  <article class="piece">
+    <BackLink />
+    <h1 class="title">{note.title}</h1>
+    <p class="meta">
+      <time datetime={note.date}>{note.date}</time>
+    </p>
+    <slot />
+    <SourcesList sources={note.sources ?? []} />
+    <BackLink />
+  </article>
+</BaseLayout>

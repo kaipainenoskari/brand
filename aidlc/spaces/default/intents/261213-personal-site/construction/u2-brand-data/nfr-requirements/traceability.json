@@ -1,0 +1,19 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u2-brand-data",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8", "NFR9", "NFR10", "NFR11", "NFR12"],
+  "coverage": [
+    { "id": "NFR1", "status": "N/A", "target": "u5-site-pages (page performance, image sizing)" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.1" },
+    { "id": "NFR3", "status": "N/A", "target": "u5-site-pages (motion)" },
+    { "id": "NFR4", "status": "N/A", "target": "u5-site-pages (layout)" },
+    { "id": "NFR5", "status": "N/A", "target": "u1-skeleton NFR5.1-NFR5.9 apply unchanged; this Unit adds no secret" },
+    { "id": "NFR6", "status": "OK", "target": "NFR6.1, NFR6.2, NFR6.3" },
+    { "id": "NFR7", "status": "OK", "target": "NFR7.1, NFR7.2" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.1" },
+    { "id": "NFR9", "status": "N/A", "target": "no running cost added" },
+    { "id": "NFR10", "status": "OK", "target": "NFR10.5" },
+    { "id": "NFR11", "status": "OK", "target": "NFR11.1" },
+    { "id": "NFR12", "status": "N/A", "target": "u5-site-pages (visual look)" }
+  ]
+}

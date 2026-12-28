@@ -1,0 +1,66 @@
+profile:
+  handle: test-person
+  name: Test Person
+  identityLine: Builds things that work.
+  currentRole: Engineer
+  nowLine: Building a test site.
+  shortBio: Engineer who builds things that work.
+  longBio: One paragraph.
+  atSmartly: At work.
+  email: test.person(at)example.com
+  photo:
+    src: src/assets/no-such-photo.jpg
+    alt: A test person
+  links:
+    github: https://github.com/test-person
+    linkedin: https://www.linkedin.com/in/test-person
+    site: https://example.com
+claims:
+  - id: ownership
+    label: Ownership
+    statement: Ships whole things.
+    summary: Counted from the record.
+    receiptKeys: [stages-done]
+    link:
+      text: See the record
+      href: /work#timeline
+  - id: trust
+    label: Trust
+    statement: Claims are backed.
+    summary: Reviewed.
+    receiptKeys: [review-findings]
+    link:
+      text: See the record
+      href: /work#findings
+  - id: applied-ai
+    label: Applied AI
+    statement: Applies AI.
+    summary: Notes show it.
+    receiptKeys: []
+    link:
+      text: See the notes
+      href: /notes
+  - id: scaling-to-team
+    label: Scaling to team
+    statement: Scales it to a team.
+    summary: At work.
+    receiptKeys: []
+    link:
+      text: See 'At Smartly'
+      href: /about#at-smartly
+experience:
+  - id: first-job
+    organisation: Example Oy
+    role: Engineer
+    start: 2024-01
+    summary: Builds things.
+education:
+  - id: msc
+    degree: MSc
+    institution: Example University
+    start: 2022-09
+projects:
+  - id: one-project
+    name: One Project
+    oneLine: Does one thing.
+    url: https://github.com/test-person/one-project

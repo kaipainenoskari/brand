@@ -1,0 +1,19 @@
+---
+import type { PieceItem } from '../lib/site/types.ts';
+
+/** A guide or note in a list: date, title link and, when full, the gist. */
+interface Props {
+  item: PieceItem;
+  compact?: boolean;
+}
+
+const { item, compact = false } = Astro.props;
+---
+
+<li>
+  <time datetime={item.date}>{item.date}</time>
+  <a class="title" href={item.href} data-testid="piece-link">
+    {item.title}
+  </a>
+  {!compact && <p class="gist">{item.gist}</p>}
+</li>

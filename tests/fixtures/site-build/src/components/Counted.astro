@@ -1,0 +1,16 @@
+---
+import type { ShownSource } from '../../../../../src/lib/receipts/shown.ts';
+import { shown } from '../../../../../src/lib/site/shown.ts';
+
+// Records its number while rendering, from inside a component.
+interface Props {
+  page: string;
+  source: ShownSource;
+  label: string;
+}
+
+const { page, source, label } = Astro.props;
+const number = shown(page, source, label);
+---
+
+{number !== undefined && <a href={number.href} data-shown={number.key}>{number.value} {label}</a>}

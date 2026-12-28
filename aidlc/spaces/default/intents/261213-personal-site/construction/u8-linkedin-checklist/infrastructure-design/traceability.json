@@ -1,0 +1,182 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u8-linkedin-checklist",
+  "upstream_ids": [
+    "NFR5.25",
+    "NFR5.27",
+    "NFR6.15",
+    "NFR6.17",
+    "NFR7.7",
+    "NFR8.8",
+    "NFR9.2",
+    "NFR10.24",
+    "NFR10.32",
+    "NFR11.11",
+    "NFR11.18",
+    "NFR13.5",
+    "NFR10.28",
+    "NFR5.26",
+    "NFR6.16",
+    "NFR10.29",
+    "NFR10.31",
+    "NFR10.26",
+    "NFR11.14",
+    "NFR10.27",
+    "NFR10.25",
+    "NFR11.15",
+    "NFR11.16",
+    "NFR11.17",
+    "NFR11.13",
+    "NFR11.12",
+    "NFR10.17",
+    "NFR10.13",
+    "NFR10.30"
+  ],
+  "coverage": [
+    {
+      "id": "NFR5.25",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map (step 5 lint fences, step 6 throwing fetch) and #secrets: no network in check.yml or Vercel"
+    },
+    {
+      "id": "NFR5.27",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 5: import fences enforced by bun run lint in check.yml and on Vercel"
+    },
+    {
+      "id": "NFR6.15",
+      "status": "OK",
+      "target": "cicd-pipeline.md#smoke-check item 5 and #secrets: committed out/linkedin files scanned for the email"
+    },
+    {
+      "id": "NFR6.17",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 6 (test: render.test.ts checks same-origin links only and no image or HTML output); #vercel and #smoke-check item 4 (out/ never deployed)"
+    },
+    {
+      "id": "NFR7.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md#hand-offs: U9 content review lists src/lib/linkedin/copy.ts and limits.ts"
+    },
+    {
+      "id": "NFR8.8",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 5 (import allow-lists); #where-u8-runs (reads only brand data, content and out/linkedin*)"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-and-cost: no service, account, API, token or dependency; free public-repository Actions minutes; Vercel unchanged"
+    },
+    {
+      "id": "NFR10.24",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-committed-files-and-how-staleness-fails-ci: same output on Oskari's computer, check.yml and Vercel; no clock, locale, env or git"
+    },
+    {
+      "id": "NFR10.32",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 2: profile:check proves the helper move kept U7's output; #rollback-and-recovery (revert restores the helpers)"
+    },
+    {
+      "id": "NFR11.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md#release-routine-u5s-plus-u8s-items (Updating LinkedIn step 2: refusal writes nothing) and #hand-offs (one refusal on real brand data at Build and Test)"
+    },
+    {
+      "id": "NFR11.18",
+      "status": "OK",
+      "target": "cicd-pipeline.md#rollback-and-recovery (leftover .tmp file) and #release-routine-u5s-plus-u8s-items step 4 (never commit a .tmp file); .gitignore unchanged"
+    },
+    {
+      "id": "NFR13.5",
+      "status": "N/A",
+      "target": "limit measuring and render purity are library rules in src/lib/linkedin/limits.ts and render.ts; LinkedIn limit confirmation is a U9 by-hand item (cicd-pipeline.md#hand-offs)"
+    },
+    {
+      "id": "NFR10.28",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 5: library purity fences run in bun run lint"
+    },
+    {
+      "id": "NFR5.26",
+      "status": "OK",
+      "target": "cicd-pipeline.md#secrets: no environment variable or secret in check.yml, GitHub Environments, Vercel or locally"
+    },
+    {
+      "id": "NFR6.16",
+      "status": "OK",
+      "target": "cicd-pipeline.md#secrets: email written only as the (at) form; source scan in the test step"
+    },
+    {
+      "id": "NFR10.29",
+      "status": "N/A",
+      "target": "markedAt from the injected clock in scripts/linkedin/published.ts, run by hand only; no CI or hosting resource (security-design.md#mark-published)"
+    },
+    {
+      "id": "NFR10.31",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 6: throwing fetch from tests/setup/no-network.ts; offline run at Build and Test (#hand-offs)"
+    },
+    {
+      "id": "NFR10.26",
+      "status": "OK",
+      "target": "cicd-pipeline.md#what-changes-in-the-pipeline and #the-committed-files-and-how-staleness-fails-ci: linkedin:check after profile:check in bun run check, in check.yml and the Vercel buildCommand"
+    },
+    {
+      "id": "NFR11.14",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-committed-files-and-how-staleness-fails-ci (broken snapshot fails the check) and #rollback-and-recovery (git checkout of the last good snapshot)"
+    },
+    {
+      "id": "NFR10.27",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-and-cost: command timings and check.yml run time recorded at Build and Test"
+    },
+    {
+      "id": "NFR10.25",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-committed-files-and-how-staleness-fails-ci: CRLF checkout passes linkedin:check"
+    },
+    {
+      "id": "NFR11.15",
+      "status": "N/A",
+      "target": "stable snapshot bytes are a library rule in src/lib/linkedin/snapshot.ts; no infrastructure resource (security-design.md#writing-stable-bytes)"
+    },
+    {
+      "id": "NFR11.16",
+      "status": "N/A",
+      "target": "removed entries leave the snapshot only at mark published, a library rule; no infrastructure resource (security-design.md#mark-published)"
+    },
+    {
+      "id": "NFR11.17",
+      "status": "N/A",
+      "target": "snapshot version field is a format rule in src/lib/linkedin/snapshot.ts; no infrastructure resource (security-design.md#reading-and-validation)"
+    },
+    {
+      "id": "NFR11.13",
+      "status": "OK",
+      "target": "cicd-pipeline.md#release-routine-u5s-plus-u8s-items: nothing to record gives \"nothing changed\" and no write"
+    },
+    {
+      "id": "NFR11.12",
+      "status": "OK",
+      "target": "cicd-pipeline.md#rollback-and-recovery: snapshot written but checklist not; linkedin:check blocks the half state from main"
+    },
+    {
+      "id": "NFR10.17",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-and-cost: linkedin:check adds seconds; the check stays under U7's 3-minute target"
+    },
+    {
+      "id": "NFR10.13",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-and-cost: bun run check stays under 3 minutes in check.yml; recorded at Build and Test"
+    },
+    {
+      "id": "NFR10.30",
+      "status": "OK",
+      "target": "cicd-pipeline.md#what-changes-in-the-pipeline: three 80% thresholds in vitest.config.ts enforced in the test step; pinned by config.test.ts"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+---
+import fontUrl from '../assets/fonts/source-sans-3-latin-wght-normal.woff2?url';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SkipLink from '../components/SkipLink.astro';
+import { getSiteData } from '../lib/site/data.ts';
+import type { HeaderCurrent } from '../lib/site/types.ts';
+import { contactView } from '../lib/site/views/profile.ts';
+import '../styles/site.css';
+
+/**
+ * Every page's frame (FR10.1, NFR2): skip link, header, main#main, footer.
+ * The stylesheet is linked, never inlined (CSP style-src 'self').
+ */
+interface Props {
+  title: string;
+  description: string;
+  current: HeaderCurrent;
+  noindex?: boolean;
+  /** Always dark, with a full-width main: Home, where the loop story opens the page. */
+  night?: boolean;
+}
+
+const { title, description, current, noindex = false, night = false } = Astro.props;
+const { brand } = await getSiteData();
+const name = brand.data.profile.name;
+---
+
+<!doctype html>
+<html lang="en" class={night ? 'night' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <SkipLink />
+    <SiteHeader name={name} current={current} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter name={name} contact={contactView(brand)} />
+  </body>
+</html>

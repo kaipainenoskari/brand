@@ -1,0 +1,18 @@
+---
+import type { TextLink } from '../lib/site/types.ts';
+
+/** "How this works in general: <title> guide" (BR3.4); nothing when no guide has the anchor. */
+interface Props {
+  link: TextLink | null;
+}
+
+const { link } = Astro.props;
+---
+
+{link !== null && link.href !== null && (
+  <p class="back-link">
+    <a href={link.href} data-testid="guide-back-link">
+      {link.label}
+    </a>
+  </p>
+)}

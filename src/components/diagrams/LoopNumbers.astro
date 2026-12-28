@@ -1,0 +1,19 @@
+---
+import type { LoopNumberView } from '../../lib/site/views/diagrams.ts';
+import ShownCount from '../ShownCount.astro';
+
+/** The six numbers of BR3.1 as ShownCounts; a number that did not resolve is not in the list. */
+interface Props {
+  numbers: readonly LoopNumberView[];
+}
+
+const { numbers } = Astro.props;
+---
+
+<ul class="loop-numbers">
+  {numbers.map((item) => (
+    <li>
+      <ShownCount number={item.number} />
+    </li>
+  ))}
+</ul>

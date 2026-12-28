@@ -1,0 +1,52 @@
+---
+import { RUNNING_TOTALS_CAPTION } from '../lib/site/copy.ts';
+import type { RunningTotalRow } from '../lib/site/types.ts';
+import ShownCount from './ShownCount.astro';
+
+/** The running totals across the build: the loop chart's text version. */
+interface Props {
+  rows: readonly RunningTotalRow[];
+}
+
+const { rows } = Astro.props;
+const columns = ['decisions', 'findings', 'settled', 'reviews'] as const;
+---
+
+{rows.length > 0 && (
+  <div class="table-wrap" role="region" tabindex="0" aria-label={RUNNING_TOTALS_CAPTION}>
+    <table>
+      <caption>{RUNNING_TOTALS_CAPTION}</caption>
+      <thead>
+        <tr>
+          <th scope="col">after step</th>
+          {columns.map((column) => (
+            <th scope="col" class="num">
+              {column}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <th scope="row" class="step-name">
+              {row.stepName}
+            </th>
+            {columns.map((column) => {
+              const number = row[column];
+              return (
+                <td class="num">
+                  {number === undefined ? (
+                    ''
+                  ) : (
+                    <ShownCount number={number} text={String(number.value)} />
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}

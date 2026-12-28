@@ -1,0 +1,13 @@
+---
+import type { MethodVariant } from '../../lib/site/types.ts';
+import GeneralDiagram from '../diagrams/GeneralDiagram.astro';
+
+/** The method-overview slot: the general diagram at card size, decorative (BR4.2). */
+interface Props {
+  variant: MethodVariant;
+}
+
+const { variant } = Astro.props;
+---
+
+<GeneralDiagram variant={variant} size="card" slotName="method-overview" />

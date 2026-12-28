@@ -1,0 +1,53 @@
+---
+import { GENERAL_AGENT_GRAPH, GENERAL_LOOP } from '../../lib/diagrams/general.ts';
+import { layoutGeneral, type GeneralSize } from '../../lib/diagrams/layout-general.ts';
+import { GENERAL_AGENT_GRAPH_FIGCAPTION, GENERAL_LOOP_FIGCAPTION } from '../../lib/site/copy.ts';
+import type { MethodVariant } from '../../lib/site/types.ts';
+import '../../styles/diagrams.css';
+import SvgParts from './SvgParts.astro';
+
+/**
+ * The general diagrams (u6 Q3 A; BR4.1, BR4.2): role names only, no numbers,
+ * no motion. At guide size a figure with a caption and a list as its text
+ * version; at card and thumbnail size a decorative block hidden from screen
+ * readers, since the card's own words say the same.
+ */
+interface Props {
+  variant: MethodVariant;
+  size: GeneralSize;
+  slotName: string;
+}
+
+const { variant, size, slotName } = Astro.props;
+const layout = layoutGeneral(variant, size);
+const [width, height] = layout.viewBox;
+const box = { viewBox: `0 0 ${width} ${height}`, width, height };
+const lines =
+  variant === 'agent-graph'
+    ? GENERAL_AGENT_GRAPH.lines.map((line) => `${line.from} ${line.verb} ${line.to}`)
+    : [GENERAL_LOOP.entry, ...GENERAL_LOOP.parts, GENERAL_LOOP.exit];
+---
+
+{size === 'guide' ? (
+  <>
+    <figure class="dg" data-slot={slotName}>
+      <svg aria-hidden="true" {...box}>
+        <SvgParts parts={layout.parts} />
+      </svg>
+      <figcaption>
+        {variant === 'agent-graph' ? GENERAL_AGENT_GRAPH_FIGCAPTION : GENERAL_LOOP_FIGCAPTION}
+      </figcaption>
+    </figure>
+    <ul class="dg-text">
+      {lines.map((line) => (
+        <li>{line}</li>
+      ))}
+    </ul>
+  </>
+) : (
+  <div class="dg" data-slot={slotName} aria-hidden="true">
+    <svg aria-hidden="true" {...box}>
+      <SvgParts parts={layout.parts} />
+    </svg>
+  </div>
+)}

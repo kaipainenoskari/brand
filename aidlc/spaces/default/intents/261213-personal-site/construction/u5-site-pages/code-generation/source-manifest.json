@@ -1,0 +1,22 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-site-pages",
+  "version": 1,
+  "writes": [
+    {
+      "path": "src/styles/site.css"
+    },
+    {
+      "path": "scripts/verify/css.ts"
+    },
+    {
+      "path": "tests/verify/css.test.ts"
+    },
+    {
+      "path": "tests/site/styles.test.ts"
+    },
+    {
+      "path": "tests/fixtures/built-site/site/_astro/site.AbCdEf12.css"
+    }
+  ]
+}

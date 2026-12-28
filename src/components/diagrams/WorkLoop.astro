@@ -1,0 +1,51 @@
+---
+import {
+  EVERY_LOOP_SUMMARY,
+  EXPLORE_HINT,
+  NO_LOOPS_YET,
+  THREAD_FIGCAPTION,
+} from '../../lib/site/copy.ts';
+import { getSiteData } from '../../lib/site/data.ts';
+import type { RunningTotalRow } from '../../lib/site/types.ts';
+import { loopsView } from '../../lib/site/views/diagrams.ts';
+import { threadPayload, threadSteps } from '../../lib/site/views/thread.ts';
+import EveryLoopList from './EveryLoopList.astro';
+import LoopChart from './LoopChart.astro';
+import LoopNumbers from './LoopNumbers.astro';
+import ThreadSection from './ThreadSection.astro';
+import ThreadStill from './ThreadStill.astro';
+
+/**
+ * The Work page's loop section: the whole thread to explore, its numbers,
+ * every loop as a list, and the running-totals chart. U5's rows are not used:
+ * the views ask for their own numbers (review fix R-01).
+ */
+interface Props {
+  running: readonly RunningTotalRow[];
+  page: string;
+}
+
+const { running, page } = Astro.props;
+const data = await getSiteData();
+const view = loopsView(data, page);
+const steps = threadSteps(data);
+---
+
+{view === undefined ? (
+  <ul>
+    <li>{NO_LOOPS_YET}</li>
+  </ul>
+) : (
+  <>
+    <ThreadSection kind="explore" label={EVERY_LOOP_SUMMARY} payload={threadPayload(steps)}>
+      <div class="stage">
+        <ThreadStill steps={steps} />
+      </div>
+      <p class="hint">{EXPLORE_HINT}</p>
+    </ThreadSection>
+    <p class="muted">{THREAD_FIGCAPTION}</p>
+    <LoopNumbers numbers={view.numbers} />
+    <EveryLoopList rings={view.rings} />
+  </>
+)}
+<LoopChart size="full" running={running} slotName="work-loop" page={page} />

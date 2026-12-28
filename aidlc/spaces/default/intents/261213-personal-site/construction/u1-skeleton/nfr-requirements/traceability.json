@@ -1,0 +1,20 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u1-skeleton",
+  "upstream_ids": [
+    "NFR5",
+    "NFR10"
+  ],
+  "coverage": [
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "NFR5.1, NFR5.2, NFR5.3, NFR5.4, NFR5.5, NFR5.6, NFR5.7, NFR5.8, NFR5.9"
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "NFR10.1, NFR10.2, NFR10.3, NFR10.4"
+    }
+  ]
+}

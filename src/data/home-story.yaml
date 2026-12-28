@@ -1,0 +1,44 @@
+# The words of the scroll story on Home. Oskari's to edit.
+#
+# Every line here is a draft to rewrite before launch: it is on the content
+# review list, beside step-lines.yaml and src/lib/site/copy.ts.
+#
+# Rules, checked on every build:
+# - step: a step in src/data/receipts.json with exactly three checks: the first
+#   two found problems and the third passed. The build stops if it changes.
+# - No typed counts. {first} and {second} become the number of findings in the
+#   first and second check, taken from the record.
+# - quote: words copied exactly from one of the first check's findings.
+# - open: shown only while some checks that found problems have no later check that passed.
+
+step: construction/u3-receipts/functional-design#1
+
+opening:
+  text: Scroll to follow one loop.
+write:
+  heading: An agent writes. Another one checks.
+  text: This is a real step from this site’s own build, where it worked out how to count its numbers honestly.
+found:
+  heading: The check found {first} problems.
+  text: 'The first one:'
+  quote: The settled rule gives wrong counts on the real files.
+again:
+  heading: Fixed, then checked again. {second} more.
+  text: The fixes go back to the same check, and it reads everything again.
+passed:
+  heading: The third check passed.
+  text: Only small notes were left. Now the work moves on.
+onward:
+  heading: Then the next step, and the next.
+  text: Gold marks the places where Oskari looked at the result and approved it.
+whole:
+  text: This is the whole build. Each curl is a real check, and a bigger curl lists more findings.
+  open: The red ones have no later check that passed.
+
+tags:
+  write: Write
+  check: Check
+  problem: Problem found
+  fix: Fix
+  again: Check again
+  passed: Passed

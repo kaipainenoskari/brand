@@ -1,0 +1,27 @@
+---
+import type { ContactView } from '../lib/site/types.ts';
+
+/** The email as stored, never a link (BR1.6); a draft link is plain text (BR1.5). */
+interface Props {
+  contact: ContactView;
+}
+
+const { contact } = Astro.props;
+---
+
+<ul class="contact-line">
+  <li>
+    <span class="mono">{contact.email}</span>
+  </li>
+  {contact.links.map((link) => (
+    <li>
+      {link.href === null ? (
+        <span>{link.label}</span>
+      ) : (
+        <a href={link.href} data-testid={`contact-${link.label.toLowerCase()}`}>
+          {link.label}
+        </a>
+      )}
+    </li>
+  ))}
+</ul>

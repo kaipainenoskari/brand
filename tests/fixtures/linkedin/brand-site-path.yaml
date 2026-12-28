@@ -1,0 +1,86 @@
+# brand-full.yaml with a site address that has a path: a site-address problem (u8 BR1.6, BR6.1).
+profile:
+  handle: example-person
+  name: Example Person
+  identityLine: Software Engineer who takes ownership and builds trust.
+  currentRole: Software Engineer
+  nowLine: Building a site that shows its own record.
+  shortBio: Software Engineer who takes ownership and builds trust.
+  longBio: |-
+    First paragraph, with a café – and a rocket 🚀.
+
+    Second paragraph.
+  atSmartly: Own practice and lessons.
+  email: u8-sentinel(at)example.test
+  links:
+    github: https://github.com/example-person
+    linkedin: https://www.linkedin.com/in/example
+    site: https://example.test/blog
+claims:
+  - id: ownership
+    label: Ownership
+    statement: Ships whole things, end to end.
+    summary: Counted from the record.
+    receiptKeys: [stages-done]
+    link:
+      text: See the record
+      href: /work#timeline
+  - id: trust
+    label: Trust
+    statement: Every claim is backed by a review.
+    summary: Counted from the record.
+    receiptKeys: [review-findings]
+    link:
+      text: See the record
+      href: /work#findings
+  - id: applied-ai
+    label: Applied AI
+    statement: Applies AI where it helps.
+    summary: The notes show it.
+    receiptKeys: []
+    link:
+      text: See the notes
+      href: /guides#notes
+  - id: scaling-to-team
+    label: Scaling to team
+    statement: Scales the practice to a team.
+    summary: At work.
+    receiptKeys: []
+    link:
+      text: See 'At Smartly'
+      href: /about#at-smartly
+experience:
+  - id: smartly
+    organisation: Smartly
+    role: Software Engineer
+    start: 2025-02
+    summary: Builds and reviews software with a team.
+  - id: example-oy
+    organisation: Example Oy
+    role: Junior Developer
+    start: 2023-01
+    end: 2024-06
+    summary: Built web features.
+  - id: course-assistant
+    organisation: Example University
+    role: Course assistant
+    start: 2022-01
+    end: 2022-12
+    summary: Helped students with their exercises.
+  - id: team-project
+    organisation: Team Project 3
+    role: Scrum Master
+    start: 2021-09
+    end: 2021-12
+    summary: Ran the team's sprints.
+education:
+  - id: msc
+    degree: MSc
+    institution: Example University
+    start: 2022-09
+    end: 2024-06
+projects:
+  - id: one-project
+    name: One Project
+    oneLine: Does one thing.
+    url: https://github.com/example-person/one-project

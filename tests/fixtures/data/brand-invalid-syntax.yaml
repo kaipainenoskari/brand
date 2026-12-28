@@ -1,0 +1,5 @@
+profile:
+  name: Test Person
+  identityLine: [unclosed
+claims:
+  - id: ownership

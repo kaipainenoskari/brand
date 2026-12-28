@@ -34,3 +34,7 @@ dist/
 .astro/
 .env
 .env.*
+!.env.example
+.vercel/
+coverage/
+tests/.tmp/

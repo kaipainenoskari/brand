@@ -1,0 +1,117 @@
+# Brand data: the one source of every public fact about Oskari (FR1.1).
+# Pages and the generators read facts only through this file (ADR-006).
+#
+# Content rules, checked by Oskari's own review before launch (not by code):
+# - C-03: Software Project 3 names only the Scrum Master role. Never name or
+#   describe the client.
+# - C-04: "At Smartly" and the Smartly entry describe Oskari's own practice and
+#   lessons only: no internal names, numbers or customers. Oskari reviews
+#   that section before launch.
+# - C-05: no location anywhere. The schema refuses a location key.
+#
+# Drafts: a value that starts with "TODO:" is a draft. The build prints one
+# "brand data:" warning per draft, and the launch check fails on any left.
+# Dates of 1900-01 are placeholders; each such entry says "TODO: dates" in its
+# summary (or, for education, its institution) until the real dates are in.
+#
+# Email: stored only in the parenthesis form name(at)domain. Never write it
+# with a plain at sign anywhere in this repo.
+
+profile:
+  handle: kaipainenoskari
+  name: Oskari Kaipainen
+  identityLine: 'TODO: Software Engineer who takes ownership and builds trust, on the way to scaling that to team level.'
+  currentRole: 'TODO: current role'
+  nowLine: 'TODO: the "now" line for the GitHub README'
+  shortBio: 'TODO: short bio, at most 160 characters'
+  longBio: 'TODO: long bio, plain text, blank lines between paragraphs'
+  atSmartly: 'TODO: At Smartly, own practice and lessons only (C-04)'
+  email: oskari.kaipainen(at)hotmail.com
+  photo:
+    src: src/assets/photo.jpg
+    alt: Oskari Kaipainen, smiling, in a red collared sweater
+  links:
+    github: https://github.com/kaipainenoskari
+    linkedin: 'TODO: LinkedIn profile URL'
+    site: 'TODO: site URL once the domain is chosen'
+
+claims:
+  - id: ownership
+    label: Ownership
+    statement: 'TODO: claim statement'
+    summary: 'TODO: claim summary, up to two sentences'
+    receiptKeys: [stages-done, decisions, review-findings]
+    link:
+      text: See the record
+      href: /work#timeline
+  - id: trust
+    label: Trust
+    statement: 'TODO: claim statement'
+    summary: 'TODO: claim summary, up to two sentences'
+    receiptKeys: [review-findings]
+    link:
+      text: See the record
+      href: /work#findings
+  - id: applied-ai
+    label: Applied AI
+    statement: 'TODO: claim statement'
+    summary: 'TODO: claim summary, up to two sentences'
+    receiptKeys: []
+    link:
+      text: See the notes
+      href: /guides#notes
+  - id: scaling-to-team
+    label: Scaling to team
+    statement: 'TODO: claim statement'
+    summary: 'TODO: claim summary, up to two sentences'
+    receiptKeys: []
+    link:
+      text: See 'At Smartly'
+      href: /about#at-smartly
+
+experience:
+  - id: smartly
+    organisation: Smartly
+    role: 'TODO: role title'
+    start: 1900-01
+    summary: 'TODO: dates; one-line summary, own practice only (C-04)'
+  - id: bonwal-oy
+    organisation: Bonwal Oy
+    role: 'TODO: role title'
+    start: 1900-01
+    end: 1900-01
+    summary: 'TODO: dates; one-line summary'
+  - id: aalto-course-assistant
+    organisation: Aalto
+    role: Course assistant
+    start: 1900-01
+    end: 1900-01
+    summary: 'TODO: dates; one-line summary'
+  - id: software-project-3
+    organisation: Software Project 3
+    role: Scrum Master
+    start: 1900-01
+    end: 1900-01
+    summary: 'TODO: dates; one-line summary of the Scrum Master role, no client detail (C-03)'
+
+education:
+  - id: msc
+    degree: MSc
+    institution: 'TODO: dates; institution'
+    start: 1900-01
+    end: 1900-01
+  - id: bsc
+    degree: BSc
+    institution: 'TODO: dates; institution'
+    start: 1900-01
+    end: 1900-01
+
+projects:
+  - id: chess-prep
+    name: Chess Prep
+    oneLine: 'TODO: one-line description'
+    url: 'TODO: project URL'
+  - id: lichess-move-db
+    name: lichess-move-db
+    oneLine: 'TODO: one-line description'
+    url: 'TODO: project URL'

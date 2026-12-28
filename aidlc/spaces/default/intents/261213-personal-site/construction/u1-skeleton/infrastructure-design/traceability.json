@@ -1,0 +1,34 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u1-skeleton",
+  "upstream_ids": [
+    "NFR10.1",
+    "NFR10.4",
+    "NFR10.2",
+    "NFR10.3",
+    "NFR5.1",
+    "NFR5.9",
+    "NFR5.2",
+    "NFR5.6",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR5.7",
+    "NFR5.8"
+  ],
+  "coverage": [
+    { "id": "NFR10.1", "status": "OK", "target": "check.yml: cache step, 10-minute timeout; monitoring-design check duration metric" },
+    { "id": "NFR10.4", "status": "OK", "target": "cicd-pipeline.md Tests gate (vitest coverage threshold)" },
+    { "id": "NFR10.2", "status": "OK", "target": "cicd-pipeline.md Built-page check gate (no script, no inline style); CSP script-src 'none'; inlineStylesheets never" },
+    { "id": "NFR10.3", "status": "N/A", "target": "local command only; needs no infrastructure" },
+    { "id": "NFR5.1", "status": "OK", "target": "check.yml and vercel.json reference no secrets" },
+    { "id": "NFR5.9", "status": "OK", "target": "infrastructure-specification.md one-time step 1 (search before making repo public)" },
+    { "id": "NFR5.2", "status": "N/A", "target": ".gitignore is a code file, not infrastructure (Code Generation)" },
+    { "id": "NFR5.6", "status": "OK", "target": "GitHub repository settings: secret scanning, push protection, Dependabot alerts" },
+    { "id": "NFR5.3", "status": "OK", "target": "check.yml: push trigger, contents read, persist-credentials false, timeout" },
+    { "id": "NFR5.4", "status": "OK", "target": "check.yml: every action pinned to a full SHA" },
+    { "id": "NFR5.5", "status": "OK", "target": "vercel.json installCommand and check.yml frozen install; Vercel buildCommand bun run check" },
+    { "id": "NFR5.7", "status": "OK", "target": "cicd-pipeline.md Build gate; vercel.json CSP headers with built-page inline-style check" },
+    { "id": "NFR5.8", "status": "OK", "target": "cicd-pipeline.md Lint gate (no-network rule)" }
+  ]
+}

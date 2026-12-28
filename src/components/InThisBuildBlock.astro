@@ -1,0 +1,87 @@
+---
+import { GLOSS, HONEST_LINE_AFTER_COUNT, SEE_WORK } from '../lib/site/copy.ts';
+import type { AgentsView, WorkedStepView } from '../lib/site/types.ts';
+import Approval from './Approval.astro';
+import DiagramSlot from './DiagramSlot.astro';
+import OutcomeNote from './OutcomeNote.astro';
+import RunningTotalsTable from './RunningTotalsTable.astro';
+import ShownCount from './ShownCount.astro';
+import ShownCounts from './ShownCounts.astro';
+
+/**
+ * The generated end of a guide's "In this build" section (BR3.3). It has no
+ * heading of its own. The `#loop` variant holds the chart slot followed by the
+ * running-totals table, its text version.
+ */
+type Props =
+  | { variant: 'loop'; worked: WorkedStepView }
+  | { variant: 'agent-graph'; agents: Pick<AgentsView, 'agents' | 'context'> };
+
+const props = Astro.props;
+---
+
+<div class="in-this-build">
+  {props.variant === 'loop' ? (
+    <>
+      <p>
+        <a class="step-name" href={props.worked.recordHref} data-testid="worked-step-link">
+          {props.worked.stepName}
+        </a>
+      </p>
+      <p>
+        <ShownCounts
+          numbers={[
+            props.worked.counts.decisions,
+            props.worked.counts.reviews,
+            props.worked.counts.findings,
+            props.worked.counts.settled,
+          ]}
+        />{' '}
+        <span class="gloss">{GLOSS.reviewPass}</span>
+      </p>
+      <p>
+        <Approval approval={props.worked.approval} />
+      </p>
+      {props.worked.showOutcomeNote && <OutcomeNote />}
+      {props.worked.honestCount !== undefined && (
+        <p>
+          <ShownCount number={props.worked.honestCount} /> {HONEST_LINE_AFTER_COUNT}
+        </p>
+      )}
+      <DiagramSlot
+        name="guide-in-this-build-chart"
+        data={{ row: props.worked.row, running: props.worked.running }}
+      />
+      <RunningTotalsTable rows={props.worked.running} />
+      <p>
+        <a href="/work/#loop" data-testid="see-work-link">
+          {SEE_WORK}
+        </a>
+      </p>
+    </>
+  ) : (
+    <>
+      <ul>
+        {props.agents.agents.map((agent) => (
+          <li>
+            {agent.role} {agent.name} <ShownCount number={agent.runs} />
+          </li>
+        ))}
+      </ul>
+      {props.agents.context.length > 0 && (
+        <ul>
+          {props.agents.context.map((context) => (
+            <li>
+              {context.label} <ShownCount number={context.files} />
+            </li>
+          ))}
+        </ul>
+      )}
+      <p>
+        <a href="/work/#agent-graph" data-testid="see-work-link">
+          {SEE_WORK}
+        </a>
+      </p>
+    </>
+  )}
+</div>

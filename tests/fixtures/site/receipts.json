@@ -1,0 +1,172 @@
+{
+  "formatVersion": 2,
+  "countingRuleVersion": 2,
+  "generatedAt": "2026-12-15T23:30:00.000Z",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "recordsDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "receipts": [
+    { "key": "stages-done", "count": 4, "unit": "stages", "sourcePath": "tests/fixtures/record/aidlc-state.md" },
+    { "key": "decisions", "count": 6, "unit": "decisions", "sourcePath": "tests/fixtures/record" },
+    { "key": "review-findings", "count": 5, "unit": "findings", "sourcePath": "tests/fixtures/record" },
+    { "key": "findings-settled", "count": 2, "unit": "settled", "sourcePath": "tests/fixtures/record" },
+    { "key": "reviews", "count": 6, "unit": "reviews", "sourcePath": "tests/fixtures/record" }
+  ],
+  "timeline": [
+    {
+      "stepKey": "ideation/intent-capture#1",
+      "phase": "ideation",
+      "stage": "intent-capture",
+      "stageName": "Intent Capture",
+      "unit": null,
+      "attempt": 1,
+      "order": 0,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [
+        { "question": "Who is it for", "letters": ["A"], "choice": "Recruiters", "recommended": true, "note": null, "questionsPath": "tests/fixtures/record/ideation/intent-capture/intent-capture-questions.md" },
+        { "question": "What must it prove", "letters": ["B"], "choice": "Ownership", "recommended": false, "note": null, "questionsPath": "tests/fixtures/record/ideation/intent-capture/intent-capture-questions.md" }
+      ],
+      "findingRefs": ["ideation/intent-capture#1/r-01", "ideation/intent-capture#1/r-02"],
+      "recordPath": "tests/fixtures/record/ideation/intent-capture"
+    },
+    {
+      "stepKey": "ideation/rough-mockups#1",
+      "phase": "ideation",
+      "stage": "rough-mockups",
+      "stageName": "Rough Mockups",
+      "unit": null,
+      "attempt": 1,
+      "order": 1,
+      "done": false,
+      "waiting": false,
+      "reopened": true,
+      "decisions": [
+        { "question": "How many pages", "letters": ["A"], "choice": "Four", "recommended": true, "note": null, "questionsPath": "tests/fixtures/record/ideation/rough-mockups/rough-mockups-questions.md" }
+      ],
+      "findingRefs": [],
+      "recordPath": "tests/fixtures/record/ideation/rough-mockups"
+    },
+    {
+      "stepKey": "ideation/rough-mockups#2",
+      "phase": "ideation",
+      "stage": "rough-mockups",
+      "stageName": "Rough Mockups",
+      "unit": null,
+      "attempt": 2,
+      "order": 2,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [],
+      "findingRefs": [],
+      "recordPath": "tests/fixtures/record/ideation/rough-mockups"
+    },
+    {
+      "stepKey": "inception/requirements-analysis#1",
+      "phase": "inception",
+      "stage": "requirements-analysis",
+      "stageName": "Requirements Analysis",
+      "unit": null,
+      "attempt": 1,
+      "order": 3,
+      "done": false,
+      "waiting": true,
+      "reopened": false,
+      "decisions": [
+        { "question": "Which pages", "letters": ["A"], "choice": "All", "recommended": true, "note": null, "questionsPath": "tests/fixtures/record/inception/requirements-analysis/requirements-analysis-questions.md" }
+      ],
+      "findingRefs": ["inception/requirements-analysis#1/f-1"],
+      "recordPath": "tests/fixtures/record/inception/requirements-analysis"
+    },
+    {
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "phase": "construction",
+      "stage": "functional-design",
+      "stageName": "Functional Design",
+      "unit": "u1-demo",
+      "attempt": 1,
+      "order": 4,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [
+        { "question": "What it counts", "letters": ["A"], "choice": "Stages", "recommended": true, "note": null, "questionsPath": "tests/fixtures/record/construction/u1-demo/functional-design/functional-design-questions.md" }
+      ],
+      "findingRefs": ["construction/u1-demo/functional-design#1/r-01"],
+      "recordPath": "tests/fixtures/record/construction/u1-demo/functional-design"
+    },
+    {
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "phase": "construction",
+      "stage": "code-generation",
+      "stageName": "Code Generation",
+      "unit": "u1-demo",
+      "attempt": 1,
+      "order": 5,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [
+        { "question": "Approve the plan", "letters": ["A"], "choice": "Approve", "recommended": true, "note": null, "questionsPath": "tests/fixtures/record/construction/u1-demo/code-generation/code-generation-questions.md" }
+      ],
+      "findingRefs": ["construction/u1-demo/code-generation#1/r-01"],
+      "recordPath": "tests/fixtures/record/construction/u1-demo/code-generation"
+    }
+  ],
+  "findings": [
+    { "findingRef": "ideation/intent-capture#1/r-01", "stepKey": "ideation/intent-capture#1", "findingId": "R-01", "severity": "Major", "text": "The section says \"None\", but the answer only settled one thing.  It said nothing else.", "outcome": "settled", "reviewPath": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md" },
+    { "findingRef": "ideation/intent-capture#1/r-02", "stepKey": "ideation/intent-capture#1", "findingId": "R-02", "severity": "", "text": "no full stop here", "outcome": "raised", "reviewPath": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md" },
+    { "findingRef": "inception/requirements-analysis#1/f-1", "stepKey": "inception/requirements-analysis#1", "findingId": "F-1", "severity": "Minor", "text": "Plain sentence one. Second sentence.", "outcome": "raised", "reviewPath": "tests/fixtures/record/inception/requirements-analysis/reviews/review-01.md" },
+    { "findingRef": "construction/u1-demo/functional-design#1/r-01", "stepKey": "construction/u1-demo/functional-design#1", "findingId": "R-01", "severity": "Major", "text": "Fixed thing! And more.", "outcome": "settled", "reviewPath": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-01.md" },
+    { "findingRef": "construction/u1-demo/code-generation#1/r-01", "stepKey": "construction/u1-demo/code-generation#1", "findingId": "R-01", "severity": "Low", "text": "Is this right? Yes.", "outcome": "raised", "reviewPath": "tests/fixtures/record/construction/u1-demo/code-generation/reviews/review-01.md" }
+  ],
+  "totals": [
+    { "stepKey": "ideation/intent-capture#1", "decisions": 2, "findingsRaised": 2, "findingsSettled": 1, "reviews": 1 },
+    { "stepKey": "ideation/rough-mockups#1", "decisions": 3, "findingsRaised": 2, "findingsSettled": 1, "reviews": 2 },
+    { "stepKey": "ideation/rough-mockups#2", "decisions": 3, "findingsRaised": 2, "findingsSettled": 1, "reviews": 2 },
+    { "stepKey": "inception/requirements-analysis#1", "decisions": 4, "findingsRaised": 3, "findingsSettled": 1, "reviews": 3 },
+    { "stepKey": "construction/u1-demo/functional-design#1", "decisions": 5, "findingsRaised": 4, "findingsSettled": 2, "reviews": 5 },
+    { "stepKey": "construction/u1-demo/code-generation#1", "decisions": 6, "findingsRaised": 5, "findingsSettled": 2, "reviews": 6 }
+  ],
+  "loops": [
+    { "stepKey": "ideation/intent-capture#1", "exit": "approved", "approval": { "kind": "gate", "at": "2026-12-14T09:15:00Z", "href": "tests/fixtures/record/aidlc-state.md" } },
+    { "stepKey": "ideation/rough-mockups#1", "exit": "reopened", "approval": null },
+    { "stepKey": "inception/requirements-analysis#1", "exit": "waiting", "approval": null },
+    { "stepKey": "construction/u1-demo/functional-design#1", "exit": "no-gate", "approval": null },
+    { "stepKey": "construction/u1-demo/code-generation#1", "exit": "not-checked-again", "approval": { "kind": "plan", "at": "2026-12-15T09:00:00Z", "href": "tests/fixtures/record/construction/u1-demo/code-generation/code-generation-questions.md" } }
+  ],
+  "laps": [
+    { "lapRef": "ideation/intent-capture#1/lap-1", "stepKey": "ideation/intent-capture#1", "lap": 1, "verdict": "READY", "findings": 2, "reviewer": "aidlc-product-lead-agent", "cause": "first", "fixSource": null, "at": "2026-12-14T09:00:00Z", "reviewHref": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md" },
+    { "lapRef": "ideation/rough-mockups#1/lap-1", "stepKey": "ideation/rough-mockups#1", "lap": 1, "verdict": "READY", "findings": 0, "reviewer": "aidlc-product-lead-agent", "cause": "first", "fixSource": null, "at": "2026-12-14T10:00:00Z", "reviewHref": "tests/fixtures/record/ideation/rough-mockups/reviews/review-01.md" },
+    { "lapRef": "inception/requirements-analysis#1/lap-1", "stepKey": "inception/requirements-analysis#1", "lap": 1, "verdict": "NOT-READY", "findings": 1, "reviewer": "aidlc-product-lead-agent", "cause": "first", "fixSource": null, "at": "2026-12-14T11:00:00Z", "reviewHref": "tests/fixtures/record/inception/requirements-analysis/reviews/review-01.md" },
+    { "lapRef": "construction/u1-demo/functional-design#1/lap-1", "stepKey": "construction/u1-demo/functional-design#1", "lap": 1, "verdict": "NOT-READY", "findings": 1, "reviewer": "aidlc-architecture-reviewer-agent", "cause": "first", "fixSource": { "kind": "review", "href": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-02.md" }, "at": "2026-12-15T08:00:00Z", "reviewHref": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-01.md" },
+    { "lapRef": "construction/u1-demo/functional-design#1/lap-2", "stepKey": "construction/u1-demo/functional-design#1", "lap": 2, "verdict": "READY", "findings": 0, "reviewer": "aidlc-architecture-reviewer-agent", "cause": "fix", "fixSource": null, "at": "2026-12-15T08:30:00Z", "reviewHref": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-02.md" },
+    { "lapRef": "construction/u1-demo/code-generation#1/lap-1", "stepKey": "construction/u1-demo/code-generation#1", "lap": 1, "verdict": "NOT-READY", "findings": 1, "reviewer": "aidlc-architecture-reviewer-agent", "cause": "first", "fixSource": { "kind": "diary", "href": "tests/fixtures/record/construction/u1-demo/code-generation/code-summary.md" }, "at": "2026-12-15T09:30:00Z", "reviewHref": "tests/fixtures/record/construction/u1-demo/code-generation/reviews/review-01.md" }
+  ],
+  "agents": [
+    { "runRef": "ideation/intent-capture#1/lead-1", "stepKey": "ideation/intent-capture#1", "role": "lead", "agent": "orchestrator", "kind": "stage-lead", "recordHref": "tests/fixtures/record/aidlc-state.md" },
+    { "runRef": "ideation/intent-capture#1/reviewer-1", "stepKey": "ideation/intent-capture#1", "role": "reviewer", "agent": "aidlc-product-lead-agent", "kind": "review-pass", "recordHref": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md" },
+    { "runRef": "ideation/rough-mockups#1/lead-1", "stepKey": "ideation/rough-mockups#1", "role": "lead", "agent": "orchestrator", "kind": "stage-lead", "recordHref": "tests/fixtures/record/aidlc-state.md" },
+    { "runRef": "ideation/rough-mockups#1/reviewer-1", "stepKey": "ideation/rough-mockups#1", "role": "reviewer", "agent": "aidlc-product-lead-agent", "kind": "review-pass", "recordHref": "tests/fixtures/record/ideation/rough-mockups/reviews/review-01.md" },
+    { "runRef": "ideation/rough-mockups#2/lead-1", "stepKey": "ideation/rough-mockups#2", "role": "lead", "agent": "orchestrator", "kind": "stage-lead", "recordHref": "tests/fixtures/record/aidlc-state.md" },
+    { "runRef": "inception/requirements-analysis#1/lead-1", "stepKey": "inception/requirements-analysis#1", "role": "lead", "agent": "orchestrator", "kind": "stage-lead", "recordHref": "tests/fixtures/record/aidlc-state.md" },
+    { "runRef": "inception/requirements-analysis#1/reviewer-1", "stepKey": "inception/requirements-analysis#1", "role": "reviewer", "agent": "aidlc-product-lead-agent", "kind": "review-pass", "recordHref": "tests/fixtures/record/inception/requirements-analysis/reviews/review-01.md" },
+    { "runRef": "construction/u1-demo/functional-design#1/lead-1", "stepKey": "construction/u1-demo/functional-design#1", "role": "lead", "agent": "orchestrator", "kind": "stage-lead", "recordHref": "tests/fixtures/record/aidlc-state.md" },
+    { "runRef": "construction/u1-demo/functional-design#1/reviewer-1", "stepKey": "construction/u1-demo/functional-design#1", "role": "reviewer", "agent": "aidlc-architecture-reviewer-agent", "kind": "review-pass", "recordHref": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-01.md" },
+    { "runRef": "construction/u1-demo/functional-design#1/reviewer-2", "stepKey": "construction/u1-demo/functional-design#1", "role": "reviewer", "agent": "aidlc-architecture-reviewer-agent", "kind": "review-pass", "recordHref": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-02.md" },
+    { "runRef": "construction/u1-demo/code-generation#1/lead-1", "stepKey": "construction/u1-demo/code-generation#1", "role": "lead", "agent": "orchestrator", "kind": "stage-lead", "recordHref": "tests/fixtures/record/aidlc-state.md" },
+    { "runRef": "construction/u1-demo/code-generation#1/developer-1", "stepKey": "construction/u1-demo/code-generation#1", "role": "developer", "agent": "aidlc-developer-agent", "kind": "code-build", "recordHref": "tests/fixtures/record/construction/u1-demo/code-generation/code-summary.md" },
+    { "runRef": "construction/u1-demo/code-generation#1/reviewer-1", "stepKey": "construction/u1-demo/code-generation#1", "role": "reviewer", "agent": "aidlc-architecture-reviewer-agent", "kind": "review-pass", "recordHref": "tests/fixtures/record/construction/u1-demo/code-generation/reviews/review-01.md" }
+  ],
+  "context": [
+    { "contextKey": "ideation/intent-capture#1/state file/1", "stepKey": "ideation/intent-capture#1", "label": "state file", "recordHref": "tests/fixtures/record/aidlc-state.md" },
+    { "contextKey": "construction/u1-demo/code-generation#1/state file/1", "stepKey": "construction/u1-demo/code-generation#1", "label": "state file", "recordHref": "tests/fixtures/record/aidlc-state.md" },
+    { "contextKey": "ideation/intent-capture#1/step diary/1", "stepKey": "ideation/intent-capture#1", "label": "step diary", "recordHref": "tests/fixtures/record/ideation/intent-capture/intent-capture-questions.md" },
+    { "contextKey": "construction/u1-demo/code-generation#1/step diary/1", "stepKey": "construction/u1-demo/code-generation#1", "label": "step diary", "recordHref": "tests/fixtures/record/construction/u1-demo/code-generation/code-summary.md" },
+    { "contextKey": "ideation/intent-capture#1/rules/1", "stepKey": "ideation/intent-capture#1", "label": "rules", "recordHref": "tests/fixtures/memory/team.md" },
+    { "contextKey": "construction/u1-demo/functional-design#1/step outputs/1", "stepKey": "construction/u1-demo/functional-design#1", "label": "step outputs", "recordHref": "tests/fixtures/record/construction/u1-demo/functional-design" }
+  ],
+  "loopTotals": { "loops": 5, "checks": 6, "checksFailed": 3, "fixedCheckedAgain": 1, "fixedNotCheckedAgain": 1, "approvedByOskari": 2, "resultsApproved": 1 },
+  "events": []
+}

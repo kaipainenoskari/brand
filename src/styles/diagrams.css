@@ -1,0 +1,83 @@
+/*
+ * U6 diagrams (logical-components "Styles"; TS-U6-6, NFR1.10, NFR2.7, NFR2.8,
+ * NFR12.2; review fixes R-03 and R-06). Every rule sits under .dg, and
+ * nothing here moves. The thread has its own file, thread.css. At most 3 KB
+ * after comments and whitespace are removed.
+ */
+.dg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dg .ph {
+  display: none;
+}
+@media (max-width: 40em) {
+  .dg .w {
+    display: none;
+  }
+  .dg .ph {
+    display: block;
+  }
+}
+.dg {
+  margin: var(--space-4) 0;
+  color: var(--text);
+}
+.dg text {
+  fill: currentColor;
+  font-family: var(--font-mono);
+}
+.dg .on {
+  color: var(--accent);
+}
+.dg .au {
+  color: var(--series-1);
+}
+.dg .gy,
+.dg .ln,
+.dg .tr {
+  color: var(--line);
+}
+.dg .dm {
+  opacity: 0.35;
+}
+.dg .ar,
+.dg .ex {
+  stroke-width: 3;
+}
+.night .dg .pr {
+  color: var(--cr-review);
+}
+.night .dg .fx {
+  color: var(--cr-signal);
+}
+.night .dg .au {
+  color: var(--cr-human);
+}
+.dg .nd {
+  fill: var(--surface);
+  stroke: currentColor;
+}
+.dg .vb,
+.dg .lb {
+  color: var(--muted);
+}
+.dg .sr {
+  stroke-width: 2;
+}
+.dg .decisions {
+  color: var(--series-1);
+}
+.dg .raised {
+  color: var(--series-2);
+}
+.dg .settled {
+  color: var(--series-3);
+}
+.dg .bd0 {
+  fill: var(--band);
+}
+.dg .bd1 {
+  fill: none;
+}

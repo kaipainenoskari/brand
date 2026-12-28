@@ -1,0 +1,91 @@
+/*
+ * Design tokens (inception design-system-mapping: "Colour roles", "Type",
+ * "Space and layout"). Every colour is a six-digit hex so the contrast test
+ * can check each pair in both modes (NFR2.4). Mode follows the system
+ * setting; there is no toggle.
+ */
+:root {
+  --bg: #fafaf7;
+  --text: #1a1a1a;
+  --muted: #5c5c58;
+  --rule: #dcdcd6;
+  --accent: #1f4fd1;
+  --surface: #ffffff;
+  --line: #6e6e69;
+  --series-1: #1a1a1a;
+  --series-2: #1f4fd1;
+  --series-3: #5c5c58;
+  --band: #f0f0ea;
+
+  /* The thread's control-room look, the same in both modes and the whole of a dark page. */
+  --cr-bg: #0b0d10;
+  --cr-text: #e8eaed;
+  --cr-muted: #a4abb5;
+  --cr-line: #5a6573;
+  --cr-signal: #5cf2c4;
+  --cr-rule: #2b323b;
+  --cr-review: #ff7a7a;
+  --cr-human: #ffd166;
+
+  --font-text: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 4vw, 2.5rem);
+  --mono-size: 0.875rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+
+  --measure: 68ch;
+  --page-max: 1040px;
+  --radius: 4px;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141414;
+    --text: #ededea;
+    --muted: #a3a39e;
+    --rule: #2e2e2c;
+    --accent: #8ca8ff;
+    --surface: #1c1c1c;
+    --line: #8f8f8a;
+    --series-1: #ededea;
+    --series-2: #8ca8ff;
+    --series-3: #a3a39e;
+    --band: #1e1e1c;
+    --cr-bg: #0b0d10;
+    --cr-text: #e8eaed;
+    --cr-muted: #a4abb5;
+    --cr-line: #5a6573;
+    --cr-signal: #5cf2c4;
+    --cr-rule: #2b323b;
+    --cr-review: #ff7a7a;
+    --cr-human: #ffd166;
+  }
+}
+
+/* Home is always dark (home loop story design): the thread's own colours, page-wide. */
+:root.night {
+  --bg: var(--cr-bg);
+  --text: var(--cr-text);
+  --muted: var(--cr-muted);
+  --rule: var(--cr-rule);
+  --accent: var(--cr-signal);
+  --surface: var(--cr-bg);
+  --line: var(--cr-line);
+  --band: var(--cr-bg);
+  --series-1: var(--cr-text);
+  --series-2: var(--cr-signal);
+  --series-3: var(--cr-muted);
+  color-scheme: dark;
+}

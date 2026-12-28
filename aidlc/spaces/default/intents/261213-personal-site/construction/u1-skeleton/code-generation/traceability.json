@@ -1,0 +1,24 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-skeleton",
+  "upstream_ids": ["FR1.1", "FR2.1", "FR2.2", "FR3.1", "NFR10.1", "NFR10.2", "NFR10.3", "NFR10.4", "NFR5.1", "NFR5.2", "NFR5.3", "NFR5.4", "NFR5.5", "NFR5.6", "NFR5.7", "NFR5.8", "NFR5.9"],
+  "coverage": [
+    { "id": "FR1.1", "status": "N/A", "target": "u2-brand-data" },
+    { "id": "FR2.1", "status": "OK", "target": "scripts/receipts/count.ts" },
+    { "id": "FR2.2", "status": "OK", "target": "src/lib/receipts/link.ts" },
+    { "id": "FR3.1", "status": "OK", "target": "src/pages/index.astro" },
+    { "id": "NFR10.1", "status": "OK", "target": ".github/workflows/check.yml" },
+    { "id": "NFR10.2", "status": "OK", "target": "scripts/verify-built.ts" },
+    { "id": "NFR10.3", "status": "OK", "target": "scripts/receipts/run.ts" },
+    { "id": "NFR10.4", "status": "OK", "target": "vitest.config.ts" },
+    { "id": "NFR5.1", "status": "OK", "target": ".github/workflows/check.yml" },
+    { "id": "NFR5.2", "status": "OK", "target": ".gitignore" },
+    { "id": "NFR5.3", "status": "OK", "target": ".github/workflows/check.yml" },
+    { "id": "NFR5.4", "status": "OK", "target": ".github/workflows/check.yml" },
+    { "id": "NFR5.5", "status": "OK", "target": "vercel.json" },
+    { "id": "NFR5.6", "status": "N/A", "target": "GitHub repository settings set by Oskari at the skeleton checkpoint; no code" },
+    { "id": "NFR5.7", "status": "OK", "target": "src/lib/brand/load.ts" },
+    { "id": "NFR5.8", "status": "OK", "target": "eslint.config.ts" },
+    { "id": "NFR5.9", "status": "N/A", "target": "manual history search by Oskari before making the repository public; no code" }
+  ]
+}

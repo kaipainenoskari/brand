@@ -1,0 +1,17 @@
+{
+  "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": [".astro/types.d.ts", "src", "scripts", "tests", "*.ts"],
+  "exclude": [
+    "dist",
+    "coverage",
+    "node_modules",
+    "tests/.tmp",
+    "tests/fixtures/site-build",
+    ".claude",
+    "aidlc",
+    "docs"
+  ]
+}

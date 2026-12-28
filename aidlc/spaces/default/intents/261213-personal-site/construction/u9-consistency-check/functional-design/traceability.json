@@ -1,0 +1,44 @@
+{
+  "stage": "functional-design",
+  "unit": "u9-consistency-check",
+  "upstream_ids": [
+    "FR9.1",
+    "FR9.2",
+    "FR5.4",
+    "FR5.5"
+  ],
+  "coverage": [
+    {
+      "id": "FR9.1",
+      "status": "OK",
+      "target": "BR1.2, BR1.3, BR1.8, BR2.1, BR2.2, BR2.3, BR2.4, BR3.1, BR3.2, BR4.1, BR4.2, BR5.1, BR5.2, BR6.1, BR6.2, BR8.1, BR8.4, BR9.1, BR10.3, BR10.4"
+    },
+    {
+      "id": "FR9.2",
+      "status": "OK",
+      "target": "BR1.1, BR1.4, BR1.5, BR1.6, BR1.7, BR2.5, BR3.3, BR4.3, BR5.3, BR5.4, BR10.1, BR10.2, BR11.1, BR11.2"
+    },
+    {
+      "id": "FR5.4",
+      "status": "OK",
+      "target": "BR7.2, BR7.3, BR7.4"
+    },
+    {
+      "id": "FR5.5",
+      "status": "OK",
+      "target": "BR7.1"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR8.2",
+      "status": "N/A",
+      "target": "FR5.2 (every piece lists its sources) at launch; U4 and U5 own FR5.2 on the story map and handed the launch failure to U9"
+    },
+    {
+      "id": "BR8.3",
+      "status": "N/A",
+      "target": "FR5.1 (two guides and three notes at launch); U4 and U5 own FR5.1 on the story map and handed the launch count to U9"
+    }
+  ]
+}

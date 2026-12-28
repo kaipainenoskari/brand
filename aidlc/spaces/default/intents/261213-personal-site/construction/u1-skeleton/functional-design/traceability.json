@@ -1,0 +1,32 @@
+{
+  "stage": "functional-design",
+  "unit": "u1-skeleton",
+  "upstream_ids": [
+    "FR1.1",
+    "FR2.1",
+    "FR2.2",
+    "FR3.1"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "N/A",
+      "target": "u2-brand-data"
+    },
+    {
+      "id": "FR2.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR2.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "frontend-components.md"
+    }
+  ]
+}

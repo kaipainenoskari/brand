@@ -1,0 +1,11 @@
+dist
+.astro
+coverage
+.claude
+aidlc
+docs
+bun.lock
+src/data/receipts.json
+tests/fixtures
+tests/receipts/__snapshots__
+out

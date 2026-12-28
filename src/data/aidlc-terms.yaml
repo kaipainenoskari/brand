@@ -1,0 +1,20 @@
+# Words from the AI-DLC framework that the general part of a guide must not use
+# (FR5.4, NFR13). The build warns on each one it finds; the launch check fails.
+#
+# A term matches case-sensitively, exactly as written here, when no letter or
+# digit touches it. The spaces in a phrase also match a line break. Plurals are
+# not worked out, so list each form you mean. Code, comments and link URLs are
+# never searched.
+terms:
+  - AI-DLC
+  - Inception
+  - Construction phase
+  - Operation phase
+  - Bolt
+  - Bolts
+  - Unit of work
+  - Units of work
+  - Functional Design
+  - NFR Design
+  - Code Generation
+  - aidlc-state

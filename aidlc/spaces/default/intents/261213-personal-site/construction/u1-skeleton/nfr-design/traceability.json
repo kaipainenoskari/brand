@@ -1,0 +1,34 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-skeleton",
+  "upstream_ids": [
+    "NFR10.1",
+    "NFR10.2",
+    "NFR10.3",
+    "NFR10.4",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR5.7",
+    "NFR5.8",
+    "NFR5.9"
+  ],
+  "coverage": [
+    { "id": "NFR10.1", "status": "OK", "target": "performance-design.md: fail-fast check order, Bun cache, 10-minute timeout" },
+    { "id": "NFR10.2", "status": "OK", "target": "performance-design.md: no client directives, verify:built no-script check" },
+    { "id": "NFR10.3", "status": "OK", "target": "performance-design.md: single-file read, printed run time" },
+    { "id": "NFR10.4", "status": "OK", "target": "performance-design.md: Vitest V8 lines threshold 80 with include/exclude" },
+    { "id": "NFR5.1", "status": "OK", "target": "security-design.md: no secrets referenced in workflow or check" },
+    { "id": "NFR5.2", "status": "OK", "target": "security-design.md: .gitignore list" },
+    { "id": "NFR5.3", "status": "OK", "target": "security-design.md: workflow settings table" },
+    { "id": "NFR5.4", "status": "OK", "target": "security-design.md: actions pinned to full SHA" },
+    { "id": "NFR5.5", "status": "OK", "target": "security-design.md: frozen install in Actions and vercel.json" },
+    { "id": "NFR5.6", "status": "OK", "target": "security-design.md: repository settings at checkpoint" },
+    { "id": "NFR5.7", "status": "OK", "target": "security-design.md: safe YAML, strict Zod, escaping, link checks" },
+    { "id": "NFR5.8", "status": "OK", "target": "security-design.md: read-only input, atomic write, no-restricted-imports" },
+    { "id": "NFR5.9", "status": "OK", "target": "security-design.md: pre-public search of aidlc/ folder" }
+  ]
+}

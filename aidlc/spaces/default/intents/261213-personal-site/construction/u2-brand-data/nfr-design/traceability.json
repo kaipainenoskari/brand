@@ -1,0 +1,21 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-brand-data",
+  "upstream_ids": ["NFR5.1", "NFR5.9", "NFR10.1", "NFR10.4", "NFR6.1", "NFR6.2", "NFR6.3", "NFR2.1", "NFR7.1", "NFR7.2", "NFR8.1", "NFR11.1", "NFR10.5", "NFR5.7"],
+  "coverage": [
+    { "id": "NFR5.1", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR5.9", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR10.1", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR10.4", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR6.1", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR6.2", "status": "OK", "target": "security-design.md#precise-contracts-review-fixes" },
+    { "id": "NFR6.3", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR2.1", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR7.1", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR7.2", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR8.1", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR11.1", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR10.5", "status": "OK", "target": "security-design.md#patterns" },
+    { "id": "NFR5.7", "status": "OK", "target": "security-design.md#patterns" }
+  ]
+}

@@ -1,0 +1,24 @@
+---
+import { stillPicture } from '../../lib/diagrams/still.ts';
+import { buildThread, type ThreadStep } from '../../lib/diagrams/thread.ts';
+import { THREAD_FIGCAPTION } from '../../lib/site/copy.ts';
+
+/** The thread as a still picture, for before the script starts and for readers without it. */
+interface Props {
+  steps: readonly ThreadStep[];
+}
+
+const still = stillPicture(buildThread(Astro.props.steps));
+const { width, height } = still;
+---
+
+<figure class="dg still">
+  <svg aria-hidden="true" viewBox={`0 0 ${width} ${height}`} width={width} height={height}>
+    {still.lines.map((line) => (
+      <path class={line.far ? `${line.kind} far` : line.kind} d={line.d} />
+    ))}
+    <path class="dots open" d={still.problems} />
+    <path class="dots gold" d={still.approvals} />
+  </svg>
+  <figcaption>{THREAD_FIGCAPTION}</figcaption>
+</figure>
