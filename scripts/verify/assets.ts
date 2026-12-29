@@ -11,7 +11,7 @@ import { SITE } from './types.ts';
 
 export const FONT_LIMIT = 60 * 1024;
 export const PHOTO_LIMIT = 40 * 1024;
-export const PHOTO_SIZE = '160';
+export const PHOTO_SIZE = '320';
 
 /** The `dist/` paths every `@font-face` `url()` points at, resolved against its stylesheet. */
 export function fontFaceUrls(css: ReadonlyMap<string, string>): string[] {

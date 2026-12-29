@@ -37,6 +37,8 @@ function hasThreadText(figure: ElementNode): boolean {
 /** A table, a list, or U5's `div.table-wrap` whose first element child is a table. */
 function isTextVersion(element: ElementNode): boolean {
   if (['table', 'ul', 'ol'].includes(element.name)) return true;
+  // A folded table is one press away for everyone.
+  if (element.name === 'details') return byName(element, 'table').length > 0;
   if (element.name !== 'div' || !hasClass(element, 'table-wrap')) return false;
   const first = element.children.find((child) => child.type === ELEMENT_NODE);
   return (first as ElementNode | undefined)?.name === 'table';

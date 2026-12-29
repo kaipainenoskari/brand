@@ -11,11 +11,13 @@ import RunningTotalsTable from '../components/RunningTotalsTable.astro';
 import ShownCount from '../components/ShownCount.astro';
 import ShownCounts from '../components/ShownCounts.astro';
 import TimelineStep from '../components/TimelineStep.astro';
+import LoopNumbers from '../components/diagrams/LoopNumbers.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { DESCRIPTIONS, GLOSS, HONEST_LINE_AFTER_COUNT } from '../lib/site/copy.ts';
+import { DESCRIPTIONS, GLOSS, HONEST_LINE_AFTER_COUNT, RECORD_SECTIONS } from '../lib/site/copy.ts';
 import { getSiteData } from '../lib/site/data.ts';
 import { beginPage } from '../lib/site/shown.ts';
 import { agentsView, hasAgentData } from '../lib/site/views/agents.ts';
+import { loopsView } from '../lib/site/views/diagrams.ts';
 import { countedOn } from '../lib/site/views/counted-on.ts';
 import { findingGroups, findingTotals } from '../lib/site/views/findings.ts';
 import {
@@ -26,6 +28,7 @@ import {
   RECORD_PAGE,
 } from '../lib/site/views/loop.ts';
 import { timelineGroups } from '../lib/site/views/timeline.ts';
+import '../styles/reading.css';
 
 // The full record (Work page scene design; FR2.7, FR2.8, FR4.1 to FR4.5): each
 // part of the build as plain lists, with every count linked to its record.
@@ -40,19 +43,25 @@ const approvals = approvalsView(RECORD_PAGE);
 const groups = timelineGroups(data, RECORD_PAGE);
 const totals = findingTotals(RECORD_PAGE);
 const findings = findingGroups(data);
+const numbers = loopsView(data, RECORD_PAGE)?.numbers ?? [];
 ---
 
 <BaseLayout title={`Full record · ${name}`} description={DESCRIPTIONS.record} current="none">
   <h1>Full record</h1>
-  <p class="back-link">
-    <a href="/work/">Back to Work</a>
-  </p>
-
-  <h2>How this site was built</h2>
-  {data.stepLines.story.map((paragraph) => (
-    <p>{paragraph}</p>
-  ))}
-  <CountedOn counted={counted} />
+  <div class="intro">
+    {data.stepLines.story.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+    <CountedOn counted={counted} />
+  </div>
+  <ul class="jump">
+    {RECORD_SECTIONS.map((section) => (
+      <li>
+        <a href={section.href}>{section.label}</a>
+      </li>
+    ))}
+  </ul>
+  {numbers.length > 0 && <LoopNumbers numbers={numbers} big />}
 
   <h2 id="agent-graph">Agent graph</h2>
   {agents !== null && (
@@ -63,7 +72,7 @@ const findings = findingGroups(data);
   )}
   <GuideBackLink link={guideBackLink(data, '#agent-graph')} />
 
-  <h2 id="loop">Loop</h2>
+  <h2 id="loop">Loops</h2>
   <DiagramSlot name="work-loop" data={{ rows, running }} />
   <LoopTable rows={rows} />
   <p class="gloss">reviews {GLOSS.reviewPass}</p>

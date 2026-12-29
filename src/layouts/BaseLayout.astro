@@ -17,17 +17,17 @@ interface Props {
   description: string;
   current: HeaderCurrent;
   noindex?: boolean;
-  /** Always dark, with a full-width main: Home, where the loop story opens the page. */
-  night?: boolean;
+  /** A main as wide as the screen, with the header over it: Home and Work. */
+  full?: boolean;
 }
 
-const { title, description, current, noindex = false, night = false } = Astro.props;
+const { title, description, current, noindex = false, full = false } = Astro.props;
 const { brand } = await getSiteData();
 const name = brand.data.profile.name;
 ---
 
 <!doctype html>
-<html lang="en" class={night ? 'night' : undefined}>
+<html lang="en" class={full ? 'full' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

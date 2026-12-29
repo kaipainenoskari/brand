@@ -6,9 +6,10 @@ import { stripComments } from './css.ts';
  * accepted, so every token can be checked exactly.
  */
 
+/** The dark set the screen always shows, and the light set for print. */
 export interface Tokens {
-  light: Record<string, string>;
-  dark: Record<string, string>;
+  screen: Record<string, string>;
+  print: Record<string, string>;
 }
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -27,26 +28,23 @@ function rootOutsideMedia(text: string): string {
   return /:root\s*\{([^}]*)\}/.exec(withoutMedia)?.[1] ?? '';
 }
 
-function rootInDarkMedia(text: string): string {
-  const media =
-    /@media[^{]*prefers-color-scheme\s*:\s*dark[^{]*\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}/.exec(
-      text,
-    )?.[1] ?? '';
+function rootInPrint(text: string): string {
+  const media = /@media\s+print\s*\{((?:[^{}]*\{[^{}]*\})*[^{}]*)\}/.exec(text)?.[1] ?? '';
   return /:root\s*\{([^}]*)\}/.exec(media)?.[1] ?? '';
 }
 
 /**
- * Reads the named colour tokens in both modes. Throws, naming the token and
+ * Reads the named colour tokens for the screen and for paper. Throws, naming the token and
  * the mode, when one is missing or is not a six-digit hex.
  */
 export function parseTokens(css: string, names: readonly string[]): Tokens {
   const text = stripComments(css);
   const modes = {
-    light: declarations(rootOutsideMedia(text)),
-    dark: declarations(rootInDarkMedia(text)),
+    screen: declarations(rootOutsideMedia(text)),
+    print: declarations(rootInPrint(text)),
   };
-  const tokens: Tokens = { light: {}, dark: {} };
-  for (const mode of ['light', 'dark'] as const) {
+  const tokens: Tokens = { screen: {}, print: {} };
+  for (const mode of ['screen', 'print'] as const) {
     for (const name of names) {
       const value = modes[mode][name];
       if (value === undefined) {

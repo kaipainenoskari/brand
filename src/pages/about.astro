@@ -7,6 +7,8 @@ import { DESCRIPTIONS, NOW } from '../lib/site/copy.ts';
 import { getSiteData } from '../lib/site/data.ts';
 import { beginPage } from '../lib/site/shown.ts';
 import type { DatedRow } from '../lib/site/types.ts';
+import '../styles/loose.css';
+import '../styles/reading.css';
 import {
   contactView,
   educationRows,
@@ -14,7 +16,8 @@ import {
   photoView,
 } from '../lib/site/views/profile.ts';
 
-// The About page (FR6.1 to FR6.4).
+// The About page (FR6.1 to FR6.4; reading pages design): the person first, then
+// what they have worked on beside a loose thread that curls at each role.
 const data = await getSiteData();
 beginPage('/about');
 const profile = data.brand.data.profile;
@@ -26,51 +29,63 @@ const sections: { heading: string; marker: 'experience' | 'education'; rows: Dat
 ---
 
 <BaseLayout title={`About · ${profile.name}`} description={DESCRIPTIONS.about} current="about">
-  <h1>About</h1>
-  {picture !== null && (
-    <div class="about-photo">
-      <Picture
-        src={photo}
-        formats={['avif', 'webp']}
-        fallbackFormat="webp"
-        widths={[160, 320]}
-        sizes="160px"
-        width={160}
-        height={160}
-        alt={picture.alt}
-        loading="eager"
-        decoding="async"
-      />
+  <div class="me">
+    {picture !== null && (
+      <div class="about-photo">
+        <Picture
+          src={photo}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[320, 640]}
+          sizes="(max-width: 800px) 224px, 320px"
+          width={320}
+          height={320}
+          alt={picture.alt}
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    )}
+    <div>
+      <h1>{profile.shortBio}</h1>
+      <div id="contact">
+        <ContactLine contact={contactView(data.brand)} />
+      </div>
     </div>
-  )}
-  <p>{profile.shortBio}</p>
+  </div>
 
-  <h2 id="at-smartly">At Smartly</h2>
-  <p>{profile.atSmartly}</p>
+  <div class="loose life" data-loose>
+    <svg aria-hidden="true">
+      <path></path>
+      <path></path>
+    </svg>
+    <section data-curl>
+      <h2 id="at-smartly">At Smartly</h2>
+      <p>{profile.atSmartly}</p>
+    </section>
 
-  {sections.map((section) => (
-    <>
-      <h2>{section.heading}</h2>
-      <ul class="dated-list">
-        {section.rows.map((row) => (
-          <li data-testid={`${section.marker}-${row.id}`}>
-            <p>
-              <strong data-testid="row-title">{row.title}</strong>{' '}
-              <span class="muted" data-testid="row-subtitle">
-                {row.subtitle}
-              </span>
-            </p>
-            <p class="mono" data-testid="row-dates">
-              <time datetime={row.start}>{row.start}</time> –{' '}
-              {row.end === null ? NOW : <time datetime={row.end}>{row.end}</time>}
-            </p>
-            {row.summary !== null && <p data-testid="row-summary">{row.summary}</p>}
-          </li>
-        ))}
-      </ul>
-    </>
-  ))}
-
-  <h2 id="contact">Contact</h2>
-  <ContactLine contact={contactView(data.brand)} />
+    {sections.map((section) => (
+      <section>
+        <h2>{section.heading}</h2>
+        <ul class="dated-list">
+          {section.rows.map((row) => (
+            <li data-curl data-testid={`${section.marker}-${row.id}`}>
+              <p>
+                <strong data-testid="row-title">{row.title}</strong>{' '}
+                <span class="muted" data-testid="row-subtitle">
+                  {row.subtitle}
+                </span>
+              </p>
+              <p class="mono" data-testid="row-dates">
+                <time datetime={row.start}>{row.start}</time> –{' '}
+                {row.end === null ? NOW : <time datetime={row.end}>{row.end}</time>}
+              </p>
+              {row.summary !== null && <p data-testid="row-summary">{row.summary}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
 </BaseLayout>
+<script src="../scripts/about.ts"></script>

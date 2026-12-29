@@ -197,6 +197,12 @@ export const SCENE_WORDS = {
 
 export const CHART_FIGCAPTION =
   'Decisions, findings raised and findings settled, added up step by step across the build, with its phases shaded.';
+/** The chart's lines, by their class. */
+export const CHART_KEY = [
+  ['raised', 'Findings raised'],
+  ['decisions', 'Decisions'],
+  ['settled', 'Findings settled'],
+] as const;
 export const CHART_MARKER_LABEL = 'this step';
 export const AGENT_GRAPH_FIGCAPTION =
   'The orchestrator directs each agent and writes the shared record; each agent reads the parts of the record it needs.';
@@ -204,6 +210,15 @@ export const GENERAL_AGENT_GRAPH_FIGCAPTION =
   'An orchestrator directs a lead agent, a reviewer agent and a developer agent; it writes a shared record that each of them reads.';
 export const GENERAL_LOOP_FIGCAPTION =
   'One loop: an agent writes, a reviewer agent verifies, a problem found is fixed and verified again, then Oskari reviews and the next loop starts.';
+
+/** The links at the top of the full record. */
+export const RECORD_SECTIONS = [
+  { label: 'Agent graph', href: '#agent-graph' },
+  { label: 'Loops', href: '#loop' },
+  { label: 'Timeline', href: '#timeline' },
+  { label: 'Review findings', href: '#findings' },
+  { label: 'Back to Work', href: '/work/' },
+] as const;
 
 /** The build warning for a label cut to fit its diagram (BR1.6). */
 export function labelCut(page: string, label: string): string {

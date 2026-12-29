@@ -77,7 +77,7 @@ describe('page-total', () => {
     variant(
       'index.html',
       '<h2>The proof</h2>',
-      '<h2>The proof</h2><picture><source srcset="/_astro/p.AbCdEf12.avif 1x, /_astro/p2.AbCdEf12.avif 2x" type="image/avif"><img src="/_astro/p.AbCdEf12.webp" alt="p" width="160" height="160"></picture>',
+      '<h2>The proof</h2><picture><source srcset="/_astro/p.AbCdEf12.avif 1x, /_astro/p2.AbCdEf12.avif 2x" type="image/avif"><img src="/_astro/p.AbCdEf12.webp" alt="p" width="320" height="320"></picture>',
     );
 
   it('counts the largest file of each picture once', () => {

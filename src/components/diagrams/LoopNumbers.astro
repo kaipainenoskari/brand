@@ -5,15 +5,17 @@ import ShownCount from '../ShownCount.astro';
 /** The six numbers of BR3.1 as ShownCounts; a number that did not resolve is not in the list. */
 interface Props {
   numbers: readonly LoopNumberView[];
+  /** Set large, as the full record opens. */
+  big?: boolean;
 }
 
-const { numbers } = Astro.props;
+const { numbers, big = false } = Astro.props;
 ---
 
-<ul class="loop-numbers">
+<ul class:list={['loop-numbers', { big }]}>
   {numbers.map((item) => (
     <li>
-      <ShownCount number={item.number} />
+      <ShownCount number={item.number} big={big} />
     </li>
   ))}
 </ul>

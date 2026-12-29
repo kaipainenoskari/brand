@@ -5,11 +5,10 @@ import type { RunningTotalRow } from '../../lib/site/types.ts';
 import { loopsView } from '../../lib/site/views/diagrams.ts';
 import EveryLoopList from './EveryLoopList.astro';
 import LoopChart from './LoopChart.astro';
-import LoopNumbers from './LoopNumbers.astro';
 
 /**
- * The full record's loop section: the loop totals, every loop as a list, and
- * the running-totals chart. U5's rows are not used: the views ask for their
+ * The full record's loop section: every loop as a list and the running-totals
+ * chart. The loop totals open the page. U5's rows are not used: the views ask for their
  * own numbers (review fix R-01).
  */
 interface Props {
@@ -26,9 +25,6 @@ const view = loopsView(await getSiteData(), page);
     <li>{NO_LOOPS_YET}</li>
   </ul>
 ) : (
-  <>
-    <LoopNumbers numbers={view.numbers} />
-    <EveryLoopList rings={view.rings} />
-  </>
+  <EveryLoopList rings={view.rings} />
 )}
 <LoopChart size="full" running={running} slotName="work-loop" page={page} />

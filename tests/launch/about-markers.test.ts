@@ -9,7 +9,7 @@ const SOURCE = readFileSync('src/pages/about.astro', 'utf8');
 const MARKERS: [string, string][] = [
   ['the experience marker', "marker: 'experience',"],
   ['the education marker', "marker: 'education',"],
-  ['the row marker', '<li data-testid={`${section.marker}-${row.id}`}'],
+  ['the row marker', '<li data-curl data-testid={`${section.marker}-${row.id}`}'],
   ['row-title', 'data-testid="row-title"'],
   ['row-subtitle', 'data-testid="row-subtitle"'],
   ['row-dates', 'data-testid="row-dates"'],

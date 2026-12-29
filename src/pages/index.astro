@@ -5,6 +5,7 @@ import MethodCard from '../components/MethodCard.astro';
 import NoteListItem from '../components/NoteListItem.astro';
 import ReceiptCard from '../components/ReceiptCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/full.css';
 import { getSiteData } from '../lib/site/data.ts';
 import { beginPage } from '../lib/site/shown.ts';
 import { countedOn } from '../lib/site/views/counted-on.ts';
@@ -20,7 +21,7 @@ const latest = latestItems(data);
 const counted = countedOn(data.exported);
 ---
 
-<BaseLayout title={profile.name} description={profile.identityLine} current="home" night>
+<BaseLayout title={profile.name} description={profile.identityLine} current="home" full>
   <DiagramSlot name="home-hero" data={{ title: profile.identityLine }} />
   <div class="wrap">
     {methods.length > 0 && (

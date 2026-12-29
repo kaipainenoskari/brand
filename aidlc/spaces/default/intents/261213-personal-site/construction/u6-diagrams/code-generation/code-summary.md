@@ -265,3 +265,30 @@ Left for Oskari: "Work goes back until it passes" in `src/data/research.yaml` is
 **Second look (2026-12-29):** a new reviewer checked these fixes and found them complete: ready, with three minor notes. AI-DLC accepted the first review and would not open another, so this one is not in its record. Two notes are fixed: Pause keeps the step's name and Play starts that step again, and the name has a backing where it lies on the ring. The third is left: at 320 pixels wide the site's header wraps over the drawing.
 
 **A jump on Home, found while measuring:** when the script arrived after the first paint, the opening words moved (layout shift 0.579 on a phone, also in the version pushed before). They now stand in the same place with and without the script; with the script held back 0, 150 and 600 ms the shift is 0.
+
+## Restyle of the reading pages (2026-12-29)
+
+Built from `docs/superpowers/specs/2026-12-29-reading-pages-design.md` (message 5bf2d3fc).
+
+- **Look:** `tokens.css` holds one dark set and one light set for paper. `reading.css` styles the reading pages, `full.css` (was `night.css`) only Home and Work, `loose.css` the thread beside a list.
+- **Guides:** `guide-drawing.ts` draws the loop as one unbroken thread and the agents as balls of thread. `GuideDrawing.astro` lays the names over them as ordinary text, so they never shrink with the picture. `pull.ts` decides how much thread is out, `web.ts` makes the agents buttons.
+- **About:** `loose.ts` now curls at every `data-curl`, so Work and About share it.
+- **Full record:** `layout-agent-graph.ts` draws balls and spools. The verbs moved from the lines to the list below the graph, where they already stood. The loop totals open the page in large type, and the chart has a key.
+- **Work:** the opening words are narrower, so the ring stays clear of them. A test turns the real ring all the way round at 1024, 1280, 1440 and 1920 px; with the old width it fails.
+- **Checks:** `verify:built` allows one script each on Home, Work, Guides, the pages under it and About. A folded table counts as a figure's text version. The photo is 320 px.
+
+**Measured:** the full check passes with 2,280 tests. Chrome, Firefox and WebKit pass 110 checks each on the reading pages at 320 to 1440 px (overlap, sideways scroll, scroll drawing, picking by mouse and keyboard, no script, reduced motion, print, light system setting), and Home's and Work's own browser tests still pass. The largest style sheet total is 19.3 KB of 20 KB.
+
+**Not verified here:** a real phone, Safari itself and a screen reader.
+
+**Fixes after the independent review (2026-12-29):**
+
+- **Menu at 320 px:** its links have space between them again and their tap areas no longer overlap. The gap was removed earlier to keep the menu on one line; smaller type does that now.
+- **Narrow screens:** a guide opens with its heading, then the drawing, then the picked agent's sentence, in the same order as the keyboard.
+- **Print:** the whole thread is on paper, also when the page was never scrolled.
+- **Loop drawing:** "Problem found" and "Passed" stand over their own curls, so the names read left to right in order.
+- **Full record's graph on phones:** no line crosses a knot it does not touch, and names are 14 px or more on a 390 px screen. Tests hold both.
+- **Tests:** the guides' two scripts run on a stand-in page, and the names over the loop drawing are checked for order and overlap at five widths. Overlap in real browsers is still checked by hand-run scripts, because the project has no browser test tool.
+- **Functional design:** a dated note says what replaced the general diagrams.
+
+Left as it is: `scripts/verify-built.ts` has no coverage floor of its own; the full check runs it.

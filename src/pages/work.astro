@@ -7,6 +7,8 @@ import { getSiteData } from '../lib/site/data.ts';
 import { loadResearch } from '../lib/site/research.ts';
 import { beginPage } from '../lib/site/shown.ts';
 import { WORK_PAGE } from '../lib/site/views/scene.ts';
+import '../styles/full.css';
+import '../styles/loose.css';
 import '../styles/scene.css';
 
 // The Work page (work scene design): the build to explore, then how Oskari
@@ -18,7 +20,7 @@ const research = await loadResearch();
 const { questions, learning } = research;
 ---
 
-<BaseLayout title={`Work · ${name}`} description={DESCRIPTIONS.work} current="work" night>
+<BaseLayout title={`Work · ${name}`} description={DESCRIPTIONS.work} current="work" full>
   <WorkScene page={WORK_PAGE} />
   <div class="research">
     <h2>{research.heading}</h2>
@@ -30,7 +32,7 @@ const { questions, learning } = research;
       </svg>
       <ol>
         {research.topics.map((topic) => (
-          <li>
+          <li data-curl>
             <h3>{topic.title}</h3>
             {topic.text.map((text) => (
               <p>

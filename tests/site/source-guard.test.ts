@@ -25,10 +25,12 @@ const ASTRO_BANNED: [string, RegExp][] = [
   ['style=', /\sstyle\s*=/i],
 ];
 
-/** The two components that may load a script, each its own (home loop story and work scene designs). */
+/** The files that may load a script, each its own (home loop story, work scene and reading pages designs). */
 const SCRIPTS: Readonly<Record<string, string>> = {
   'src/components/diagrams/ThreadSection.astro': '<script src="../../scripts/thread.ts"></script>',
   'src/components/diagrams/WorkScene.astro': '<script src="../../scripts/work.ts"></script>',
+  'src/components/diagrams/GuideDrawing.astro': '<script src="../../scripts/guide.ts"></script>',
+  'src/pages/about.astro': '<script src="../scripts/about.ts"></script>',
 };
 
 export function astroProblems(file: string, source: string): string[] {
@@ -107,7 +109,10 @@ describe('src/', () => {
     const css = files.filter((file) => file.endsWith('.css'));
     expect(css).toEqual([
       'src/styles/diagrams.css',
-      'src/styles/night.css',
+      'src/styles/full.css',
+      'src/styles/guide-drawing.css',
+      'src/styles/loose.css',
+      'src/styles/reading.css',
       'src/styles/scene.css',
       'src/styles/site.css',
       'src/styles/thread.css',

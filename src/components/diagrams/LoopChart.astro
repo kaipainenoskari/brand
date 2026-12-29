@@ -1,6 +1,6 @@
 ---
 import { layoutLoopChart } from '../../lib/diagrams/layout-loop-chart.ts';
-import { CHART_FIGCAPTION, labelCut } from '../../lib/site/copy.ts';
+import { CHART_FIGCAPTION, CHART_KEY, labelCut } from '../../lib/site/copy.ts';
 import { getSiteData } from '../../lib/site/data.ts';
 import type { RunningTotalRow } from '../../lib/site/types.ts';
 import { loopChartModel, phaseBands } from '../../lib/site/views/diagrams.ts';
@@ -43,5 +43,15 @@ const box = (layout: { viewBox: readonly [number, number] }) => {
   <svg class="ph" aria-hidden="true" {...box(phone)}>
     <SvgParts parts={phone.parts} />
   </svg>
-  <figcaption>{CHART_FIGCAPTION}</figcaption>
+  <figcaption>
+    {CHART_FIGCAPTION}
+    <span class="key">
+      {CHART_KEY.map(([kind, label]) => (
+        <span class={kind}>
+          <i></i>
+          {label}
+        </span>
+      ))}
+    </span>
+  </figcaption>
 </figure>

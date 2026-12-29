@@ -1,8 +1,8 @@
 /**
- * The general diagrams' constants (u6 Q3 A, BR4.1): role names, line verbs
- * and the loop's parts, with no numbers. They are drawn at three sizes from
- * this one file. Every word here is on the NFR7.8 pre-launch content review
- * list, with `src/lib/site/copy.ts`.
+ * The general diagrams' constants (u6 Q3 A, BR4.1; reading pages design):
+ * role names, line verbs and the loop's parts, with no numbers. Every word
+ * here is on the NFR7.8 pre-launch content review list, with
+ * `src/lib/site/copy.ts`.
  */
 
 export type GeneralVerb = 'directs' | 'writes' | 'reads';
@@ -14,9 +14,9 @@ export interface GeneralAgentGraph {
   lines: readonly { from: string; verb: GeneralVerb; to: string }[];
 }
 
-const LEAD = 'orchestrator';
-const AGENTS = ['lead agent', 'reviewer agent', 'developer agent'] as const;
-const RECORD = 'shared record';
+const LEAD = 'Orchestrator';
+const AGENTS = ['Lead agent', 'Reviewer agent', 'Developer agent'] as const;
+const RECORD = 'Shared record';
 
 export const GENERAL_AGENT_GRAPH: GeneralAgentGraph = {
   lead: LEAD,
@@ -29,15 +29,15 @@ export const GENERAL_AGENT_GRAPH: GeneralAgentGraph = {
   ],
 };
 
-export interface GeneralLoop {
-  /** The three parts of the ring, in order. */
-  parts: readonly ['verify', 'problem found', 'fix'];
-  entry: string;
-  exit: string;
-}
+/** What each knot of the graph is connected to: lead, agents, record. */
+export const GRAPH_SENTENCES: readonly string[] = [
+  'The orchestrator directs every agent and writes the shared record.',
+  ...AGENTS.map(
+    (agent) =>
+      `The ${agent.toLowerCase()} is directed by the orchestrator and reads the shared record.`,
+  ),
+  'The shared record is written by the orchestrator and read by every agent.',
+];
 
-export const GENERAL_LOOP: GeneralLoop = {
-  parts: ['verify', 'problem found', 'fix'],
-  entry: 'agent writes',
-  exit: 'Oskari reviews → next loop',
-};
+/** The moments of one loop, in order, as the guide's drawing names them. */
+export const LOOP_MOMENTS = ['Write', 'Problem found', 'Fix', 'Passed', 'Oskari approves'] as const;

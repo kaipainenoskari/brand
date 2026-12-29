@@ -157,3 +157,11 @@ None at run time. At build time: U5's build-scoped site data (the export, the vi
 - The replay plays once and rests lit, with a Replay checkbox, instead of holding 3 s and looping (Q5 A).
 - "Steps approved by Oskari" reads U3's `loopExits` source with exit `approved` (Q6 A, review fix R-07).
 - The control-room look stays inside the live graph panels (Q7 A).
+
+### Note from Deployment Execution, restyle of the reading pages (2026-12-29)
+
+Replaces what this document and `rules.md` BR4 say about the general diagrams (design: `docs/superpowers/specs/2026-12-29-reading-pages-design.md`):
+
+- `GeneralDiagram` has one size and draws only Home's two method cards, as shapes without words.
+- `GuideDrawing.astro` fills `guide-general` (size `guide`) and `guide-card-thumbnail` (size `row`). Its geometry is in `guide-drawing.ts`, its words in `general.ts` (`GRAPH_SENTENCES`, `LOOP_MOMENTS`). `GENERAL_LOOP` is gone. It carries no number, as BR4.1 asks.
+- `layoutAgentGraph` draws balls and spools. On phones the agents stand on the left and the context on the right.

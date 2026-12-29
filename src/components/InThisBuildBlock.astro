@@ -1,5 +1,10 @@
 ---
-import { GLOSS, HONEST_LINE_AFTER_COUNT, SEE_WORK } from '../lib/site/copy.ts';
+import {
+  GLOSS,
+  HONEST_LINE_AFTER_COUNT,
+  RUNNING_TOTALS_CAPTION,
+  SEE_WORK,
+} from '../lib/site/copy.ts';
 import type { AgentsView, WorkedStepView } from '../lib/site/types.ts';
 import Approval from './Approval.astro';
 import DiagramSlot from './DiagramSlot.astro';
@@ -52,7 +57,10 @@ const props = Astro.props;
         name="guide-in-this-build-chart"
         data={{ row: props.worked.row, running: props.worked.running }}
       />
-      <RunningTotalsTable rows={props.worked.running} />
+      <details class="more">
+        <summary>{RUNNING_TOTALS_CAPTION}</summary>
+        <RunningTotalsTable rows={props.worked.running} />
+      </details>
       <p>
         <a href="/record/#loop" data-testid="see-work-link">
           {SEE_WORK}

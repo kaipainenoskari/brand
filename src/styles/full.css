@@ -1,9 +1,8 @@
 /*
- * What Home and Work share: the frame of a page that is always dark, and the
- * thread as a still picture. The colours are in tokens.css.
+ * What Home and Work share: a main as wide as the screen with the header over
+ * it, and the thread as a still picture.
  */
-/* Dark pages: Home and Work. */
-.night main {
+.full main {
   max-width: none;
   padding: 0;
 }
@@ -13,28 +12,17 @@
   margin-inline: auto;
   padding: 0 var(--space-3) var(--space-6);
 }
-.night .site-header {
+.full .site-header {
   position: absolute;
   inset: 0 0 auto;
   z-index: 3;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  max-width: none;
-  padding: var(--space-3) clamp(1.25rem, 5vw, 4.5rem);
-  border-bottom: 0;
   pointer-events: none;
 }
-.night .site-header a {
+.full .site-header a {
   pointer-events: auto;
 }
-@media (max-width: 420px) {
-  .night .site-nav ul {
-    column-gap: var(--space-3);
-  }
-}
 @media print {
-  .night .site-header {
+  .full .site-header {
     position: static;
   }
 }

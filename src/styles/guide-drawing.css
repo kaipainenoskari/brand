@@ -1,0 +1,233 @@
+/*
+ * The guides' drawings (reading pages design). The names are ordinary text
+ * laid over the picture, so they keep their size on every screen. Nothing
+ * here moves by itself.
+ */
+.drawing path,
+.drawing circle {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.drawing .ghost {
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+.drawing .pulled {
+  stroke: var(--cr-text);
+  stroke-width: 3.4;
+}
+.drawing .lead {
+  stroke: var(--cr-line);
+}
+.drawing .bad {
+  stroke: var(--cr-review);
+}
+.drawing .good {
+  stroke: var(--cr-signal);
+}
+.drawing .gold {
+  stroke: var(--cr-human);
+}
+.drawing .strand {
+  stroke: var(--line);
+  stroke-width: 1.8;
+}
+.drawing .strand.lit {
+  stroke: var(--accent);
+  stroke-width: 2.6;
+}
+.drawing circle {
+  fill: var(--bg);
+}
+.drawing .knot path {
+  stroke: var(--text);
+  stroke-width: 1.3;
+}
+.drawing .knot.dim path {
+  stroke: var(--line);
+}
+
+/* The names, each over its own place in the picture. */
+.names {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.names.loop {
+  aspect-ratio: 760 / 420;
+}
+.names.web {
+  aspect-ratio: 760 / 460;
+}
+.names li {
+  position: absolute;
+  max-width: none;
+  white-space: nowrap;
+  text-shadow:
+    0 0 4px var(--bg),
+    0 0 4px var(--bg),
+    0 0 8px var(--bg);
+}
+.loop li {
+  transform: translateX(-50%);
+}
+.loop li:nth-child(1) {
+  top: 88%;
+  left: 31%;
+}
+.loop li:nth-child(2) {
+  bottom: 90%;
+  left: 34.5%;
+}
+.loop li:nth-child(3) {
+  top: 88%;
+  left: 57%;
+}
+.loop li:nth-child(4) {
+  bottom: 90%;
+  left: 64%;
+}
+.loop li:nth-child(5) {
+  top: 88%;
+  right: 0;
+  transform: none;
+}
+
+/* A name's box is its ball; the name hangs below it. */
+.web li {
+  width: 12%;
+  height: 20%;
+}
+.web li:nth-child(1) {
+  top: 6%;
+  left: 43.5%;
+  height: 22.5%;
+}
+.web li:nth-child(2) {
+  top: 42%;
+  left: 11%;
+}
+.web li:nth-child(3) {
+  top: 42%;
+  left: 44%;
+}
+.web li:nth-child(4) {
+  top: 42%;
+  left: 77%;
+}
+.web li:nth-child(5) {
+  top: 76%;
+  left: 44%;
+}
+.web span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  padding-inline: 0.25em;
+  background: var(--bg);
+  transform: translateX(-50%);
+}
+.web button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.web button[aria-pressed='true'] span {
+  color: var(--accent);
+}
+
+/* On the guide's own page: the words on the left, the drawing on the right. */
+.open {
+  display: grid;
+  grid-template:
+    'head picture' 1fr
+    'caption picture' auto
+    'says picture' 1fr / minmax(17rem, 1fr) 1.6fr;
+  column-gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  max-width: 90rem;
+  min-height: 64vh;
+}
+.open > .head {
+  grid-area: head;
+  align-self: end;
+}
+.open > .drawing {
+  display: contents;
+}
+.open > .drawing > svg,
+.open > .names {
+  grid-area: picture;
+  align-self: center;
+}
+.open figcaption,
+.open > .says {
+  max-width: 34rem;
+  color: var(--muted);
+}
+.open figcaption {
+  grid-area: caption;
+}
+.open > .says {
+  grid-area: says;
+  min-height: 3.2em;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* On the Guides page: a picture with its names. */
+.drawing.row {
+  position: relative;
+  margin: 0;
+}
+.drawing.row > .names {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 800px) {
+  .open {
+    grid-template: 'head' 'picture' 'says' 'caption' / minmax(0, 1fr);
+    row-gap: var(--space-4);
+    min-height: 0;
+  }
+  .open > .says {
+    margin: 0;
+  }
+  .names {
+    font-size: 0.875rem;
+  }
+}
+/* On the smallest screens the two outer names take two lines, clear of the middle one. */
+@media (max-width: 360px) {
+  .web li:nth-child(even) span {
+    width: min-content;
+    text-align: center;
+    white-space: normal;
+  }
+}
+/* Paper cannot scroll: the whole thread is there. */
+@media print {
+  .drawing .pulled {
+    visibility: visible !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

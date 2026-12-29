@@ -1,5 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { loadBrandData } from '../../src/lib/brand/load.ts';
+import { matrixFor, project } from '../../src/lib/diagrams/camera.ts';
+import { onRing, sceneShift, sceneView } from '../../src/lib/diagrams/scene.ts';
+import { buildThread } from '../../src/lib/diagrams/thread.ts';
 import { loadReceiptsExport } from '../../src/lib/receipts/load.ts';
 import { assembleSiteData, type Assembled } from '../../src/lib/site/assemble.ts';
 import { OUTCOMES } from '../../src/lib/site/copy.ts';
@@ -84,6 +88,31 @@ describe('the real site data', () => {
       expect(loopsView(data, '/work')!.rings[index]!.decision.text.includes('fixed')).toBe(fixed);
       if (step.outcome.includes(OUTCOMES.approved)) expect(loop?.approval?.kind).not.toBe('plan');
     });
+  });
+
+  // The words once ran under the ring's curls at laptop widths.
+  it.each([
+    [1024, 768],
+    [1280, 720],
+    [1440, 900],
+    [1920, 1080],
+  ])("keeps Work's ring clear of its words at %i by %i, all the way round", (width, height) => {
+    const css = readFileSync('src/styles/scene.css', 'utf8');
+    const [, rem, share] = /width: min\(([\d.]+)rem, ([\d.]+)vw\)/.exec(css) ?? [];
+    const pad = Math.min(72, Math.max(20, width * 0.05));
+    const wordsEnd = pad + Math.min(Number(rem) * 16, (Number(share) / 100) * width);
+    const screen = { width, height };
+    const thread = buildThread(sceneSteps(assembled.data));
+    const view = sceneView(thread.ring, screen, 0, 0, 1);
+    const matrix = matrixFor(view, screen, sceneShift(screen, 0));
+    let nearest = Infinity;
+    for (let turn = 0; turn < 90; turn += 1) {
+      for (let at = 0; at < thread.points.length; at += 7) {
+        const place = onRing(thread, at, (turn / 90) * 2 * Math.PI);
+        nearest = Math.min(nearest, project(matrix, place, screen)[0]);
+      }
+    }
+    expect(nearest - wordsEnd).toBeGreaterThan(12);
   });
 
   it('resolves every number of every view', () => {

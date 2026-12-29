@@ -83,15 +83,16 @@ describe('a11yProblems: edges', () => {
       (check) => check === 'A22',
     );
 
-  it.each([['a div.table-wrap holding a table', `<div class="table-wrap">${A22_TABLE}</div>`]])(
-    'A22 passes a figure followed by %s',
-    (_name, between) => {
-      expect(a22(between)).toEqual([]);
-    },
-  );
+  it.each([
+    ['a div.table-wrap holding a table', `<div class="table-wrap">${A22_TABLE}</div>`],
+    ['a folded table', `<details><summary>a</summary>${A22_TABLE}</details>`],
+  ])('A22 passes a figure followed by %s', (_name, between) => {
+    expect(a22(between)).toEqual([]);
+  });
 
   it.each([
     ['a p', '<p>a</p>'],
+    ['a folded p', '<details><summary>a</summary><p>a</p></details>'],
     ['a div.table-wrap holding a p', '<div class="table-wrap"><p>a</p></div>'],
   ])('A22 fails a figure followed by %s', (_name, between) => {
     expect(a22(between)).toEqual(['A22']);

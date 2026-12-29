@@ -4,13 +4,25 @@
   "version": 1,
   "writes": [
     {
+      "path": "docs/superpowers/specs/2026-12-29-reading-pages-design.md"
+    },
+    {
+      "path": "out/github/README.md"
+    },
+    {
       "path": "scripts/verify-built.ts"
     },
     {
       "path": "scripts/verify/a11y.ts"
     },
     {
+      "path": "scripts/verify/assets.ts"
+    },
+    {
       "path": "scripts/verify/budgets.ts"
+    },
+    {
+      "path": "scripts/verify/contrast.ts"
     },
     {
       "path": "scripts/verify/css.ts"
@@ -34,16 +46,34 @@
       "path": "src/components/FindingRow.astro"
     },
     {
+      "path": "src/components/GuideCard.astro"
+    },
+    {
       "path": "src/components/InThisBuildBlock.astro"
     },
     {
       "path": "src/components/RichText.astro"
     },
     {
+      "path": "src/components/ShownCount.astro"
+    },
+    {
       "path": "src/components/TimelineStep.astro"
     },
     {
       "path": "src/components/diagrams/EveryLoopList.astro"
+    },
+    {
+      "path": "src/components/diagrams/GeneralDiagram.astro"
+    },
+    {
+      "path": "src/components/diagrams/GuideDrawing.astro"
+    },
+    {
+      "path": "src/components/diagrams/LoopChart.astro"
+    },
+    {
+      "path": "src/components/diagrams/LoopNumbers.astro"
     },
     {
       "path": "src/components/diagrams/LoopStory.astro"
@@ -64,10 +94,22 @@
       "path": "src/components/diagrams/WorkScene.astro"
     },
     {
+      "path": "src/components/slots/GuideCardThumbnail.astro"
+    },
+    {
+      "path": "src/components/slots/GuideGeneral.astro"
+    },
+    {
       "path": "src/components/slots/HomeHero.astro"
     },
     {
+      "path": "src/components/slots/MethodOverview.astro"
+    },
+    {
       "path": "src/components/slots/WorkLoopSlot.astro"
+    },
+    {
+      "path": "src/content/notes/choosing-an-agent-workflow.md"
     },
     {
       "path": "src/data/brand.yaml"
@@ -88,16 +130,31 @@
       "path": "src/layouts/BaseLayout.astro"
     },
     {
+      "path": "src/layouts/GuideLayout.astro"
+    },
+    {
+      "path": "src/layouts/NoteLayout.astro"
+    },
+    {
       "path": "src/lib/diagrams/camera.ts"
     },
     {
       "path": "src/lib/diagrams/general.ts"
     },
     {
+      "path": "src/lib/diagrams/guide-drawing.ts"
+    },
+    {
+      "path": "src/lib/diagrams/layout-agent-graph.ts"
+    },
+    {
       "path": "src/lib/diagrams/layout-general.ts"
     },
     {
       "path": "src/lib/diagrams/loose.ts"
+    },
+    {
+      "path": "src/lib/diagrams/pull.ts"
     },
     {
       "path": "src/lib/diagrams/scene.ts"
@@ -172,6 +229,15 @@
       "path": "src/lib/site/views/timeline.ts"
     },
     {
+      "path": "src/pages/404.astro"
+    },
+    {
+      "path": "src/pages/about.astro"
+    },
+    {
+      "path": "src/pages/guides/index.astro"
+    },
+    {
       "path": "src/pages/index.astro"
     },
     {
@@ -179,6 +245,12 @@
     },
     {
       "path": "src/pages/work.astro"
+    },
+    {
+      "path": "src/scripts/about.ts"
+    },
+    {
+      "path": "src/scripts/guide.ts"
     },
     {
       "path": "src/scripts/loop-gl.ts"
@@ -193,6 +265,9 @@
       "path": "src/scripts/page.ts"
     },
     {
+      "path": "src/scripts/pull.ts"
+    },
+    {
       "path": "src/scripts/scene.ts"
     },
     {
@@ -202,13 +277,25 @@
       "path": "src/scripts/thread.ts"
     },
     {
+      "path": "src/scripts/web.ts"
+    },
+    {
       "path": "src/scripts/work.ts"
     },
     {
       "path": "src/styles/diagrams.css"
     },
     {
-      "path": "src/styles/night.css"
+      "path": "src/styles/full.css"
+    },
+    {
+      "path": "src/styles/guide-drawing.css"
+    },
+    {
+      "path": "src/styles/loose.css"
+    },
+    {
+      "path": "src/styles/reading.css"
     },
     {
       "path": "src/styles/scene.css"
@@ -233,6 +320,15 @@
     },
     {
       "path": "tests/diagrams/general.test.ts"
+    },
+    {
+      "path": "tests/diagrams/guide-drawing.test.ts"
+    },
+    {
+      "path": "tests/diagrams/guide-scripts.test.ts"
+    },
+    {
+      "path": "tests/diagrams/layout-agent-graph.test.ts"
     },
     {
       "path": "tests/diagrams/layout-general.test.ts"
@@ -310,6 +406,9 @@
       "path": "tests/github/token-names.test.ts"
     },
     {
+      "path": "tests/launch/about-markers.test.ts"
+    },
+    {
       "path": "tests/launch/fixture.ts"
     },
     {
@@ -379,6 +478,9 @@
       "path": "tests/site/source-guard.test.ts"
     },
     {
+      "path": "tests/site/styles.test.ts"
+    },
+    {
       "path": "tests/site/views/diagrams.test.ts"
     },
     {
@@ -409,7 +511,13 @@
       "path": "tests/verify/a11y.test.ts"
     },
     {
+      "path": "tests/verify/assets.test.ts"
+    },
+    {
       "path": "tests/verify/budgets.test.ts"
+    },
+    {
+      "path": "tests/verify/contrast.test.ts"
     },
     {
       "path": "tests/verify/css.test.ts"

@@ -2,6 +2,7 @@
 import BackLink from '../components/BackLink.astro';
 import SourcesList from '../components/SourcesList.astro';
 import type { Note } from '../lib/writing/types.ts';
+import '../styles/reading.css';
 import BaseLayout from './BaseLayout.astro';
 
 /** A note: the guide page without the diagram slot and the generated block. */
@@ -20,8 +21,10 @@ const { note, title } = Astro.props;
     <p class="meta">
       <time datetime={note.date}>{note.date}</time>
     </p>
-    <slot />
-    <SourcesList sources={note.sources ?? []} />
-    <BackLink />
+    <div class="read">
+      <slot />
+      <SourcesList sources={note.sources ?? []} />
+      <BackLink />
+    </div>
   </article>
 </BaseLayout>

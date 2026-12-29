@@ -33,14 +33,13 @@ describe('layoutAgentGraph', () => {
     }
   });
 
-  it('gives every drawn line a verb, and skips a line to a missing node', () => {
+  it('draws every line with its verb as its class, and skips a line to a missing node', () => {
     const model = agentModel(3);
     const result = layoutAgentGraph(model, 'wide');
     const lines = placed(result).filter(({ part }) => part.tag === 'line');
     expect(lines).toHaveLength(model.lines.length - 1);
-    const verbs = placed(result).filter(({ part }) => part.classes.includes('vb'));
-    expect(verbs.map(({ part }) => part.text)).toEqual(
-      model.lines.slice(0, -1).map((line) => line.verb),
+    expect(lines.map(({ part }) => part.classes)).toEqual(
+      model.lines.slice(0, -1).map((line) => ['ln', line.verb]),
     );
     for (const { part } of lines) {
       expect(part.attrs['marker-end']).toBe('url(#ag-wide-arrow)');
@@ -58,10 +57,47 @@ describe('layoutAgentGraph', () => {
     expect(labels.some(({ part }) => part.text?.endsWith('…'))).toBe(true);
   });
 
-  it('puts 15 agents in two columns on phones', () => {
-    const result = layoutAgentGraph(agentModel(15), 'phone');
-    const agents = labelBoxes(result).filter((_, at) => at >= 1 && at <= 15);
-    expect(new Set(agents.map((agent) => agent.x)).size).toBe(2);
+  it('on phones, keeps every line off the knots it does not touch', () => {
+    const model = agentModel(3);
+    // Every agent reads everything, as in the real build.
+    const lines = [
+      ...model.lines.slice(0, -1),
+      ...model.agents.flatMap((agent) =>
+        model.context.map((node) => ({ from: agent.id, verb: 'reads' as const, to: node.id })),
+      ),
+    ];
+    const layout = layoutAgentGraph({ ...model, lines }, 'phone');
+    const discs = placed(layout).filter(({ part }) => part.tag === 'circle');
+    const ids = [...model.leads, ...model.agents, ...model.context].map((node) => node.id);
+    const drawn = placed(layout).filter(({ part }) => part.classes.includes('ln'));
+    expect(drawn).toHaveLength(lines.length);
+    drawn.forEach(({ part }, index) => {
+      const d = String(part.attrs['d']);
+      const at = [...d.matchAll(/-?[\d.]+/g)].map((match) => Number(match[0]));
+      const curve = at.length === 8 ? at : [at[0], at[1], at[0], at[1], at[2], at[3], at[2], at[3]];
+      const { from, to } = lines[index]!;
+      discs.forEach(({ part: disc }, place) => {
+        if (ids[place] === from || ids[place] === to) return;
+        const [cx, cy, r] = ['cx', 'cy', 'r'].map((name) => Number(disc.attrs[name]));
+        for (let t = 0; t <= 1; t += 0.02) {
+          const mix = (axis: number) =>
+            (1 - t) ** 3 * curve[axis]! +
+            3 * (1 - t) ** 2 * t * curve[axis + 2]! +
+            3 * (1 - t) * t ** 2 * curve[axis + 4]! +
+            t ** 3 * curve[axis + 6]!;
+          const away = Math.hypot(mix(0) - cx!, mix(1) - cy!);
+          expect(away, `${from} to ${to} at ${ids[place]}`).toBeGreaterThan(r!);
+        }
+      });
+    });
+  });
+
+  it('on phones, sets the names of a real build at 14 px or more on a 390 px screen', () => {
+    const layout = layoutAgentGraph(agentModel(3), 'phone');
+    const [width] = layout.viewBox;
+    for (const { part } of placed(layout).filter((item) => item.part.tag === 'text')) {
+      expect((Number(part.attrs['font-size']) * 350) / width).toBeGreaterThanOrEqual(14);
+    }
   });
 
   it('carries each node count as a drawn number, and its marker id has the prefix', () => {

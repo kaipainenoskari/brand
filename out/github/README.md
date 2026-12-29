@@ -26,7 +26,7 @@ TODO: the "now" line for the GitHub README
 
 - Agent graphs: TODO: one line on how an orchestrator directs specialist subagents that share saved context.
 - Loops: TODO: one line on drafting and reviewing at every step, with a person deciding at the gates they keep.
-- Agent workflows I tried: TODO: one line on the agent workflows tried and what failed.
+- Choosing an agent workflow: TODO: one line on how to choose an agent workflow.
 
 ## Contact
 

@@ -9,9 +9,11 @@ interface Props {
   number: ShownNumber;
   /** Visible text; defaults to "<value> <label>". */
   text?: string;
+  /** The value in an element of its own, to be set large. */
+  big?: boolean;
 }
 
-const { number, text } = Astro.props;
+const { number, text, big = false } = Astro.props;
 const label = number.label ?? number.key;
 const visible = text ?? `${number.value} ${label}`;
 ---
@@ -23,5 +25,11 @@ const visible = text ?? `${number.value} ${label}`;
   data-testid="receipt-link"
   aria-label={`${number.value} ${label}, source record`}
 >
-  {visible}
+  {big ? (
+    <>
+      <b>{number.value}</b> {label}
+    </>
+  ) : (
+    visible
+  )}
 </a>

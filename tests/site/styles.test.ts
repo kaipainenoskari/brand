@@ -3,9 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { cssRules, touchTargetProblems } from '../../scripts/verify/css.ts';
 
 /*
- * The site stylesheet's own layout rules (NFR2.5, NFR4.1, NFR4.3): a band
- * with a negative side margin wider than the page's side padding makes the
- * page scroll sideways on a phone, and a small link is hard to tap.
+ * The site stylesheet's own layout rules (NFR2.5, NFR4.1, NFR4.3): the words
+ * of every page line up with the header, and a small link is hard to tap.
  */
 
 const source = readFileSync('src/styles/site.css', 'utf8');
@@ -20,20 +19,11 @@ function declared(selector: string, property: string): string | undefined {
     .findLast((value) => value !== undefined);
 }
 
-describe('the shaded phase band on Work', () => {
-  const frame = declared('main', 'padding-inline');
-
-  it('takes the page frame side padding from one spacing token', () => {
-    expect(frame).toMatch(/^var\(--space-\d\)$/);
-  });
-
-  it('has a side margin of exactly the page frame side padding', () => {
-    expect(declared('.phase', 'margin-inline')).toBe(`calc(-1 * ${frame})`);
-  });
-
-  it('has the same side padding, so its text lines up with the page', () => {
-    const sides = declared('.phase', 'padding')?.split(/\s+/)[1];
-    expect(sides).toBe(frame);
+describe('the page frame', () => {
+  it('gives the header, the page and the footer the same space at the sides', () => {
+    expect(declared('main', 'padding-inline')).toBe('var(--pad)');
+    expect(declared('.site-footer', 'padding-inline')).toBe('var(--pad)');
+    expect(declared('.site-header', 'padding')).toBe('var(--space-3) var(--pad)');
   });
 });
 

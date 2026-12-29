@@ -4,7 +4,7 @@ import { contrastRatio, luminance, parseTokens } from '../../scripts/verify/cont
 const CSS = `
 /* tokens */
 :root { --bg: #FFFFFF; --text: #1a1a1a; }
-@media (prefers-color-scheme: dark) {
+@media print {
   :root { --bg: #121212; --text: #eeeeee; }
 }
 `;
@@ -28,21 +28,23 @@ describe('contrastRatio', () => {
 describe('parseTokens', () => {
   it('reads both modes, lower-cased', () => {
     expect(parseTokens(CSS, ['--bg', '--text'])).toEqual({
-      light: { '--bg': '#ffffff', '--text': '#1a1a1a' },
-      dark: { '--bg': '#121212', '--text': '#eeeeee' },
+      screen: { '--bg': '#ffffff', '--text': '#1a1a1a' },
+      print: { '--bg': '#121212', '--text': '#eeeeee' },
     });
   });
 
   it('errors on a token that is not six-digit hex', () => {
     expect(() => parseTokens(CSS.replace('#1a1a1a', 'rgb(0 0 0)'), ['--text'])).toThrow(
-      'token --text in light mode is rgb(0 0 0); only six-digit hex is accepted',
+      'token --text in screen mode is rgb(0 0 0); only six-digit hex is accepted',
     );
   });
 
   it('errors on a token missing in either mode', () => {
-    expect(() => parseTokens(CSS, ['--accent'])).toThrow('token --accent is missing in light mode');
+    expect(() => parseTokens(CSS, ['--accent'])).toThrow(
+      'token --accent is missing in screen mode',
+    );
     expect(() => parseTokens(CSS.replace('--text: #eeeeee;', ''), ['--text'])).toThrow(
-      'token --text is missing in dark mode',
+      'token --text is missing in print mode',
     );
   });
 });

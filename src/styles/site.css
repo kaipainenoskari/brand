@@ -191,9 +191,7 @@ kbd,
 main,
 .site-footer {
   width: 100%;
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding-inline: var(--space-3);
+  padding-inline: var(--pad);
 }
 
 main {
@@ -202,15 +200,15 @@ main {
   padding-bottom: var(--space-6);
 }
 
-/* Header: two lines on a phone, one row from 640 px. */
+/* Header: one row, as wide as the screen. */
 
 .site-header {
   display: flex;
-  flex-direction: column;
-  gap: 0;
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: none;
+  padding: var(--space-3) var(--pad);
 }
 
 /* Touch targets: every header and footer link is at least 44 by 44 px (A16). */
@@ -256,11 +254,25 @@ main {
   text-underline-offset: 0.35em;
 }
 
-@media (min-width: 640px) {
+@media (max-width: 420px) {
+  .site-nav ul {
+    column-gap: var(--space-3);
+  }
+}
+
+@media (max-width: 340px) {
   .site-header {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
+    font-size: 0.9375rem;
+  }
+
+  .site-nav ul {
+    column-gap: var(--space-2);
+  }
+
+  .site-nav a {
+    justify-content: center;
+    margin-inline: 0;
+    padding-inline: 0;
   }
 }
 
@@ -310,16 +322,6 @@ main {
 
 /* Home */
 
-.hero {
-  padding-bottom: var(--space-4);
-}
-
-.hero p {
-  font-size: var(--step-1);
-  color: var(--muted);
-  margin-top: var(--space-4);
-}
-
 .receipt-grid,
 .card-grid {
   display: grid;
@@ -338,8 +340,7 @@ main {
 }
 
 .receipt-card,
-.method-card,
-.guide-card {
+.method-card {
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: var(--radius);
@@ -375,8 +376,7 @@ main {
 }
 
 .receipt-card p,
-.method-card p,
-.guide-card p {
+.method-card p {
   margin: 0;
 }
 
@@ -389,11 +389,6 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
-}
-
-.guide-card h2 {
-  font-size: var(--step-1);
-  margin: 0;
 }
 
 .counted-on {
@@ -438,233 +433,6 @@ main {
   font-weight: 650;
 }
 
-/* A guide or note */
-
-.piece {
-  max-width: var(--measure);
-}
-
-.piece > h1 {
-  max-width: none;
-  margin-top: var(--space-4);
-}
-
-.piece .meta {
-  margin-top: var(--space-2);
-  margin-bottom: var(--space-5);
-}
-
-.piece h2 {
-  margin-top: var(--space-5);
-}
-
-.piece blockquote {
-  margin: 0 0 var(--space-3);
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--rule);
-  color: var(--muted);
-}
-
-.in-this-build {
-  margin-top: var(--space-5);
-  padding: var(--space-4);
-  background: var(--band);
-  border-radius: var(--radius);
-}
-
-.sources {
-  font-size: var(--mono-size);
-}
-
-/* Code regions scroll on their own; the page never does. */
-
-pre {
-  margin: 0;
-  padding: var(--space-3);
-  background: var(--band);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  overflow-x: auto;
-  line-height: 1.5;
-}
-
-pre code {
-  font-size: var(--mono-size);
-}
-
-:not(pre) > code {
-  background: var(--band);
-  padding: 0.05em 0.3em;
-  border-radius: var(--radius);
-}
-
-[role='region'] {
-  overflow-x: auto;
-  margin-bottom: var(--space-3);
-}
-
-/* Tables: the text versions of every diagram. */
-
-.table-wrap {
-  overflow-x: auto;
-  margin-bottom: var(--space-4);
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-variant-numeric: tabular-nums;
-}
-
-caption {
-  text-align: left;
-  color: var(--muted);
-  padding-bottom: var(--space-2);
-}
-
-th,
-td {
-  text-align: left;
-  vertical-align: top;
-  padding: var(--space-2) var(--space-3) var(--space-2) 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-th {
-  font-weight: 650;
-}
-
-thead th {
-  font-family: var(--font-mono);
-  font-size: var(--mono-size);
-  font-weight: 400;
-  color: var(--muted);
-}
-
-/* Step names wrap at word breaks only; a narrow screen scrolls the table instead. */
-th.step-name {
-  overflow-wrap: normal;
-  min-width: 14ch;
-}
-
-td.num,
-th.num {
-  white-space: nowrap;
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: var(--mono-size);
-}
-
-/* Work: timeline and findings */
-
-/* The band reaches the page's edge and no further: its side space is the page frame's. */
-.phase {
-  padding: var(--space-3) var(--space-3) var(--space-2);
-  margin-inline: calc(-1 * var(--space-3));
-  border-radius: var(--radius);
-}
-
-.phase:nth-of-type(odd) {
-  background: var(--band);
-}
-
-.phase-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-4);
-}
-
-.timeline-step {
-  border-top: 1px solid var(--rule);
-  margin: 0;
-}
-
-.timeline-step summary {
-  cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-3);
-  padding: var(--space-2) 0;
-}
-
-/* A flex summary loses the native marker; draw one so a closed step reads as openable. */
-.timeline-step summary {
-  list-style: none;
-}
-
-.timeline-step summary::-webkit-details-marker {
-  display: none;
-}
-
-.timeline-step summary::before {
-  content: '+';
-  font-family: var(--font-mono);
-  color: var(--accent);
-  width: 1ch;
-}
-
-.timeline-step[open] > summary::before {
-  content: '\2212';
-}
-
-.timeline-step summary .step-name {
-  font-weight: 650;
-}
-
-.timeline-step > :not(summary) {
-  margin-left: var(--space-4);
-}
-
-.finding-list {
-  padding-left: var(--space-4);
-}
-
-.finding-list > li {
-  margin-bottom: var(--space-3);
-}
-
-.lines-list {
-  padding-left: var(--space-4);
-}
-
-.gloss {
-  color: var(--muted);
-}
-
-.back-link {
-  margin-top: var(--space-4);
-}
-
-/* About */
-
-.about-photo img {
-  width: 160px;
-  height: 160px;
-  border-radius: var(--radius);
-  object-fit: cover;
-}
-
-.dated-list {
-  list-style: none;
-  padding: 0;
-}
-
-.dated-list > li {
-  padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-/* 404 */
-
-.not-found-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-}
-
 @media print {
   .skip-link,
   .site-nav {
@@ -681,6 +449,7 @@ th.num {
   padding: 0;
   list-style: none;
 }
+.more > summary,
 .every-loop > summary,
 .finding-group > summary {
   display: flex;
@@ -688,6 +457,7 @@ th.num {
   min-height: 44px;
   cursor: pointer;
 }
+.more > summary::before,
 .every-loop > summary::before,
 .finding-group > summary::before {
   content: '+';
@@ -695,6 +465,7 @@ th.num {
   color: var(--accent);
   font-family: var(--font-mono);
 }
+.more[open] > summary::before,
 .every-loop[open] > summary::before,
 .finding-group[open] > summary::before {
   content: '\2212';

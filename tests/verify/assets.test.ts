@@ -64,7 +64,7 @@ describe('photo', () => {
     variant(
       'index.html',
       '<h2>The proof</h2>',
-      '<h2>The proof</h2><picture><source srcset="/_astro/p.AbCdEf12.avif" type="image/avif"><img src="/_astro/p.AbCdEf12.webp" alt="p" width="160" height="160"></picture>',
+      '<h2>The proof</h2><picture><source srcset="/_astro/p.AbCdEf12.avif" type="image/avif"><img src="/_astro/p.AbCdEf12.webp" alt="p" width="320" height="320"></picture>',
     );
   const asAbout = (page: PageDoc): PageDoc => ({
     ...page,
@@ -94,7 +94,7 @@ describe('photo', () => {
     );
     expect(photoProblems(site(PHOTOS, [page])).map((problem) => problem.message)).toEqual([
       'the picture names _astro/gone.AbCdEf12.webp, which is not in dist/',
-      'the photo\'s img needs width="160" and height="160"',
+      'the photo\'s img needs width="320" and height="320"',
     ]);
   });
 });

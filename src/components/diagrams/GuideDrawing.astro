@@ -1,0 +1,94 @@
+---
+import { GRAPH_SENTENCES, LOOP_MOMENTS } from '../../lib/diagrams/general.ts';
+import { loopDrawing, webDrawing } from '../../lib/diagrams/guide-drawing.ts';
+import { GENERAL_AGENT_GRAPH_FIGCAPTION, GENERAL_LOOP_FIGCAPTION } from '../../lib/site/copy.ts';
+import type { MethodVariant } from '../../lib/site/types.ts';
+import '../../styles/diagrams.css';
+import '../../styles/guide-drawing.css';
+
+/**
+ * A guide's drawing (reading pages design). On the guide's own page it has a
+ * caption, and its words are lists that need no script. On the Guides page it
+ * is a picture beside the guide's title, hidden from screen readers.
+ */
+interface Props {
+  variant: MethodVariant;
+  size: 'guide' | 'row';
+  slotName: string;
+}
+
+const { variant, size, slotName } = Astro.props;
+const loop = variant === 'loop' ? loopDrawing() : null;
+const web = webDrawing();
+const [width, height] = loop?.viewBox ?? web.viewBox;
+const box = { viewBox: `0 0 ${width} ${height}`, width, height };
+const own = size === 'guide';
+const kind = loop === null ? 'web' : 'loop';
+const names = loop === null ? web.knots.map((knot) => knot.name) : LOOP_MOMENTS;
+const caption = loop === null ? GENERAL_AGENT_GRAPH_FIGCAPTION : GENERAL_LOOP_FIGCAPTION;
+const Frame = own ? 'figure' : 'div';
+---
+
+<Frame
+  class:list={['dg', 'drawing', own ? 'own' : 'row']}
+  data-slot={slotName}
+  aria-hidden={own ? undefined : 'true'}
+>
+  <svg
+    aria-hidden="true"
+    {...box}
+    data-pull={loop === null ? undefined : size}
+    data-web={loop === null && own ? '' : undefined}
+  >
+    {loop !== null ? (
+      <>
+        {loop.pieces.map((piece) => (
+          <path class="ghost" d={piece.d} />
+        ))}
+        {loop.pieces.map((piece) => (
+          <path class={`pulled ${piece.ink}`} d={piece.d} />
+        ))}
+      </>
+    ) : (
+      <>
+        {web.strands.map((strand) => (
+          <path class="strand" d={strand.d} data-ends={strand.ends.join(' ')} />
+        ))}
+        {web.knots.map((knot) => (
+          <g class="knot">
+            <circle cx={knot.x} cy={knot.y} r={knot.r + 7} />
+            <path d={knot.d} />
+          </g>
+        ))}
+      </>
+    )}
+  </svg>
+  {own ? (
+    <figcaption>{caption}</figcaption>
+  ) : (
+    <ul class={`names ${kind}`}>
+      {names.map((name) => (
+        <li>
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+</Frame>
+{own && (
+  <ol class={`names ${kind}`}>
+    {names.map((name) => (
+      <li>
+        <span>{name}</span>
+      </li>
+    ))}
+  </ol>
+)}
+{own && loop === null && (
+  <ul class="says">
+    {GRAPH_SENTENCES.map((sentence) => (
+      <li>{sentence}</li>
+    ))}
+  </ul>
+)}
+<script src="../../scripts/guide.ts"></script>

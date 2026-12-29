@@ -240,3 +240,12 @@ Oskari was not happy with the Work page (message 30e7f65b) and approved the desi
 - Other projects are no longer listed on the site. They stay in the brand data.
 
 The original wording above is kept as history.
+
+### Note from Deployment Execution, restyle of the reading pages (2026-12-29)
+
+Oskari asked for Guides, the notes, About and the full record to match Home and Work (message fb85d9cb) and approved the design in `docs/superpowers/specs/2026-12-29-reading-pages-design.md` (message 5bf2d3fc):
+
+- **Colours:** the whole site is always dark. It no longer follows the visitor's system setting. Printing stays dark text on white, and both sets are checked for contrast (NFR2.4).
+- **Scripts:** the Guides page, each guide and About load one small script each, inside the same limit for all scripts together. Every fact they show is on the page without them.
+- **About** still holds the bio, At Smartly, experience, education and contact details. The bio is now the page's main heading and the contact line stands beside the photo.
+- **The note** "Agent workflows I tried" is now "Choosing an agent workflow", with its own address.

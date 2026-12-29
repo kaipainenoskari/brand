@@ -20,13 +20,17 @@ describe('rawProblems', () => {
     ]);
   });
 
-  it('allows the thread’s own script once, on Home and Work only', () => {
+  it('allows a drawing’s own script once, on the pages that have one', () => {
     const tag = '<script type="module" src="/_astro/thread.AbCd12.js"></script>';
     const found = (id: string, html: string) =>
       rawProblems({ page: id, html }, context).map((problem) => problem.check);
     expect(found('/', tag)).toEqual([]);
     expect(found('/work', tag)).toEqual([]);
-    expect(found('/about', tag)).toEqual(['script']);
+    expect(found('/about', tag)).toEqual([]);
+    expect(found('/guides', tag)).toEqual([]);
+    expect(found('/guides/loops', tag)).toEqual([]);
+    expect(found('/record', tag)).toEqual(['script']);
+    expect(found('/404', tag)).toEqual(['script']);
     expect(found('/', tag + tag)).toEqual(['script']);
     expect(found('/', tag.replace('/_astro', 'https://example.com'))).toEqual(['script']);
     expect(found('/', tag.replace('></', '>alert(1)</'))).toEqual(['script']);

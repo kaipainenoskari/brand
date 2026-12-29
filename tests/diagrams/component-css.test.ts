@@ -29,7 +29,7 @@ describe('diagrams.css', () => {
   it('roots every selector under .dg', () => {
     for (const [selector] of cssRules(css)) {
       for (const part of selector.split(',')) {
-        expect(part.trim(), selector).toMatch(/^(?:\.night )?\.dg\b/);
+        expect(part.trim(), selector).toMatch(/^\.dg\b/);
       }
     }
   });

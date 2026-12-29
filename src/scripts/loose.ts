@@ -3,7 +3,7 @@ import { NARROW_WIDTH } from '../lib/diagrams/scene.ts';
 import { unitClamp } from '../lib/diagrams/vec.ts';
 
 /**
- * Pulls the loose thread down beside the principles as the page scrolls. The
+ * Pulls the loose thread down beside a list as the page scrolls. The
  * words are ordinary text: without this script only the line is missing.
  */
 export function startLoose(box: HTMLElement): void {
@@ -20,8 +20,8 @@ export function startLoose(box: HTMLElement): void {
   const weave = () => {
     const { top, height } = box.getBoundingClientRect();
     const narrow = innerWidth <= NARROW_WIDTH;
-    const starts = [...box.querySelectorAll('li')].map(
-      (topic) => topic.getBoundingClientRect().top - top + (narrow ? 22 : 62),
+    const starts = [...box.querySelectorAll('[data-curl]')].map(
+      (place) => place.getBoundingClientRect().top - top + (narrow ? 22 : 62),
     );
     const { width, d } = looseLine(starts, height, narrow);
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);

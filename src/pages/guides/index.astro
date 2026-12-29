@@ -6,6 +6,7 @@ import { DESCRIPTIONS, NO_NOTES } from '../../lib/site/copy.ts';
 import { getSiteData } from '../../lib/site/data.ts';
 import { beginPage } from '../../lib/site/shown.ts';
 import { guideListView } from '../../lib/site/views/guides.ts';
+import '../../styles/reading.css';
 
 // The Guides page (FR5.3): guides first, then notes, newest first.
 const data = await getSiteData();
@@ -16,12 +17,14 @@ const name = data.brand.data.profile.name;
 
 <BaseLayout title={`Guides · ${name}`} description={DESCRIPTIONS.guides} current="guides">
   <h1>Guides</h1>
-  <div class="card-grid">
+  <div class="guide-rows">
     {view.guides.map((guide) => (
       <GuideCard guide={guide} />
     ))}
   </div>
-  <h2 id="notes">Notes</h2>
+  <h2 id="notes" class="notes-heading">
+    Notes
+  </h2>
   {view.notes.length > 0 ? (
     <ol class="piece-list">
       {view.notes.map((item) => (

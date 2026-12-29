@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { contrastRatio, parseTokens } from '../../scripts/verify/contrast.ts';
 
 /*
- * The colour pairs of design-system-mapping.md and NFR2.4, in both modes. A
+ * The colour pairs of design-system-mapping.md and NFR2.4, on the screen (always dark) and on paper. A
  * failing pair changes its colour in src/styles/tokens.css, never the target.
  */
 
@@ -19,7 +19,7 @@ const NAMES = [
   '--series-2',
   '--series-3',
   '--band',
-  // The thread, and every colour of Home, which is always dark.
+  // The thread.
   '--cr-bg',
   '--cr-text',
   '--cr-muted',
@@ -54,20 +54,16 @@ const PAIRS: [string, string, number][] = [
   ['--cr-human', '--cr-bg', 3],
 ];
 
-describe('Home (always dark)', () => {
-  const css = readFileSync('src/styles/tokens.css', 'utf8');
-  const night = /:root\.night \{([^}]*)\}/.exec(css)?.[1] ?? '';
-
-  it('takes every page colour from the checked dark set', () => {
-    const page = NAMES.filter((name) => !name.startsWith('--cr-'));
-    for (const name of page) {
-      expect(night, name).toMatch(new RegExp(`${name}: var\\(--cr-[a-z]+\\);`));
-    }
-    expect(night).toContain('color-scheme: dark');
+describe('the colours', () => {
+  it('are dark on every screen and light only on paper', () => {
+    const css = readFileSync('src/styles/tokens.css', 'utf8');
+    expect(css).not.toContain('prefers-color-scheme');
+    expect(css.match(/color-scheme: \w+/g)).toEqual(['color-scheme: dark', 'color-scheme: light']);
+    expect(css.indexOf('color-scheme: light')).toBeGreaterThan(css.indexOf('@media print'));
   });
 });
 
-describe.each(['light', 'dark'] as const)('%s mode', (mode) => {
+describe.each(['screen', 'print'] as const)('on %s', (mode) => {
   it.each(PAIRS)('%s on %s is at least %d:1', (fore, back, target) => {
     expect(contrastRatio(tokens[mode][fore]!, tokens[mode][back]!)).toBeGreaterThanOrEqual(target);
   });

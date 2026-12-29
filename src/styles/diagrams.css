@@ -39,27 +39,23 @@
 .dg .tr {
   color: var(--line);
 }
-.dg .dm {
-  opacity: 0.35;
-}
 .dg .ar,
 .dg .ex {
   stroke-width: 3;
 }
-.night .dg .pr {
+.dg .pr {
   color: var(--cr-review);
 }
-.night .dg .fx {
+.dg .fx {
   color: var(--cr-signal);
 }
-.night .dg .au {
+.dg .au {
   color: var(--cr-human);
 }
 .dg .nd {
   fill: var(--surface);
   stroke: currentColor;
 }
-.dg .vb,
 .dg .lb {
   color: var(--muted);
 }
@@ -74,6 +70,43 @@
 }
 .dg .settled {
   color: var(--series-3);
+}
+.dg .key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  color: var(--muted);
+}
+.dg .key span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+}
+.dg .key i {
+  width: 1.5rem;
+  border-top: 3px solid var(--series-1);
+}
+.dg .key .raised i {
+  border-top: 3px dashed var(--series-2);
+}
+.dg .key .settled i {
+  border-top: 3px dotted var(--series-3);
+}
+.dg .kn {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+/* A line that passes behind a name stops short of it. */
+.dg .kn ~ text {
+  font-family: var(--font-text);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 6;
+}
+.dg .dc {
+  fill: var(--bg);
 }
 .dg .bd0 {
   fill: var(--band);

@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { REPO_URL } from '../../src/lib/receipts/link.ts';
-import { THREAD_PAGES } from './diagrams.ts';
+import { mayHoldScript } from './diagrams.ts';
 import type { PageDoc, Problem, VerifyContext } from './types.ts';
 
 /**
@@ -65,10 +65,10 @@ function attribute(tag: string, name: string): string | undefined {
   return decodeEntities(match[1] ?? match[2] ?? '');
 }
 
-/** The one script tag a page with the thread may hold, exactly as Astro writes it. */
+/** The one script tag a page with a drawing may hold, exactly as Astro writes it. */
 const THREAD_SCRIPT = /<script type="module" src="\/_astro\/[\w.-]+\.js"><\/script>/;
 
-/** Any script but the thread's own, once, on a page that carries the thread. */
+/** Any script but the drawing's own, once, on a page that may hold it. */
 export function strayScript(html: string, threaded: boolean): boolean {
   return /<script/i.test(threaded ? html.replace(THREAD_SCRIPT, '') : html);
 }
@@ -213,7 +213,7 @@ export function rawProblems(
   const add = (check: string, message: string) => problems.push({ page: doc.page, check, message });
   const { html } = doc;
 
-  if (strayScript(html, THREAD_PAGES.has(doc.page))) {
+  if (strayScript(html, mayHoldScript(doc.page))) {
     add('script', 'the page contains a <script> tag');
   }
   if (/<style[\s>]/i.test(html)) {

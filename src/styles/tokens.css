@@ -1,23 +1,23 @@
 /*
  * Design tokens (inception design-system-mapping: "Colour roles", "Type",
- * "Space and layout"). Every colour is a six-digit hex so the contrast test
- * can check each pair in both modes (NFR2.4). Mode follows the system
- * setting; there is no toggle.
+ * "Space and layout"; reading pages design). The site is always dark. Paper
+ * gets dark text on white. Every colour is a six-digit hex so the contrast
+ * test can check each pair on both (NFR2.4).
  */
 :root {
-  --bg: #fafaf7;
-  --text: #1a1a1a;
-  --muted: #5c5c58;
-  --rule: #dcdcd6;
-  --accent: #1f4fd1;
-  --surface: #ffffff;
-  --line: #6e6e69;
-  --series-1: #1a1a1a;
-  --series-2: #1f4fd1;
-  --series-3: #5c5c58;
-  --band: #f0f0ea;
+  --bg: #0b0d10;
+  --text: #e8eaed;
+  --muted: #a4abb5;
+  --rule: #2b323b;
+  --accent: #5cf2c4;
+  --surface: #0b0d10;
+  --line: #5a6573;
+  --series-1: #e8eaed;
+  --series-2: #ff7a7a;
+  --series-3: #5cf2c4;
+  --band: #14181d;
 
-  /* The thread's control-room look, the same in both modes and the whole of a dark page. */
+  /* The thread's own colours. */
   --cr-bg: #0b0d10;
   --cr-text: #e8eaed;
   --cr-muted: #a4abb5;
@@ -43,49 +43,36 @@
   --space-5: 40px;
   --space-6: 64px;
 
+  /* The space between the page's edge and its words. */
+  --pad: clamp(1.25rem, 5vw, 4.5rem);
   --measure: 68ch;
   --page-max: 1040px;
   --radius: 4px;
 
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141414;
-    --text: #ededea;
-    --muted: #a3a39e;
-    --rule: #2e2e2c;
-    --accent: #8ca8ff;
-    --surface: #1c1c1c;
-    --line: #8f8f8a;
-    --series-1: #ededea;
-    --series-2: #8ca8ff;
-    --series-3: #a3a39e;
-    --band: #1e1e1c;
-    --cr-bg: #0b0d10;
-    --cr-text: #e8eaed;
-    --cr-muted: #a4abb5;
-    --cr-line: #5a6573;
-    --cr-signal: #5cf2c4;
-    --cr-rule: #2b323b;
-    --cr-review: #ff7a7a;
-    --cr-human: #ffd166;
-  }
-}
-
-/* Home is always dark (home loop story design): the thread's own colours, page-wide. */
-:root.night {
-  --bg: var(--cr-bg);
-  --text: var(--cr-text);
-  --muted: var(--cr-muted);
-  --rule: var(--cr-rule);
-  --accent: var(--cr-signal);
-  --surface: var(--cr-bg);
-  --line: var(--cr-line);
-  --band: var(--cr-bg);
-  --series-1: var(--cr-text);
-  --series-2: var(--cr-signal);
-  --series-3: var(--cr-muted);
   color-scheme: dark;
+}
+
+@media print {
+  :root {
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --muted: #5c5c58;
+    --rule: #dcdcd6;
+    --accent: #0b6e52;
+    --surface: #ffffff;
+    --line: #6e6e69;
+    --series-1: #1a1a1a;
+    --series-2: #b3261e;
+    --series-3: #0b6e52;
+    --band: #f0f0ea;
+    --cr-bg: #ffffff;
+    --cr-text: #1a1a1a;
+    --cr-muted: #5c5c58;
+    --cr-line: #6e6e69;
+    --cr-signal: #0b6e52;
+    --cr-rule: #dcdcd6;
+    --cr-review: #b3261e;
+    --cr-human: #7a5600;
+    color-scheme: light;
+  }
 }

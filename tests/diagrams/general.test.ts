@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { GENERAL_AGENT_GRAPH, GENERAL_LOOP } from '../../src/lib/diagrams/general.ts';
+import {
+  GENERAL_AGENT_GRAPH,
+  GRAPH_SENTENCES,
+  LOOP_MOMENTS,
+} from '../../src/lib/diagrams/general.ts';
 
 // u6 BR4.1, NFR7.8: the general diagrams carry role names only, and no number.
 
@@ -8,9 +12,8 @@ const allText = [
   ...GENERAL_AGENT_GRAPH.agents,
   GENERAL_AGENT_GRAPH.record,
   ...GENERAL_AGENT_GRAPH.lines.flatMap((line) => [line.from, line.verb, line.to]),
-  ...GENERAL_LOOP.parts,
-  GENERAL_LOOP.entry,
-  GENERAL_LOOP.exit,
+  ...GRAPH_SENTENCES,
+  ...LOOP_MOMENTS,
 ];
 
 describe('the general agent graph', () => {
@@ -20,24 +23,24 @@ describe('the general agent graph', () => {
       ...GENERAL_AGENT_GRAPH.agents,
       GENERAL_AGENT_GRAPH.record,
     ]).toEqual([
-      'orchestrator',
-      'lead agent',
-      'reviewer agent',
-      'developer agent',
-      'shared record',
+      'Orchestrator',
+      'Lead agent',
+      'Reviewer agent',
+      'Developer agent',
+      'Shared record',
     ]);
   });
 
   it('has the orchestrator direct each agent and write the record, and each agent read it', () => {
     const lines = GENERAL_AGENT_GRAPH.lines.map((line) => `${line.from} ${line.verb} ${line.to}`);
     expect(lines).toEqual([
-      'orchestrator directs lead agent',
-      'orchestrator directs reviewer agent',
-      'orchestrator directs developer agent',
-      'orchestrator writes shared record',
-      'lead agent reads shared record',
-      'reviewer agent reads shared record',
-      'developer agent reads shared record',
+      'Orchestrator directs Lead agent',
+      'Orchestrator directs Reviewer agent',
+      'Orchestrator directs Developer agent',
+      'Orchestrator writes Shared record',
+      'Lead agent reads Shared record',
+      'Reviewer agent reads Shared record',
+      'Developer agent reads Shared record',
     ]);
   });
 
@@ -60,11 +63,27 @@ describe('the general agent graph', () => {
   });
 });
 
+describe('the graph in sentences', () => {
+  it('has one sentence per knot, which names every knot it is connected to', () => {
+    const { lead, agents, record, lines } = GENERAL_AGENT_GRAPH;
+    const names = [lead, ...agents, record];
+    expect(GRAPH_SENTENCES).toHaveLength(names.length);
+    names.forEach((name, index) => {
+      const said = GRAPH_SENTENCES[index]!.toLowerCase();
+      expect(said).toContain(name.toLowerCase());
+      for (const { from, to } of lines.filter((line) => line.from === name || line.to === name)) {
+        const other = (from === name ? to : from).toLowerCase();
+        const all =
+          agents.some((agent) => agent.toLowerCase() === other) && said.includes('every agent');
+        expect(all || said.includes(other), `${said} / ${other}`).toBe(true);
+      }
+    });
+  });
+});
+
 describe('the general loop', () => {
-  it('has the three parts, the entry and the exit', () => {
-    expect(GENERAL_LOOP.parts).toEqual(['verify', 'problem found', 'fix']);
-    expect(GENERAL_LOOP.entry).toBe('agent writes');
-    expect(GENERAL_LOOP.exit).toBe('Oskari reviews → next loop');
+  it('goes round once for the problem and once for the fix, and ends with a person', () => {
+    expect(LOOP_MOMENTS).toEqual(['Write', 'Problem found', 'Fix', 'Passed', 'Oskari approves']);
   });
 
   it('holds no digit anywhere', () => {

@@ -28,7 +28,10 @@ export const ELEMENT_LIMITS: Readonly<Record<string, number>> = {
   '/work': 200,
   '/record': 2000,
 };
-/** The pages that carry the thread, and with it one script each. */
+/** The pages that may load a script, one each (reading pages design). */
+export const mayHoldScript = (page: string): boolean =>
+  THREAD_PAGES.has(page) || page === '/about' || page === '/guides' || page.startsWith('/guides/');
+/** The pages that carry the build's thread. */
 export const THREAD_PAGES: ReadonlySet<string> = new Set(['/', '/work']);
 const BANNED_SVG = new Set([
   'image',
