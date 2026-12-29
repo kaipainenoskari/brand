@@ -17,7 +17,11 @@ export function hasAgentData(exported: Pick<ReceiptsExport, 'agents'>): boolean 
   return exported.agents.some((run) => run.role !== 'lead');
 }
 
-/** BR3.1: what is wrong with a guide's worked step, or undefined when its loop ended `approved`. */
+/**
+ * BR3.1, as changed on 2026-12-29: what is wrong with a guide's worked step, or undefined
+ * when its last check passed. An exit of `no-gate` is a passed check that moved on without
+ * Oskari; the page then says so instead of showing an approval.
+ */
 export function workedStepProblem(
   stepKey: string,
   exported: Pick<ReceiptsExport, 'timeline' | 'loops'>,
@@ -29,7 +33,7 @@ export function workedStepProblem(
   if (loop === undefined) {
     return 'not reviewed';
   }
-  if (loop.exit !== 'approved') {
+  if (loop.exit !== 'approved' && loop.exit !== 'no-gate') {
     const approval = loop.approval === null ? 'no approval' : `approval ${loop.approval.kind}`;
     return `the record shows exit ${loop.exit}, ${approval}`;
   }
@@ -60,7 +64,7 @@ export function guideProblems(
           file: guide.file,
           field: 'workedStep',
           stepKey: guide.workedStep,
-          message: `the worked step must end at Oskari's approval: ${problem}`,
+          message: `the worked step must end on a check that passed: ${problem}`,
         });
       }
     }

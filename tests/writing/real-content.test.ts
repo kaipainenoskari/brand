@@ -14,7 +14,7 @@ describe('the real guides and notes (FR5.1; W1)', () => {
   it('load from the repo root with no fatal issue: two guides, three notes, every draft named', async () => {
     const loaded = await loadWriting(process.cwd());
     expect(loaded.guides).toHaveLength(2);
-    expect(loaded.notes).toHaveLength(3);
+    expect(loaded.notes).toHaveLength(2);
     const drafts = loaded.issues.filter((issue) => issue.message.startsWith('draft at '));
     const draftFiles = [...loaded.guides, ...loaded.notes]
       .filter((piece) => piece.draft)
@@ -39,6 +39,6 @@ describe('the real guides and notes (FR5.1; W1)', () => {
     const { guides } = await loadWriting(process.cwd());
     const loops = guides.find((guide) => guide.slug === 'loops');
     expect(guides.map((guide) => guide.workAnchor).sort()).toEqual(['#agent-graph', '#loop']);
-    expect(loops?.workedStep).toBe('inception/units-generation#1');
+    expect(loops?.workedStep).toBe('construction/u3-receipts/functional-design#1');
   });
 });

@@ -2,32 +2,32 @@
 
 # Oskari Kaipainen
 
-TODO: Software Engineer who takes ownership and builds trust, on the way to scaling that to team level.
+Software Engineer making AI agents earn their trust.
 
 ## The method
 
-- **Agent graph**: Agent graphs · TODO: one line on how an orchestrator directs specialist subagents that share saved context.
-- **Loop**: Loops · TODO: one line on drafting and reviewing at every step, with a person deciding at the gates they keep.
+- **Agent graph**: Agent graphs · Split the work when it needs more than one kind of expertise.
+- **Loop**: Loops · One agent writes, another checks, and a person decides when it’s enough.
 
 ## The proof
 
-- **Ownership**: TODO: claim statement See the record
-- **Trust**: TODO: claim statement See the record
-- **Applied AI**: TODO: claim statement See the notes
-- **Scaling to team**: TODO: claim statement See 'At Smartly'
+- **Ownership**: I look after how we work, not only what we ship. See the record
+- **Trust**: Trust comes from evidence. See the record
+- **Applied AI**: I build with agents, and I study what they change. See the notes
+- **Scaling to team**: The best teams own their work. See 'At Smartly'
 
 ## Now
 
-TODO: current role
+Software Engineer
 
-TODO: the "now" line for the GitHub README
+Building software at Smartly, writing a thesis on code review during AI tool adoption, and working as Scrum Master for a student team.
 
 ## Latest guides and notes
 
-- Agent graphs: TODO: one line on how an orchestrator directs specialist subagents that share saved context.
-- Loops: TODO: one line on drafting and reviewing at every step, with a person deciding at the gates they keep.
-- Choosing an agent workflow: TODO: one line on how to choose an agent workflow.
+- Agent graphs: Split the work when it needs more than one kind of expertise.
+- Loops: One agent writes, another checks, and a person decides when it’s enough.
+- Choosing an agent workflow: Start with the task, not the tool.
 
 ## Contact
 
-oskari.kaipainen(at)hotmail.com · LinkedIn · Site
+oskari.kaipainen(at)hotmail.com · [LinkedIn](https://www.linkedin.com/in/oskari-kaipainen-812b77208) · Site

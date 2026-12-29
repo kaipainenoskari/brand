@@ -48,7 +48,7 @@ describe('guideProblems', () => {
         file: loopGuide().file,
         field: 'workedStep',
         stepKey: 'ideation/nowhere#1',
-        message: "the worked step must end at Oskari's approval: not in the export",
+        message: 'the worked step must end on a check that passed: not in the export',
       },
     ]);
   });
@@ -56,19 +56,17 @@ describe('guideProblems', () => {
   it('refuses a worked step that was not reviewed', () => {
     const problems = guideProblems(withWorkedStep('ideation/rough-mockups#2'), notes, exported);
     expect(problems.map((problem) => problem.message)).toEqual([
-      "the worked step must end at Oskari's approval: not reviewed",
+      'the worked step must end on a check that passed: not reviewed',
     ]);
   });
 
-  it('refuses a worked step that moved on with no gate, naming the exit and no approval', () => {
+  it('allows a worked step whose last check passed and that moved on by itself', () => {
     const problems = guideProblems(
       withWorkedStep('construction/u1-demo/functional-design#1'),
       notes,
       exported,
     );
-    expect(problems.map((problem) => problem.message)).toEqual([
-      "the worked step must end at Oskari's approval: the record shows exit no-gate, no approval",
-    ]);
+    expect(problems).toEqual([]);
   });
 
   it('refuses a worked step fixed but not checked again, naming its approval kind', () => {
@@ -78,7 +76,7 @@ describe('guideProblems', () => {
       exported,
     );
     expect(problems.map((problem) => problem.message)).toEqual([
-      "the worked step must end at Oskari's approval: the record shows exit not-checked-again, approval plan",
+      'the worked step must end on a check that passed: the record shows exit not-checked-again, approval plan',
     ]);
   });
 
@@ -89,7 +87,7 @@ describe('guideProblems', () => {
       exported,
     );
     expect(problems.map((problem) => problem.message)).toEqual([
-      "the worked step must end at Oskari's approval: the record shows exit waiting, no approval",
+      'the worked step must end on a check that passed: the record shows exit waiting, no approval',
     ]);
   });
 

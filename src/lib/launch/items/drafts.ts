@@ -15,7 +15,7 @@ import { need } from './need.ts';
 
 /** FR5.1: each Work section has one guide, so exactly two; more notes are fine (BR8.3). */
 const GUIDES_NEEDED = 2;
-const NOTES_NEEDED = 3;
+const NOTES_NEEDED = 2;
 
 /** Item 7: no draft anywhere, enough pieces, and two clean renders (u9 BR8.1 to BR8.4). */
 export const draftsItem: ItemCheck = (inputs) => {

@@ -110,9 +110,9 @@ const cases: [string, Break, Expected][] = [
     { 6: 'nothing to compare: no guides', 7: '0 guides published; launch needs 2' },
   ],
   [
-    'one of the three notes missing',
-    without('src/content/notes/lint-rules.md'),
-    { 7: '2 notes published; launch needs 3' },
+    'two of the three notes missing',
+    without('src/content/notes/lint-rules.md', 'src/content/notes/workflows-tried.md'),
+    { 7: '1 notes published; launch needs 2' },
   ],
   ['no export', without('src/data/receipts.json'), unchecked([5, 6, 8], 'src/data/receipts.json')],
   [

@@ -61,14 +61,13 @@ describe('brand data', () => {
 });
 
 describe('the writing', () => {
-  it('fails for a draft note, which is also not counted', () => {
+  it('fails for a draft note, even when enough notes are published', () => {
     expectOnly(
       changeWriting(({ notes }) => {
         const note = notes.find((one) => one.slug === 'lint-rules');
         if (note !== undefined) note.draft = true;
       }),
       [
-        '2 notes published; launch needs 3',
         'src/content/notes/lint-rules.md: draft: true',
         // The README's latest pieces show it, so U7's render reports it as well.
         'src/content/notes/lint-rules.md: src/content/notes/lint-rules.md is a draft',
@@ -99,13 +98,23 @@ describe('the writing', () => {
     ]);
   });
 
-  it('fails with two notes and passes with four', () => {
+  it('fails with one note, not counting a draft, and passes with two and with four', () => {
     expectOnly(
       changeWriting(({ notes }) => {
-        notes.pop();
+        notes.splice(1);
       }),
-      ['2 notes published; launch needs 3'],
+      ['1 notes published; launch needs 2'],
     );
+    const drafted = changeWriting(({ notes }) => {
+      notes.splice(2);
+      const [note] = notes;
+      if (note !== undefined) note.draft = true;
+    });
+    expect(problemsOf(drafted, 7)).toContain('1 notes published; launch needs 2');
+    const two = changeWriting(({ notes }) => {
+      notes.splice(2);
+    });
+    expect(problemsOf(two, 7)).toEqual([]);
     const four = changeWriting(({ notes }) => {
       const [note] = notes;
       if (note !== undefined) notes.push({ ...note, slug: 'four' });

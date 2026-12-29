@@ -31,8 +31,8 @@ questions:
   heading: Questions I’m working on
   lead: Agents fail in front of me every day. I work out why, what was missing, and what to change next.
   items:
-    - question: How far can we trust AI to review code?
-      note: The subject of my thesis. The full paper will be linked here in early 2027.
+    - question: What happens to code review when engineers start using AI tools?
+      note: My thesis is a case study of this. The full paper will be linked here in early 2027.
     - question: How do you know a change to the harness made it better?
     - question: How can a harness learn from its own mistakes?
 

@@ -20,98 +20,104 @@
 profile:
   handle: kaipainenoskari
   name: Oskari Kaipainen
-  identityLine: 'TODO: Software Engineer who takes ownership and builds trust, on the way to scaling that to team level.'
-  currentRole: 'TODO: current role'
-  nowLine: 'TODO: the "now" line for the GitHub README'
-  shortBio: 'TODO: short bio, at most 160 characters'
-  longBio: 'TODO: long bio, plain text, blank lines between paragraphs'
-  atSmartly: 'TODO: At Smartly, own practice and lessons only (C-04)'
+  identityLine: Software Engineer making AI agents earn their trust.
+  currentRole: Software Engineer
+  nowLine: Building software at Smartly, writing a thesis on code review during AI tool adoption, and working as Scrum Master for a student team.
+  shortBio: Software Engineer at Smartly, studying at Aalto. I care about agents that prove their work and teams that own theirs.
+  # Shown only in the LinkedIn About text, followed by atSmartly.
+  longBio: |-
+    I’m a Software Engineer, studying for my master’s at Aalto University.
+
+    Agents can write code faster than anyone can read it. The part I care about is knowing when it’s right. So I build loops where agents have to prove their work, and I turn the rules that matter into checks.
+
+    Teams need trust too. As a Scrum Master, I’ve found the hard part is letting go, so that the team owns the work.
+
+    My thesis is a case study of code review during AI tool adoption.
+  # A blank line starts a new paragraph.
+  atSmartly: |-
+    Smartly is where I’m learning what high-quality software takes. It has to scale, stay easy to change, and make sense to the person using it. I work on projects with many developers, so part of the job is explaining a technical decision clearly. I’ve learned to think like the customer: what they need, and where they’ll get lost.
+
+    I also work on how we work. I update my team’s ways of working, hold workshops about AI and share what I learn.
+  outsideWork: 'Outside work I play football, tennis, padel and chess. Chess became a side project too: Chess Coach, where agents often work through the night.'
   email: oskari.kaipainen(at)hotmail.com
   photo:
     src: src/assets/photo.jpg
     alt: Oskari Kaipainen, smiling, in a red collared sweater
   links:
     github: https://github.com/kaipainenoskari
-    linkedin: 'TODO: LinkedIn profile URL'
+    linkedin: https://www.linkedin.com/in/oskari-kaipainen-812b77208
     site: 'TODO: site URL once the domain is chosen'
 
 claims:
   - id: ownership
     label: Ownership
-    statement: 'TODO: claim statement'
-    summary: 'TODO: claim summary, up to two sentences'
+    statement: I look after how we work, not only what we ship.
+    summary: At work I update our ways of working, hold workshops and share what I learn about AI. This site is my own project, and you can read the record of how it was built.
     receiptKeys: [stages-done, decisions, review-findings]
     link:
       text: See the record
       href: /record#timeline
   - id: trust
     label: Trust
-    statement: 'TODO: claim statement'
-    summary: 'TODO: claim summary, up to two sentences'
+    statement: Trust comes from evidence.
+    summary: The checks behind this site, and the problems they found, are in the record. I expect the same from agents and from myself.
     receiptKeys: [review-findings]
     link:
       text: See the record
       href: /record#findings
   - id: applied-ai
     label: Applied AI
-    statement: 'TODO: claim statement'
-    summary: 'TODO: claim summary, up to two sentences'
+    statement: I build with agents, and I study what they change.
+    summary: My thesis is a case study of code review while engineers adopt AI tools. My notes cover how I choose a workflow and which rules I turn into checks.
     receiptKeys: []
     link:
       text: See the notes
       href: /guides#notes
   - id: scaling-to-team
     label: Scaling to team
-    statement: 'TODO: claim statement'
-    summary: 'TODO: claim summary, up to two sentences'
+    statement: The best teams own their work.
+    summary: After my Scrum Master certificate, I updated my team’s ways of working and taught it in workshops. The hard part now is letting go, so the team takes ownership.
     receiptKeys: []
     link:
       text: See 'At Smartly'
       href: /about#at-smartly
 
+# An entry without an end shows "now". Software Project 3 ends in May 2027 and
+# the MSc around June 2027: add their ends then.
 experience:
   - id: smartly
     organisation: Smartly
-    role: 'TODO: role title'
-    start: 1900-01
-    summary: 'TODO: dates; one-line summary, own practice only (C-04)'
-  - id: bonwal-oy
-    organisation: Bonwal Oy
-    role: 'TODO: role title'
-    start: 1900-01
-    end: 1900-01
-    summary: 'TODO: dates; one-line summary'
-  - id: aalto-course-assistant
-    organisation: Aalto
-    role: Course assistant
-    start: 1900-01
-    end: 1900-01
-    summary: 'TODO: dates; one-line summary'
+    role: Software Engineer
+    start: 2025-05
+    summary: Building advertising software in projects with many developers. I started as an intern in the LaunchPad programme.
   - id: software-project-3
     organisation: Software Project 3
     role: Scrum Master
-    start: 1900-01
-    end: 1900-01
-    summary: 'TODO: dates; one-line summary of the Scrum Master role, no client detail (C-03)'
+    start: 2026-09
+    summary: Scrum Master for a student team. I teach Scrum, help the team communicate, and hand ownership to the people doing the work.
+  - id: bonwal-oy
+    organisation: Bonwal Oy
+    role: Software Developer
+    start: 2024-05
+    end: 2025-04
+    summary: Built mobile apps with React Native and TypeScript, with automated tests in Robot Framework and Jest.
+  - id: aalto-course-assistant
+    organisation: Aalto
+    role: Course assistant
+    start: 2023-02
+    end: 2024-05
+    summary: Helped students through Programming 2, a course in Scala, and ran English-language workshops.
 
 education:
   - id: msc
     degree: MSc
-    institution: 'TODO: dates; institution'
-    start: 1900-01
-    end: 1900-01
+    institution: Aalto University
+    start: 2024-09
   - id: bsc
     degree: BSc
-    institution: 'TODO: dates; institution'
-    start: 1900-01
-    end: 1900-01
+    institution: Aalto University
+    start: 2021-09
+    end: 2024-12
 
-projects:
-  - id: chess-prep
-    name: Chess Prep
-    oneLine: 'TODO: one-line description'
-    url: 'TODO: project URL'
-  - id: lichess-move-db
-    name: lichess-move-db
-    oneLine: 'TODO: one-line description'
-    url: 'TODO: project URL'
+# No page lists other projects.
+projects: []

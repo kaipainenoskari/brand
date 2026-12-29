@@ -105,6 +105,7 @@ export const profileSchema = z.strictObject({
   shortBio: nonEmpty.max(SHORT_BIO_MAX, `must be at most ${SHORT_BIO_MAX} characters`),
   longBio: nonEmpty,
   atSmartly: nonEmpty,
+  outsideWork: nonEmpty.optional(),
   email: z
     .string()
     .regex(PARENTHESIS_EMAIL, 'must be stored only in the parenthesis form name(at)domain'),
@@ -186,10 +187,7 @@ export const brandDataSchema = z.strictObject({
     .array(educationEntrySchema)
     .min(1, 'must list at least one entry')
     .superRefine(uniqueIds),
-  projects: z
-    .array(projectMentionSchema)
-    .min(1, 'must list at least one entry')
-    .superRefine(uniqueIds),
+  projects: z.array(projectMentionSchema).superRefine(uniqueIds),
 });
 
 export type BrandData = z.infer<typeof brandDataSchema>;

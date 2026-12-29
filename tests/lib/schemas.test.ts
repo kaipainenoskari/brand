@@ -197,6 +197,19 @@ describe('brand data schema', () => {
     expect(brandDataSchema.safeParse(atLimit).success).toBe(true);
   });
 
+  it('allows no other projects, and an optional line about life outside work', () => {
+    const outside = (line: string) =>
+      brandDataSchema.safeParse(
+        changed((data) => {
+          data.projects = [];
+          data.profile.outsideWork = line;
+        }),
+      );
+    expect(validBrand.profile.outsideWork).toBeUndefined();
+    expect(outside('Outside work I play chess.').success).toBe(true);
+    expect(issuePaths(outside(' '))).toEqual(['profile.outsideWork']);
+  });
+
   it('refuses a non-https URL and a GitHub link off github.com', () => {
     const plainHttp = brandDataSchema.safeParse(
       changed((data) => {

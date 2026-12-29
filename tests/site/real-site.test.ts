@@ -57,12 +57,18 @@ describe('the real site data', () => {
     expect(assembled.warnings.filter((line) => line.startsWith('site: no guide'))).toEqual([]);
   });
 
-  it("has the Loops guide's worked step ending at Oskari's approval", () => {
-    const loop = assembled.data.writing.guides.find((guide) => guide.workAnchor === '#loop');
-    expect(loop?.workedStep).toBe('inception/units-generation#1');
-    expect(assembled.data.index.loopByStep.get('inception/units-generation#1')?.exit).toBe(
-      'approved',
-    );
+  it('has the Loops guide say what the record says of its worked step', () => {
+    const { data } = assembled;
+    const loop = data.writing.guides.find((guide) => guide.workAnchor === '#loop');
+    const step = loop?.workedStep ?? '';
+    const laps = data.exported.laps.filter((lap) => lap.stepKey === step);
+    // Two checks found problems, the third passed with notes, and nobody approved it.
+    expect(laps.map((lap) => [lap.verdict, lap.findings > 0])).toEqual([
+      ['NOT-READY', true],
+      ['NOT-READY', true],
+      ['READY', true],
+    ]);
+    expect(data.index.loopByStep.get(step)).toMatchObject({ exit: 'no-gate', approval: null });
   });
 
   it('says of every loop on Work only what the record says', () => {

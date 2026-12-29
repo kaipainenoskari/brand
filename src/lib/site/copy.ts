@@ -231,7 +231,7 @@ export const DESCRIPTIONS = {
   work: 'Every check behind this site, loop by loop, and how Oskari thinks about building with agents.',
   record:
     'How this site was built, step by step, with every count linked to the record it came from.',
-  about: 'Who Oskari is, what he has worked on and how to reach him.',
+  about: 'Who Oskari is, what they work on and how to reach them.',
   notFound: 'There is nothing at this address.',
 } as const;
 

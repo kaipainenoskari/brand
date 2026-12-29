@@ -188,7 +188,7 @@ export function guidesPublished(count: number): string {
   return `${count} guides published; launch needs 2`;
 }
 export function notesPublished(count: number): string {
-  return `${count} notes published; launch needs 3`;
+  return `${count} notes published; launch needs 2`;
 }
 
 // Item 8 (BR9.1).

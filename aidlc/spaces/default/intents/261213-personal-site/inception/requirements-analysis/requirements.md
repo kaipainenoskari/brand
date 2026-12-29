@@ -249,3 +249,19 @@ Oskari asked for Guides, the notes, About and the full record to match Home and 
 - **Scripts:** the Guides page, each guide and About load one small script each, inside the same limit for all scripts together. Every fact they show is on the page without them.
 - **About** still holds the bio, At Smartly, experience, education and contact details. The bio is now the page's main heading and the contact line stands beside the photo.
 - **The note** "Agent workflows I tried" is now "Choosing an agent workflow", with its own address.
+
+### Note from Deployment Execution, Oskari's texts for Home and About (2026-12-29)
+
+Oskari approved the texts now in `src/data/brand.yaml` (message 8378e648):
+
+- About ends with one line about life outside work (`profile.outsideWork`, optional).
+- The brand data no longer lists other projects, because no page shows them. This replaces "They stay in the brand data" above.
+- The thesis is a case study of code review during AI tool adoption (message d4878099).
+
+### Note from Deployment Execution, guides and notes (2026-12-29)
+
+Oskari approved the texts of the guides and notes (message f04a8032):
+
+- **FR5.1:** launch needs two guides and two notes, not three. Oskari holds the thesis note until the paper is out in early 2027 (message 963fa65e). It is then called "Case study of code review during AI tool adoption". The launch check now asks for two notes.
+- **Loops guide:** its example is `construction/u3-receipts/functional-design#1`, the step Home tells, because it shows problems being found and fixed.
+- **FR5.4:** the worked step must end on a check that passed. It no longer needs a recorded approval, because no step in the record has a failed check, then a passed one, and then a recorded approval of the result. The two steps with a failed check and an approved result had fixes that were not checked again. The guide says in words, and the generated line shows, that Oskari did not approve this one. A step whose last fixes were not checked is still refused.

@@ -43,7 +43,7 @@ describe('the messages, word for word (functional-spec "Messages")', () => {
     [copy.PIECE_DRAFT, 'draft: true'],
     [copy.NO_SOURCES, 'no sources'],
     [copy.guidesPublished(1), '1 guides published; launch needs 2'],
-    [copy.notesPublished(2), '2 notes published; launch needs 3'],
+    [copy.notesPublished(1), '1 notes published; launch needs 2'],
     [copy.EXPORT_STALE, 'receipts: export is stale; run bun run receipts, then commit'],
     [copy.AUDIT_MISSING, "receipts: audit log not found; the export can't be checked"],
     [copy.summary(7, 21), 'Launch check: 7 of 8 automatic items pass; 21 by-hand items to confirm'],
