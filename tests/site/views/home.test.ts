@@ -70,7 +70,7 @@ describe('methodCards', () => {
         title: 'Agent graph',
         gist: 'One agent directs others, and they share saved context.',
         guideHref: '/guides/graph-guide/',
-        workHref: '/work#agent-graph',
+        workHref: '/record#agent-graph',
       },
       expect.objectContaining({
         anchor: '#loop',

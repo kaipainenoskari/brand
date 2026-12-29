@@ -162,9 +162,13 @@ describe('script-file', () => {
       '<script type="module" src="/_astro/a.js"></script></body>',
     );
     const empty = pageSummary(page, site(BASE)).total;
-    const js = new Map([['_astro/a.js', 'let a = 1;']]);
-    expect(pageSummary(page, { ...site(BASE), js }).total).toBe(
-      empty - gzipSize('') + gzipSize('let a = 1;'),
-    );
+    const a = 'import{b}from"./b.js";import"./b.js";b()';
+    const b = 'export const b = () => 1;';
+    const js = new Map([
+      ['_astro/a.js', a],
+      ['_astro/b.js', b],
+    ]);
+    // The file it imports counts too, once.
+    expect(pageSummary(page, { ...site(BASE), js }).total).toBe(empty + gzipSize(a) + gzipSize(b));
   });
 });

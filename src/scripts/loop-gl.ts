@@ -1,3 +1,4 @@
+import { rest } from './page.ts';
 import type { Matrix } from '../lib/diagrams/camera.ts';
 import type { Thread } from '../lib/diagrams/thread.ts';
 
@@ -31,9 +32,9 @@ export interface Painter {
 }
 
 /** The background, as the page's `--bg` on dark pages. */
-const BG = [0.043, 0.051, 0.063] as const;
+export const BG = [0.043, 0.051, 0.063] as const;
 const NEVER = 1e9;
-const HEAD = '#version 300 es\nprecision highp float;';
+export const HEAD = '#version 300 es\nprecision highp float;';
 
 const LINE_VERTEX = `${HEAD}
 layout(location=0) in vec2 corner;
@@ -116,13 +117,13 @@ void main() {
   colour = vec4(mix(k, bg, clamp((depth - 1.) * .5, 0., .8)), alpha);
 }`;
 
-interface Program {
+export interface Program {
   program: WebGLProgram;
   at: (name: string) => WebGLUniformLocation | null;
 }
 
 /** Starts one program, without waiting for the graphics card. */
-function begin(gl: WebGL2RenderingContext, vertex: string, fragment: string): WebGLProgram {
+export function begin(gl: WebGL2RenderingContext, vertex: string, fragment: string): WebGLProgram {
   const program = gl.createProgram();
   for (const [type, source] of [
     [gl.VERTEX_SHADER, vertex],
@@ -138,12 +139,53 @@ function begin(gl: WebGL2RenderingContext, vertex: string, fragment: string): We
   return program;
 }
 
+/**
+ * Waits until the graphics card has done everything asked so far. Any question
+ * before that would hold the whole page up, so this one asks a fence instead.
+ */
+async function caughtUp(gl: WebGL2RenderingContext): Promise<void> {
+  const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+  gl.flush();
+  while (
+    fence !== null &&
+    !gl.isContextLost() &&
+    gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED
+  ) {
+    await rest(15);
+  }
+}
+
+/** Long enough for most computers to compile the shaders on the side. */
+const COMPILING = 150;
+
+/**
+ * Waits for these programs in the background. The card links for good only when
+ * a program is needed: checking it needs it, and asks nothing back.
+ */
+export async function compiled(
+  gl: WebGL2RenderingContext,
+  programs: readonly WebGLProgram[],
+): Promise<void> {
+  // Lets the browser compile next to its other work.
+  gl.getExtension('KHR_parallel_shader_compile');
+  await caughtUp(gl);
+  await rest(COMPILING);
+  for (const program of programs) gl.validateProgram(program);
+  await caughtUp(gl);
+}
+
 /** The finished program; asking before it is ready would hold the page up. */
-function finish(gl: WebGL2RenderingContext, program: WebGLProgram): Program {
+export function finish(gl: WebGL2RenderingContext, program: WebGLProgram): Program {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     throw new Error(`the thread's shaders did not link: ${gl.getProgramInfoLog(program) ?? ''}`);
   }
   const places = new Map<string, WebGLUniformLocation | null>();
+  // Asked for now: after the first drawing, each question would wait for the graphics card.
+  const count = Number(gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS));
+  for (let index = 0; index < count; index += 1) {
+    const name = gl.getActiveUniform(program, index)?.name;
+    if (name !== undefined) places.set(name, gl.getUniformLocation(program, name));
+  }
   const at = (name: string) => {
     if (!places.has(name)) places.set(name, gl.getUniformLocation(program, name));
     return places.get(name) ?? null;
@@ -186,7 +228,7 @@ export function beadRows(thread: Thread): Float32Array<ArrayBuffer> {
 
 export interface PainterStart {
   /** True when `create` will not make the page wait. */
-  ready: () => boolean;
+  ready: () => Promise<void>;
   /** Throws when a shader does not link. */
   create: (thread: Thread) => Painter;
 }
@@ -198,17 +240,12 @@ export interface PainterStart {
 export function startPainter(canvas: HTMLCanvasElement): PainterStart | null {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
   if (gl === null) return null;
-  const background = gl.getExtension('KHR_parallel_shader_compile');
   const programs = [
     begin(gl, LINE_VERTEX, LINE_FRAGMENT),
     begin(gl, BEAD_VERTEX, BEAD_FRAGMENT),
   ] as const;
   return {
-    ready: () =>
-      !background ||
-      programs.every((program) =>
-        Boolean(gl.getProgramParameter(program, background.COMPLETION_STATUS_KHR)),
-      ),
+    ready: () => compiled(gl, programs),
     create: (thread) =>
       createPainter(canvas, gl, finish(gl, programs[0]), finish(gl, programs[1]), thread),
   };
@@ -256,8 +293,11 @@ function createPainter(
 
   return {
     resize(width, height) {
-      canvas.width = width;
-      canvas.height = height;
+      // Setting a size clears the canvas even when it stays the same.
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
       gl.viewport(0, 0, width, height);
     },
     paint(frame) {

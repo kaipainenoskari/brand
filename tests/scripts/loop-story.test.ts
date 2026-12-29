@@ -16,18 +16,16 @@ const TAGS = {
 };
 const NAMES = Object.keys(CHAPTERS);
 const CURLS = STEPS.flatMap((step) => step.checks).length;
+const PAYLOAD = JSON.stringify(threadPayload(STEPS, { focus: FOCUS, tags: TAGS }));
 const start = (page: FakePage) => startThread(page.section as unknown as HTMLElement);
 
-async function open(
-  options: { story?: boolean; calm?: boolean; width?: number; hash?: string } = {},
-) {
+async function open(options: { calm?: boolean; width?: number; hash?: string } = {}) {
   const painting = fakeGl();
-  const story = options.story ?? true;
   const page = fakePage({
     ...options,
-    payload: JSON.stringify(threadPayload(STEPS, story ? { focus: FOCUS, tags: TAGS } : undefined)),
+    payload: PAYLOAD,
     gl: painting.gl,
-    chapters: story ? NAMES : [],
+    chapters: NAMES,
   });
   const started = await start(page);
   const find = (name: string) => page.stage.querySelector(`.${name}`)!;
@@ -44,14 +42,14 @@ afterEach(() => {
 
 describe('a page that cannot show the thread', () => {
   it('stays a still picture without WebGL 2', async () => {
-    const page = fakePage({ payload: JSON.stringify(threadPayload(STEPS)), gl: null });
+    const page = fakePage({ payload: PAYLOAD, gl: null });
     expect(await start(page)).toBe(false);
     expect(page.section.classList.contains('on')).toBe(false);
     expect(page.stage.children).toEqual([]);
   });
 
   it('stays a still picture, with a warning, when the shaders fail', async () => {
-    const page = fakePage({ payload: JSON.stringify(threadPayload(STEPS)), gl: fakeGl(false).gl });
+    const page = fakePage({ payload: PAYLOAD, gl: fakeGl(false).gl });
     expect(await start(page)).toBe(false);
     expect(page.warned).toHaveLength(1);
   });
@@ -64,7 +62,7 @@ describe('a page that cannot show the thread', () => {
 describe('the first paint', () => {
   it('already has the story’s layout, before the graphics are ready', async () => {
     const page = fakePage({
-      payload: JSON.stringify(threadPayload(STEPS, { focus: FOCUS, tags: TAGS })),
+      payload: PAYLOAD,
       gl: null,
       chapters: NAMES,
     });
@@ -77,7 +75,7 @@ describe('the first paint', () => {
 
 it('gives the story back as plain text when anything fails on the way', async () => {
   const page = fakePage({
-    payload: JSON.stringify(threadPayload(STEPS, { focus: FOCUS, tags: TAGS })),
+    payload: PAYLOAD,
     gl: new Proxy(
       {},
       {
@@ -212,12 +210,14 @@ describe('reduced motion', () => {
 
 describe('exploring', () => {
   const ready = async () => {
-    const all = await open({ story: false });
-    all.page.frames(3);
+    const all = await open();
+    all.page.frames(80);
+    all.page.scroll(1);
+    all.page.frames(120);
     return all;
   };
 
-  it('is open at once on a page without the story', async () => {
+  it('is open at the end of the story', async () => {
     const { find, canvas } = await ready();
     expect(find('pause').hidden).toBe(false);
     expect(canvas.attributes.get('aria-valuemax')).toBe(String(CURLS));

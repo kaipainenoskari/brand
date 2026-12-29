@@ -26,43 +26,6 @@
   outline-offset: -4px;
 }
 
-/* The still picture. */
-.thread .still {
-  margin: 0;
-}
-.thread .still figcaption {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-.still path {
-  fill: none;
-  stroke: var(--cr-line);
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
-.still .passed {
-  stroke: var(--cr-signal);
-}
-.still .open {
-  stroke: var(--cr-review);
-}
-.still .far {
-  opacity: 0.45;
-}
-.still .dots {
-  stroke-width: 7;
-  stroke-linecap: round;
-}
-.still .gold {
-  stroke: var(--cr-human);
-}
-.drawn .still svg {
-  visibility: hidden;
-}
-
 /* What the script adds. */
 .labels {
   position: absolute;
@@ -158,68 +121,14 @@
   border-color: var(--cr-signal);
 }
 
-/* The Work page's thread: one panel to explore. */
-.explore {
-  margin: var(--space-4) 0 var(--space-3);
-}
-.explore .stage {
-  overflow: hidden;
-  height: min(44rem, 82vh);
-  border-radius: var(--radius);
-}
-.explore .still svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.explore .hint {
-  display: none;
-  margin: var(--space-2) 0 0;
-  color: var(--muted);
-}
-.explore.on .hint {
-  display: block;
-}
-
-.loop-numbers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin: var(--space-4) 0;
-  padding: 0;
-  list-style: none;
-}
-.every-loop > summary,
-.finding-group > summary {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  cursor: pointer;
-}
-.every-loop > summary::before,
-.finding-group > summary::before {
-  content: '+';
-  width: 1.5rem;
-  color: var(--accent);
-  font-family: var(--font-mono);
-}
-.every-loop[open] > summary::before,
-.finding-group[open] > summary::before {
-  content: '\2212';
-}
-.finding-group {
-  margin: 0;
-  border-top: 1px solid var(--rule);
-}
-
 /* Home's story. */
 .story .stage {
   overflow: hidden;
 }
 .story .still svg {
   position: absolute;
-  top: -2%;
+  top: -2vh;
+  top: -2svh;
   left: 16%;
   width: 100%;
   max-width: none;
@@ -232,12 +141,21 @@
   width: min(34rem, calc(100% - 2.5rem));
   margin: 0 clamp(1.25rem, 5vw, 4.5rem) 14vh;
 }
+/* The opening stands where the script will have it, so nothing jumps when that starts. */
+.story {
+  --foot: clamp(4rem, 14vh, 9rem);
+}
+.story .stage {
+  padding-top: 100vh;
+  padding-top: 100svh;
+}
 .story .opening {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 86vh;
-  min-height: 86svh;
+  position: absolute;
+  top: calc(100vh - var(--foot));
+  top: calc(100svh - var(--foot));
+  left: clamp(1.25rem, 5vw, 4.5rem);
+  margin: 0;
+  transform: translateY(-100%);
   text-shadow:
     0 0 8px var(--cr-bg),
     0 0 16px var(--cr-bg);
@@ -292,15 +210,15 @@
 .story.on .stage {
   position: sticky;
   top: 0;
+  padding: 0;
   height: 100vh;
   height: 100svh;
 }
 .story.on .chapter {
   position: absolute;
-  bottom: clamp(4rem, 14vh, 9rem);
+  bottom: var(--foot);
   left: clamp(1.25rem, 5vw, 4.5rem);
   z-index: 1;
-  min-height: 0;
   margin: 0;
   opacity: 0;
   pointer-events: none;
@@ -311,6 +229,8 @@
   pointer-events: auto;
 }
 .story.on .opening {
+  top: auto;
+  transform: none;
   opacity: 1;
   text-shadow: none;
 }
@@ -336,9 +256,6 @@
   .labels .part {
     display: none;
   }
-  .explore .stage {
-    height: 25rem;
-  }
   .story .still svg {
     top: 0;
     left: -42%;
@@ -350,37 +267,11 @@
   .story h2 {
     font-size: 2.05rem;
   }
-  .story.on .chapter {
-    bottom: 5.5rem;
+  .story {
+    --foot: 5.5rem;
   }
 }
 
-/* Dark pages: Home. */
-.night main {
-  max-width: none;
-  padding: 0;
-}
-.wrap {
-  width: 100%;
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding: 0 var(--space-3) var(--space-6);
-}
-.night .site-header {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 3;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  max-width: none;
-  padding: var(--space-3) clamp(1.25rem, 5vw, 4.5rem);
-  border-bottom: 0;
-  pointer-events: none;
-}
-.night .site-header a {
-  pointer-events: auto;
-}
 .night.in-story .site-header {
   position: fixed;
 }
@@ -411,11 +302,6 @@
   letter-spacing: 0;
   text-transform: none;
 }
-@media (max-width: 420px) {
-  .night .site-nav ul {
-    column-gap: var(--space-3);
-  }
-}
 @media (min-width: 768px) {
   .night .method-card,
   .night .receipt-card {
@@ -437,10 +323,5 @@
   .night .receipt-card h3 {
     grid-row: 1;
     padding-top: 0.45rem;
-  }
-}
-@media print {
-  .night .site-header {
-    position: static;
   }
 }

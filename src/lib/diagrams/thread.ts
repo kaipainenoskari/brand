@@ -1,4 +1,4 @@
-import { add, mixVec, scale, unit, type Vec } from './vec.ts';
+import { add, scale, unit, type Vec } from './vec.ts';
 
 /**
  * The thread (home loop story design, "Shape and story"): one closed line
@@ -83,19 +83,23 @@ export function curlAxes(out: Vec, along: Vec): { away: Vec; side: Vec } {
   };
 }
 
+/** Each point moves towards the middle of its neighbours. In plain numbers: there are about 11,000 of them. */
 function smooth(points: Vec[]): Vec[] {
-  let current = points;
+  let current = Float64Array.from(points.flat());
+  let next = current.slice();
   for (let round = 0; round < SMOOTHING; round += 1) {
-    const from = current;
-    current = from.map((point, index) => {
-      const before = from[index - 1];
-      const after = from[index + 1];
-      return before === undefined || after === undefined
-        ? point
-        : mixVec(point, mixVec(before, after, 0.5), 0.6);
-    });
+    for (let index = 3; index < current.length - 3; index += 1) {
+      const own = current[index] ?? 0;
+      const middle = ((current[index - 3] ?? 0) + (current[index + 3] ?? 0)) / 2;
+      next[index] = own + (middle - own) * 0.6;
+    }
+    [current, next] = [next, current];
   }
-  return current;
+  return points.map((_, index): Vec => [
+    current[index * 3] ?? 0,
+    current[index * 3 + 1] ?? 0,
+    current[index * 3 + 2] ?? 0,
+  ]);
 }
 
 export function buildThread(steps: readonly ThreadStep[]): Thread {

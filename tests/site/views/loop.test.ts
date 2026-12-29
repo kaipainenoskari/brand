@@ -59,6 +59,7 @@ describe('approvalView', () => {
           approval: { kind: 'checkpoint', at: '2026-12-14T00:00:00Z', href: 'x/y.md' },
         },
         C,
+        false,
       ),
     ).toEqual({
       kind: 'approved',
@@ -77,6 +78,7 @@ describe('approvalView', () => {
         approval: { kind: 'plan', at: '2026-12-14T00:00:00Z', href: 'x/y.md' },
       },
       C,
+      true,
     );
     expect(view).toEqual({ kind: 'not-checked-again', text: 'fixed, not checked again' });
   });
@@ -84,15 +86,24 @@ describe('approvalView', () => {
   it('names the approval of a result whose last check found problems', () => {
     const approval = { kind: 'gate' as const, at: '2026-12-14T00:00:00Z', href: 'x/y.md' };
     const loop = { stepKey: 'a#1', exit: 'not-checked-again' as const, approval };
-    expect(approvalView(step(false), loop, C)).toMatchObject({
+    expect(approvalView(step(false), loop, C, true)).toMatchObject({
       kind: 'approved',
       text: 'fixed, not checked again · approved by Oskari (gate)',
     });
   });
 
+  it('does not say fixed when the record holds no fix', () => {
+    const loop = { stepKey: 'a#1', exit: 'not-checked-again' as const, approval: null };
+    expect(approvalView(step(false), loop, C, false).text).toBe('last check found problems');
+    const approval = { kind: 'gate' as const, at: '2026-12-14T00:00:00Z', href: 'x/y.md' };
+    expect(approvalView(step(false), { ...loop, approval }, C, false).text).toBe(
+      'last check found problems · approved by Oskari (gate)',
+    );
+  });
+
   it('says waiting for a waiting step with no loop, and not in record otherwise', () => {
-    expect(approvalView(step(true), undefined, C).kind).toBe('waiting');
-    expect(approvalView(step(false), undefined, C).kind).toBe('not-in-record');
+    expect(approvalView(step(true), undefined, C, false).kind).toBe('waiting');
+    expect(approvalView(step(false), undefined, C, false).kind).toBe('not-in-record');
   });
 });
 
@@ -136,7 +147,7 @@ describe('approvalsView and guideBackLink', () => {
     await fixtureSite();
     const view = approvalsView();
     expect(view.line).toBe('Approvals are shown on each step where the record has them.');
-    expect(view.honestCount).toMatchObject({ key: 'loopExits.no-gate', value: 1, page: '/work' });
+    expect(view.honestCount).toMatchObject({ key: 'loopExits.no-gate', value: 1, page: '/record' });
     expect(collected().numbers).toHaveLength(1);
   });
 

@@ -41,19 +41,18 @@ describe('threadSteps', () => {
 describe('threadPayload', () => {
   it('stores each review address once, short, and gives it back whole', () => {
     const steps = threadSteps(data);
-    const payload = threadPayload(steps);
+    const payload = threadPayload(steps, { focus: 3, tags: story.tags });
     const back = unpackSteps(payload.steps).flatMap((step) =>
       step.checks.map((check) => payload.base + check.review),
     );
     expect(back).toEqual(steps.flatMap((step) => step.checks.map((check) => check.review)));
     expect(payload.base.length).toBeGreaterThan(20);
-    expect(payload).not.toHaveProperty('story');
   });
 
-  it('carries the story only when there is one, and survives having no steps', () => {
+  it('carries the story, and survives having no steps', () => {
     const extra = { focus: 3, tags: story.tags };
     expect(threadPayload(threadSteps(data), extra).story).toEqual(extra);
-    expect(threadPayload([])).toMatchObject({ base: '', steps: [] });
+    expect(threadPayload([], extra)).toMatchObject({ base: '', steps: [] });
   });
 });
 

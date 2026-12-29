@@ -1,0 +1,53 @@
+# How Oskari thinks about agents: the words on the Work page below the scene.
+# Oskari's to edit.
+#
+# - A link inside a sentence is written [words](https://address).
+# - The principles come from Oskari's own answers. Things they have only studied
+#   belong under "questions", never as experience.
+# - A study is quoted only for what it found, with a link to it.
+
+heading: Trust is something you build
+intro: Agents can write code faster than anyone can read it. The hard part is knowing when it’s right. That’s the part I care about most.
+
+topics:
+  - title: Agents should prove their work.
+    text:
+      - '“Done” should come with evidence from the real thing: the feature running, the check passing. [Lauren Tan’s philosophy](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) is the one I align with the most, and it’s why I build high-trust loops. Work goes back until it passes.'
+  - title: If a rule matters, make it a check.
+    text:
+      - I’ve watched an agent follow an outdated test command, fail, and then search for a workaround that still respected the instructions. Without them, it could have just run the tests.
+      - Written instructions go out of date quietly. A lint rule or a test fails out loud. [A 2026 study](https://arxiv.org/abs/2602.11988) also found that instruction files don’t generally make coding agents more successful.
+  - title: Give context, then get out of the way.
+    text:
+      - 'The harness I built for a service at work gives agents what the code can’t: what they must not do, why the service exists, and how ad tech works around it. As models get better, I look for what to remove.'
+  - title: Autonomy comes after trust.
+    text:
+      - Agents have worked through many nights on Chess Coach, my side project. I’ve come back to a finished database migration and a working UI. The better an agent can check itself, the longer I can leave it alone.
+  - title: Good engineering matters more now.
+    text:
+      - More of a software engineer’s job will be building the harness that agents work in. You can only build a good one if you know what good software looks like.
+
+questions:
+  heading: Questions I’m working on
+  lead: Agents fail in front of me every day. I work out why, what was missing, and what to change next.
+  items:
+    - question: How far can we trust AI to review code?
+      note: The subject of my thesis. The full paper will be linked here in early 2027.
+    - question: How do you know a change to the harness made it better?
+    - question: How can a harness learn from its own mistakes?
+
+learning:
+  heading: Work I’m learning from
+  items:
+    - name: pstack
+      href: https://github.com/cursor/plugins/tree/main/pstack
+      about: Lauren Tan’s engineering principles, written for agents.
+    - name: AI-DLC
+      href: https://github.com/awslabs/aidlc-workflows
+      about: A development process from AWS where agents do the steps and a person decides. This site is built with it.
+    - name: Agent Skills
+      href: https://github.com/addyosmani/agent-skills
+      about: Addy Osmani’s workflows and quality gates, from idea to release.
+    - name: Skills For Real Engineers
+      href: https://github.com/mattpocock/skills
+      about: Matt Pocock’s small skills, made to be combined and changed.

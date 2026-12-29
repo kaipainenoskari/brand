@@ -4,7 +4,7 @@ import { firstSentence } from '../first-sentence.ts';
 import { stepName, unitName } from '../names.ts';
 import { shown } from '../shown.ts';
 import type { FindingGroupView, FindingRowView, FindingTotalsView, SiteData } from '../types.ts';
-import { WORK_PAGE } from './loop.ts';
+import { RECORD_PAGE } from './loop.ts';
 
 /**
  * The review findings views (W2 Work `#findings`; BR4.4): one row per
@@ -46,7 +46,7 @@ export function findingGroups(data: SiteData): FindingGroupView[] {
   });
 }
 
-export function findingTotals(page: string = WORK_PAGE): FindingTotalsView {
+export function findingTotals(page: string = RECORD_PAGE): FindingTotalsView {
   return {
     total: shown(page, { kind: 'findings', measure: 'total' }, 'findings'),
     settled: shown(page, { kind: 'findings', measure: 'settled' }, 'settled'),

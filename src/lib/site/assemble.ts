@@ -85,18 +85,18 @@ export function sectionWarnings(
   for (const anchor of WORK_ANCHORS) {
     if (!input.writing.guides.some((guide) => guide.workAnchor === anchor)) {
       warnings.push(
-        `site: no guide has workAnchor ${anchor}; its Home method card and its Work back link are left out`,
+        `site: no guide has workAnchor ${anchor}; its Home method card and its back link on the full record are left out`,
       );
     }
   }
   if (!hasAgentData(input.exported)) {
-    warnings.push('site: no agent data; /work#agent-graph shows no graph');
+    warnings.push('site: no agent data; /record#agent-graph shows no graph');
   }
   if (input.exported.laps.length === 0) {
-    warnings.push('site: no laps; /work#loop shows no loop table');
+    warnings.push('site: no laps; /record#loop shows no loop table');
   }
   if (input.stepLines.story.length === 0) {
-    warnings.push(`site: no story in ${STEP_LINES_PATH}; /work shows only the counted-on line`);
+    warnings.push(`site: no story in ${STEP_LINES_PATH}; /record shows only the counted-on line`);
   }
   return warnings;
 }

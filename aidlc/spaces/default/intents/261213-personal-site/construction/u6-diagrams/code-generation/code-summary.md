@@ -221,3 +221,47 @@ The same reviewer role, in a fresh session, confirmed all six fixes and found no
 - Eight steps without any check read "approval not in record" although the record holds Oskari's gate approval. They now show it. This was older than the redesign.
 - Home's last heading says "results approved", as Work does.
 - Added tests: two failed checks in a row, the "moved on by themselves" line, and listed approvals against the count.
+
+## Work page redesign: a scene to explore, and the full record on its own page (2026-12-29)
+
+Oskari asked for a better Work page (message 30e7f65b) and approved `docs/superpowers/specs/2026-12-29-work-scene-design.md` (message 28fd3b27). The two links in `src/data/brand.yaml` were part of that approval.
+
+- **Pages:** `src/pages/record.astro` is the old Work page, renamed. `src/pages/work.astro` is new: `WorkScene.astro`, then the principles from `src/data/research.yaml`.
+- **Shape (`src/lib/diagrams/`):** `scene.ts` decides where the agents stand, who reaches out and when, and where the camera is; `loose.ts` draws the loose thread. Both pure.
+- **Data (`src/lib/site/`):** `views/scene.ts` takes every agent, verdict, quote and outcome from the record; `research.ts` stops the build on a broken line or a link that is not https.
+- **Script (`src/scripts/`):** `scene.ts` runs the replay, the panel, the rail and the keyboard; `strands.ts` draws the agents; `loose.ts` pulls the thread; `page.ts` holds what Home's script shares; `work.ts` starts it.
+- **Checks:** `verify:built` compares the scene's data with the listed totals, limits `/work` to 200 and `/record` to 2,000 diagram elements, and counts the files a script imports in its size.
+- **Start-up, both pages:** the scripts asked the graphics card questions while it was still compiling, which held the page for up to 300 ms on some visits. They now use a fence and never wait. The canvas has its size before the graphics start, and smoothing the ring makes no small arrays.
+
+**Calls made while building:** the ring on Home links to `/work/`, where every loop can be opened; an outcome can be two sentences ("Fixed after the last check, and not checked again. Oskari approved the result."); the topics are not dimmed while scrolling, so all text keeps its contrast; the words go below the picture up to 900 px.
+
+**Measured on a local copy with the real security headers**, Lighthouse's phone test on the final build, the middle score and the range:
+
+| Page | Performance | Accessibility | LCP | CLS |
+|---|---|---|---|---|
+| Work, 5 runs | 96 (75 to 98) | 100 | 1.1 to 1.3 s | 0 |
+| Home, 5 runs | 97 (74 to 100) | 100 | 0.9 s | 0 |
+| Full record, 1 run | 97 | 100 | 1.1 s | 0 |
+
+One run in five was slow on each page: opening the graphics for the first time in a new browser took up to 440 ms, before any code of the site's own draws. Scripts are 12.2 KB compressed on Work; the limit is 20 KB.
+
+Chrome, Firefox and WebKit at 1440 by 900 and phone size: hover, click, tap, rail, panel, keyboard, Escape, focus, Pause, reduced motion, a turned phone, scripts off and 3D missing all pass; Home's own browser tests pass too.
+
+**Not verified here:** a real phone, Safari itself, a screen reader, and the preview's own numbers. WebKit's Windows test build still shows the font in its thinnest weight.
+
+**Fixes after the independent review (2026-12-29):**
+
+- **Honesty:** the panel says "Fixed after the last check" only when the record holds a fix for that check. Otherwise it says "The last check found problems, and no fix is recorded." (loop 36). The plain list, the loop table and the timeline follow the same rule. The panel also names who wrote the step, when the record does.
+- **Reading:** the words in the panel are never dimmed; only the circles wait for their strands. Pause shows the whole step.
+- **The plain list** gives every loop its part, so all 51 names differ, on Work and on the full record.
+- **Rail:** a key explains the marks, a check with no later pass is a diamond and not only a colour, and each button's name says how its last check ended.
+- **Small and short screens:** the opening words stay. A short screen gets a taller scene that scrolls.
+- **Lost graphics:** both pages listen from the moment the canvas exists, so losing the graphics while starting brings back the still picture. Tried at four moments on each page.
+- **Without 3D,** the opening says "Every loop is listed below" and does not ask the reader to pick one.
+- **Checks:** `verify:built` compares the scene with the list loop by loop: name, review link, findings and verdict. A test on the real record compares every loop's verdicts, counts, links and outcome.
+
+Left for Oskari: "Work goes back until it passes" in `src/data/research.yaml` is their principle, but three loops of this build ended without a passing check.
+
+**Second look (2026-12-29):** a new reviewer checked these fixes and found them complete: ready, with three minor notes. AI-DLC accepted the first review and would not open another, so this one is not in its record. Two notes are fixed: Pause keeps the step's name and Play starts that step again, and the name has a backing where it lies on the ring. The third is left: at 320 pixels wide the site's header wraps over the drawing.
+
+**A jump on Home, found while measuring:** when the script arrived after the first paint, the opening words moved (layout shift 0.579 on a phone, also in the version pushed before). They now stand in the same place with and without the script; with the script held back 0, 150 and 600 ms the shift is 0.

@@ -13,7 +13,7 @@ import type {
   TimelineStepView,
 } from '../types.ts';
 import { findingsId } from './findings.ts';
-import { stepApproval, stepCount, stepRecordHref, WORK_PAGE } from './loop.ts';
+import { stepApproval, stepCount, stepRecordHref, RECORD_PAGE } from './loop.ts';
 
 /**
  * The Work timeline (BR4.2, BR4.3, BR4.5): phases in the export's order,
@@ -85,7 +85,7 @@ function stepAgents(data: SiteData, step: TimelineStep, page: string): StepAgent
 export function timelineStepView(
   data: SiteData,
   step: TimelineStep,
-  page: string = WORK_PAGE,
+  page: string = RECORD_PAGE,
 ): TimelineStepView {
   const line = stepLineFor(data.stepLines, step.stepKey);
   return {
@@ -110,7 +110,7 @@ export function timelineStepView(
 }
 
 /** BR4.3: phases in export order (empty ones left out), with Construction pieces. */
-export function timelineGroups(data: SiteData, page: string = WORK_PAGE): TimelineGroup[] {
+export function timelineGroups(data: SiteData, page: string = RECORD_PAGE): TimelineGroup[] {
   const groups: TimelineGroup[] = [];
   for (const step of data.exported.timeline) {
     let group = groups.find((candidate) => candidate.phase === step.phase);

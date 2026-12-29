@@ -1,0 +1,121 @@
+---
+import AgentTable from '../components/AgentTable.astro';
+import CountedOn from '../components/CountedOn.astro';
+import DiagramSlot from '../components/DiagramSlot.astro';
+import FindingRow from '../components/FindingRow.astro';
+import GuideBackLink from '../components/GuideBackLink.astro';
+import LoopTable from '../components/LoopTable.astro';
+import OutcomeNote from '../components/OutcomeNote.astro';
+import PhaseHeading from '../components/PhaseHeading.astro';
+import RunningTotalsTable from '../components/RunningTotalsTable.astro';
+import ShownCount from '../components/ShownCount.astro';
+import ShownCounts from '../components/ShownCounts.astro';
+import TimelineStep from '../components/TimelineStep.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DESCRIPTIONS, GLOSS, HONEST_LINE_AFTER_COUNT } from '../lib/site/copy.ts';
+import { getSiteData } from '../lib/site/data.ts';
+import { beginPage } from '../lib/site/shown.ts';
+import { agentsView, hasAgentData } from '../lib/site/views/agents.ts';
+import { countedOn } from '../lib/site/views/counted-on.ts';
+import { findingGroups, findingTotals } from '../lib/site/views/findings.ts';
+import {
+  approvalsView,
+  guideBackLink,
+  loopRows,
+  runningTotals,
+  RECORD_PAGE,
+} from '../lib/site/views/loop.ts';
+import { timelineGroups } from '../lib/site/views/timeline.ts';
+
+// The full record (Work page scene design; FR2.7, FR2.8, FR4.1 to FR4.5): each
+// part of the build as plain lists, with every count linked to its record.
+const data = await getSiteData();
+beginPage(RECORD_PAGE);
+const name = data.brand.data.profile.name;
+const counted = countedOn(data.exported);
+const agents = hasAgentData(data.exported) ? agentsView(data, RECORD_PAGE) : null;
+const rows = loopRows(data, RECORD_PAGE);
+const running = runningTotals(data, RECORD_PAGE);
+const approvals = approvalsView(RECORD_PAGE);
+const groups = timelineGroups(data, RECORD_PAGE);
+const totals = findingTotals(RECORD_PAGE);
+const findings = findingGroups(data);
+---
+
+<BaseLayout title={`Full record · ${name}`} description={DESCRIPTIONS.record} current="none">
+  <h1>Full record</h1>
+  <p class="back-link">
+    <a href="/work/">Back to Work</a>
+  </p>
+
+  <h2>How this site was built</h2>
+  {data.stepLines.story.map((paragraph) => (
+    <p>{paragraph}</p>
+  ))}
+  <CountedOn counted={counted} />
+
+  <h2 id="agent-graph">Agent graph</h2>
+  {agents !== null && (
+    <>
+      <DiagramSlot name="work-agent-graph" data={agents} />
+      <AgentTable view={agents} />
+    </>
+  )}
+  <GuideBackLink link={guideBackLink(data, '#agent-graph')} />
+
+  <h2 id="loop">Loop</h2>
+  <DiagramSlot name="work-loop" data={{ rows, running }} />
+  <LoopTable rows={rows} />
+  <p class="gloss">reviews {GLOSS.reviewPass}</p>
+  {rows.length > 0 && <OutcomeNote />}
+  <RunningTotalsTable rows={running} />
+  <p>
+    {approvals.line}
+    {approvals.honestCount !== undefined && (
+      <>
+        {' '}
+        <ShownCount number={approvals.honestCount} /> {HONEST_LINE_AFTER_COUNT}
+      </>
+    )}
+  </p>
+  <GuideBackLink link={guideBackLink(data, '#loop')} />
+
+  <h2 id="timeline">Timeline</h2>
+  {groups.map((group, index) => (
+    <section class="phase" aria-label={group.title}>
+      <PhaseHeading level={3} title={group.title} counts={group.counts} />
+      {group.steps.map((step) => (
+        <TimelineStep step={step} />
+      ))}
+      {group.pieces.map((piece, pieceIndex) => (
+        <>
+          <PhaseHeading level={4} title={piece.title} counts={piece.counts} />
+          {index === groups.findIndex((candidate) => candidate.pieces.length > 0) &&
+            pieceIndex === 0 && <p class="gloss">{GLOSS.unit}</p>}
+          {piece.steps.map((step) => (
+            <TimelineStep step={step} />
+          ))}
+        </>
+      ))}
+    </section>
+  ))}
+
+  <h2 id="findings">Review findings</h2>
+  <p>
+    <ShownCounts numbers={[totals.total, totals.settled, totals.unsettled]} />
+  </p>
+  {findings.length > 0 && (
+    <>
+      {findings.map((group) => (
+        <details class="finding-group" id={group.id}>
+          <summary>{group.title}</summary>
+          <ol class="finding-list">
+            {group.rows.map((finding) => (
+              <FindingRow finding={finding} />
+            ))}
+          </ol>
+        </details>
+      ))}
+    </>
+  )}
+</BaseLayout>

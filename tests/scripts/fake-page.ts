@@ -8,6 +8,8 @@ export class FakeElement {
   className = '';
   textContent = '';
   hidden = false;
+  scrollLeft = 0;
+  scrollTop = 0;
   tabIndex = -1;
   type = '';
   href = '';
@@ -26,6 +28,7 @@ export class FakeElement {
   parent: FakeElement | null = null;
   focusVisible = true;
   gl: unknown = null;
+  static focused: FakeElement | null = null;
   private names = new Set<string>();
   private listeners = new Map<string, Listener[]>();
   readonly tag: string;
@@ -44,6 +47,18 @@ export class FakeElement {
     child.parent = this;
     this.children.push(child);
   }
+  replaceChildren(): void {
+    this.children = [];
+  }
+  contains(other: unknown): boolean {
+    return other === this || this.children.some((child) => child.contains(other));
+  }
+  click(): void {
+    this.fire('click');
+  }
+  focus = () => {
+    FakeElement.focused = this;
+  };
   remove(): void {
     if (this.parent) this.parent.children = this.parent.children.filter((one) => one !== this);
   }
@@ -81,7 +96,7 @@ export class FakeElement {
   }
   setPointerCapture(): void {}
   scrollIntoView = vi.fn();
-  getBoundingClientRect = () => ({ top: 0, bottom: 0 });
+  getBoundingClientRect = () => ({ top: 0, bottom: 0, left: 0, right: 0, height: 0 });
   getContext(): unknown {
     return this.gl;
   }
@@ -98,6 +113,7 @@ export function fakeGl(linked = true) {
     createShader: () => ({}),
     createBuffer: () => ({}),
     createVertexArray: () => ({}),
+    fenceSync: () => null,
     getUniformLocation: (_program: unknown, name: string) => name,
     uniform1f: (name: string, ...value: number[]) => uniforms.set(name, value),
     uniform2f: (name: string, ...value: number[]) => uniforms.set(name, value),
@@ -127,6 +143,8 @@ export interface FakePage {
   /** Runs this many frames of 50 ms. */
   frames: (count: number) => void;
   see: (on: boolean) => void;
+  /** Presses a key with the keyboard on `target`. */
+  press: (key: string, target: FakeElement, more?: Record<string, unknown>) => void;
   running: () => boolean;
 }
 
@@ -135,6 +153,8 @@ const HEIGHT = 900;
 
 export function fakePage(options: {
   payload: string | undefined;
+  /** Work's scene in place of Home's thread. */
+  scene?: boolean;
   gl: unknown;
   chapters?: readonly string[];
   calm?: boolean;
@@ -147,7 +167,9 @@ export function fakePage(options: {
   stage.clientWidth = options.width ?? 1440;
   stage.offsetHeight = HEIGHT;
   section.offsetHeight = HEIGHT + TRAVEL;
-  if (options.payload !== undefined) section.dataset['thread'] = options.payload;
+  if (options.payload !== undefined) {
+    section.dataset[options.scene ? 'scene' : 'thread'] = options.payload;
+  }
   section.append(stage);
   const chapters = (options.chapters ?? []).map((name) => {
     const chapter = new FakeElement('div');
@@ -163,16 +185,32 @@ export function fakePage(options: {
   section.getBoundingClientRect = () => ({
     top: -scrollTop,
     bottom: HEIGHT + TRAVEL - scrollTop,
+    left: 0,
+    right: 0,
+    height: HEIGHT + TRAVEL,
   });
 
   let now = 0;
   let pending: { id: number; run: (now: number) => void } | null = null;
   let id = 0;
   let see: (on: boolean) => void = () => undefined;
+  const keys: Listener[] = [];
+  FakeElement.focused = null;
   vi.stubGlobal('document', {
+    addEventListener: (_name: string, run: Listener, { signal }: { signal: AbortSignal }) => {
+      keys.push((event) => {
+        if (!signal.aborted) run(event);
+      });
+    },
+    get activeElement() {
+      return FakeElement.focused;
+    },
     createElement: (tag: string) => {
       const element = new FakeElement(tag);
-      if (tag === 'canvas') element.gl = options.gl;
+      if (tag === 'canvas') {
+        element.gl = options.gl;
+        element.clientWidth = options.width ?? 1440;
+      }
       return element;
     },
     querySelector: () => header,
@@ -226,6 +264,8 @@ export function fakePage(options: {
     chapters,
     linked,
     see: (on) => see(on),
+    press: (key, target, more = {}) =>
+      keys.forEach((run) => run({ key, target, preventDefault: vi.fn(), ...more })),
     running: () => pending !== null,
     scroll: (progress) => {
       scrollTop = progress * TRAVEL;

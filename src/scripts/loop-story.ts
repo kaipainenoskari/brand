@@ -29,6 +29,7 @@ import { buildThread, staysOpen, unpackSteps, type Thread } from '../lib/diagram
 import { ease, mix, unitClamp, type Vec } from '../lib/diagrams/vec.ts';
 import type { ThreadPayload } from '../lib/site/views/thread.ts';
 import { startPainter, type Painter } from './loop-gl.ts';
+import { make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
 
 /**
  * Brings one thread section to life (home loop story design, "What the
@@ -50,40 +51,6 @@ const ARROWS: Readonly<Record<string, number>> = {
   PageUp: 10,
   PageDown: -10,
 };
-
-function make<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  className: string,
-  parent: Element,
-  text = '',
-): HTMLElementTagNameMap[K] {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  parent.append(element);
-  return element;
-}
-
-const move = (element: HTMLElement, x: number, y: number) => {
-  element.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-};
-
-/** Gives the page a moment, so that starting up never holds back a tap or a scroll. */
-const rest = (ms = 0) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-
-/** Waits until the section is at most a screen away. */
-const near = (section: HTMLElement) =>
-  new Promise<void>((resolve) => {
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        watcher.disconnect();
-        resolve();
-      },
-      { rootMargin: '100% 0px' },
-    );
-    watcher.observe(section);
-  });
 
 /**
  * Starts the thread in `section`; false when it stays a still picture. The
@@ -127,26 +94,31 @@ async function begin(section: HTMLElement): Promise<boolean> {
   }
   const payload = JSON.parse(json) as ThreadPayload;
   const { words, story } = payload;
-  if (story === undefined) {
-    await near(section);
-  } else {
-    // The story's layout is in place before the first paint, so nothing jumps later.
-    section.classList.add('on');
-    // It made the page longer: a link to a place further down still lands there.
-    if (location.hash.length > 1) {
-      document.getElementById(hashName(location.hash))?.scrollIntoView();
-    }
+  // The story's layout is in place before the first paint, so nothing jumps later.
+  section.classList.add('on');
+  // It made the page longer: a link to a place further down still lands there.
+  if (location.hash.length > 1) {
+    document.getElementById(hashName(location.hash))?.scrollIntoView();
   }
   await rest();
   const canvas = document.createElement('canvas');
   canvas.className = 'drawing';
+  let lost = false;
+  let stop = () => {};
+  // The browser can take the graphics away at any time, also while the story starts.
+  canvas.addEventListener('webglcontextlost', () => {
+    lost = true;
+    stop();
+    leave(section);
+  });
+  sizeCanvas(canvas, stage.clientWidth, stage.clientHeight);
   const starting = startPainter(canvas);
   if (starting === null) return false;
   await rest();
   const steps = unpackSteps(payload.steps);
   const thread: Thread = buildThread(steps);
   await rest();
-  while (!starting.ready()) await rest(15);
+  await starting.ready();
   const painter: Painter = starting.create(thread);
   const { paint, resize } = painter;
   await rest();
@@ -175,15 +147,15 @@ async function begin(section: HTMLElement): Promise<boolean> {
   pause.type = 'button';
   pause.hidden = true;
 
-  const focus = story?.focus ?? 0;
+  const { focus } = story;
   const stops = cameraStops(thread, focus);
   const end = thread.points.length - 1;
-  const light = story === undefined ? [] : lightStops(thread, focus);
-  const held = story === undefined ? null : storyChecks(thread, focus);
+  const light = lightStops(thread, focus);
+  const held = storyChecks(thread, focus);
   const middle = focusPoint(thread, focus);
   const own = thread.curls.flatMap((curl, index) => (curl.step === focus ? [index] : []));
-  const tags = (story === undefined ? [] : storyTags(thread, focus)).map((tag) => {
-    const element = make('span', `tag tag-${tag.name}`, labels, story?.tags[tag.name as TagName]);
+  const tags = storyTags(thread, focus).map((tag) => {
+    const element = make('span', `tag tag-${tag.name}`, labels, story.tags[tag.name as TagName]);
     return { ...tag, element, width: 0 };
   });
   const names = thread.parts.map((part) => ({
@@ -200,9 +172,9 @@ async function begin(section: HTMLElement): Promise<boolean> {
 
   let screen: Screen = { width: 1, height: 1 };
   let ratio = 1;
-  let progress = story === undefined ? 1 : 0;
+  let progress = 0;
   let goal = progress;
-  let intro = calm || story === undefined ? 1 : 0;
+  let intro = calm ? 1 : 0;
   let spin = 0;
   let push = 0;
   let turning = !calm;
@@ -218,7 +190,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
 
   const measure = () => {
     screen = { width: stage.clientWidth, height: stage.clientHeight };
-    ratio = Math.min(devicePixelRatio || 1, 2);
+    ratio = pixelRatio();
     resize(Math.round(screen.width * ratio), Math.round(screen.height * ratio));
     for (const tag of tags) tag.width = tag.element.offsetWidth;
     for (const { element, rect } of chapters) {
@@ -288,15 +260,13 @@ async function begin(section: HTMLElement): Promise<boolean> {
 
   /** Moves everything one frame on. */
   const advance = (dt: number) => {
-    if (story !== undefined) {
-      const rect = section.getBoundingClientRect();
-      goal = unitClamp(-rect.top / Math.max(1, travel()));
-      // The site's header rides along with the story and leaves with it.
-      const past = rect.bottom < stage.offsetHeight;
-      document.documentElement.classList.toggle('in-story', !past);
-      if (header !== null) header.style.top = past ? `${rect.top + scrollY + travel()}px` : '';
-    }
-    if (calm && story !== undefined) goal = nearestStill(goal);
+    const rect = section.getBoundingClientRect();
+    goal = unitClamp(-rect.top / Math.max(1, travel()));
+    // The site's header rides along with the story and leaves with it.
+    const past = rect.bottom < stage.offsetHeight;
+    document.documentElement.classList.toggle('in-story', !past);
+    if (header !== null) header.style.top = past ? `${rect.top + scrollY + travel()}px` : '';
+    if (calm) goal = nearestStill(goal);
     progress = calm ? goal : progress + (goal - progress) * (1 - Math.exp(-dt * 7));
     if (Math.abs(goal - progress) < 1e-5) progress = goal;
     // A visitor who already scrolls does not wait for the opening.
@@ -403,23 +373,18 @@ async function begin(section: HTMLElement): Promise<boolean> {
     const leaning = calm ? view : lean(view, pointer.x, pointer.y);
     // The words stay beside the thread all through the opening.
     const room = intro < 1 ? viewAt(stops, thread.ring, screen, progress).far : view.far;
-    const shift = story === undefined ? ([0, 0.02] as const) : shiftFor(screen, room);
+    const shift = shiftFor(screen, room);
     matrix = spun(matrixFor(leaning, screen, shift), spin);
     const opening = mix(light[0]?.[1] ?? end, end, ease(unitClamp(back * 1.6 - 0.3)));
     const curl = thread.curls[chosen];
     paint({
       matrix,
-      light:
-        story === undefined
-          ? end
-          : intro < 1 && progress < 0.02
-            ? opening
-            : lightAt(light, progress),
+      light: intro < 1 && progress < 0.02 ? opening : lightAt(light, progress),
       distance: view.distance,
       hush: {
-        from: (held?.[0].from ?? 0) - 40,
-        to: (held?.[2].to ?? 0) + 20,
-        amount: held === null || intro < 1 ? 0 : hush(progress),
+        from: held[0].from - 40,
+        to: held[2].to + 20,
+        amount: intro < 1 ? 0 : hush(progress),
       },
       chosen: curl ?? null,
       quiet: box,
@@ -470,7 +435,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
   });
   canvas.addEventListener('focus', () => {
     // Only the keyboard gets here before the end: a pointer can choose nothing there.
-    if (story !== undefined && canvas.matches(':focus-visible') && !exploring()) goTo(1);
+    if (canvas.matches(':focus-visible') && !exploring()) goTo(1);
   });
   stage.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') choose(-1, false);
@@ -503,14 +468,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
       if (Number(element.style.opacity) < 0.9) goTo(chapterMoment(name));
     });
   }
-  canvas.addEventListener('webglcontextlost', () => {
-    // The browser took the graphics away.
-    run(false);
-    watcher.disconnect();
-    leave(section);
-  });
-
-  section.classList.add('on');
+  if (lost) return false;
   measure();
   new ResizeObserver(measure).observe(stage);
   void document.fonts.ready.then(measure);
@@ -519,5 +477,9 @@ async function begin(section: HTMLElement): Promise<boolean> {
     run(seen);
   });
   watcher.observe(stage);
+  stop = () => {
+    run(false);
+    watcher.disconnect();
+  };
   return true;
 }

@@ -73,22 +73,34 @@ describe('startPainter', () => {
     expect(uniforms.get('chosen')).toEqual([5, 9]);
   });
 
-  it('is ready only when the browser has compiled in the background', () => {
+  it('is ready only when the card has caught up, and waits no longer when it is lost', async () => {
     const { gl } = fakeGl();
     let done = false;
+    let lost = false;
     const slow = new Proxy(gl, {
       get: (target, name: string) =>
-        name === 'getExtension'
-          ? () => ({ COMPLETION_STATUS_KHR: 'done' })
-          : name === 'getProgramParameter'
-            ? (_program: unknown, what: string) => (what === 'done' ? done : true)
-            : target[name],
+        name === 'fenceSync'
+          ? () => 'fence'
+          : name === 'getSyncParameter'
+            ? () => (done ? 'SIGNALED' : 'UNSIGNALED')
+            : name === 'isContextLost'
+              ? () => lost
+              : target[name],
     });
     const element = new FakeElement('canvas');
     element.gl = slow;
     const starting = startPainter(element as unknown as HTMLCanvasElement);
-    expect(starting?.ready()).toBe(false);
+    let ready = 0;
+    const wait = () => starting!.ready().then(() => (ready += 1));
+    const first = wait();
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    expect(ready).toBe(0);
     done = true;
-    expect(starting?.ready()).toBe(true);
+    await first;
+    expect(ready).toBe(1);
+    done = false;
+    lost = true;
+    await wait();
+    expect(ready).toBe(2);
   });
 });

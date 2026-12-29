@@ -19,9 +19,9 @@ export const HOME_HERO_LINK = 'See every loop on the Work page';
 
 /** The honest line after its count (a ShownCount of `loopExits.no-gate`). */
 export const HONEST_LINE_AFTER_COUNT =
-  "moved on by themselves under Oskari's Construction setting, so they show 'approval not in record' on the Work page.";
+  "moved on by themselves under Oskari's Construction setting, so they show 'approval not in record' in the full record.";
 
-/** The Work loop section's approvals line (mockups L1). */
+/** The full record's approvals line (mockups L1). */
 export const APPROVALS_LINE = 'Approvals are shown on each step where the record has them.';
 
 // Loop and approval wording (BR4.5).
@@ -30,13 +30,14 @@ export const REVIEWED = 'reviewed';
 export const WAITING = "waiting for Oskari's review";
 export const NOT_IN_RECORD = 'approval not in record';
 export const NOT_CHECKED_AGAIN = 'fixed, not checked again';
+export const NOT_PASSED_LAST = 'last check found problems';
 export const NO_FINDINGS = 'No review findings';
 
 export function approvedBy(kind: ApprovalKind): string {
   return `approved by Oskari (${kind})`;
 }
 
-/** BR4.6: the line under the receipt grid and the Work story. */
+/** BR4.6: the line under the receipt grid and the full record's story. */
 export const COUNTED_ON_PREFIX = 'Counted from the record on';
 
 export const NO_NOTES = 'No notes yet.';
@@ -55,7 +56,7 @@ export const GLOSS = {
 } as const;
 
 // Link labels.
-export const SEE_WORK = 'See it on the Work page';
+export const SEE_WORK = 'See it in the full record';
 export function guideBackLink(title: string): string {
   return `How this works in general: ${title} guide`;
 }
@@ -126,7 +127,73 @@ export const SKIP_STORY = 'Skip the story';
 /** What the picture of the thread shows, for readers who cannot see it. */
 export const THREAD_FIGCAPTION =
   'One thread that curls once for every check in this build, in the order the steps ran. A bigger curl lists more findings. Green checks passed or were followed by one that did, red ones have no later check that passed, and gold marks each result Oskari approved.';
-export const EXPLORE_HINT = 'Point at a curl or tap it to see its check. Drag to turn the thread.';
+
+/** The Work page's scene (work scene design); Oskari approved this wording on the design. */
+export const SCENE_TEXT = {
+  heading: 'Agents built this site. Here’s every check.',
+  text: 'One agent writes, another looks for problems.',
+  pick: 'Pick any loop to see what the checks found, and whether I approved the result.',
+  /** Said instead of `pick` while the picture stands still. */
+  listed: 'Every loop is listed below.',
+  start: 'Open one loop',
+  label: 'How this site was built',
+  recordHeading: 'The full record',
+  recordText:
+    'Every step, finding, decision and approval as plain lists, with a link to each source file.',
+  recordLink: 'Open the full record',
+} as const;
+/** How a step ended, as the scene's panel says it. */
+export const OUTCOMES = {
+  approved: 'Oskari approved the result.',
+  planOnly: 'Oskari approved the plan first. The result moved on by itself.',
+  notCheckedAgain: 'Fixed after the last check, and not checked again.',
+  noFixRecorded: 'The last check found problems, and no fix is recorded.',
+  movedOnAsSet: 'Moved on by itself. Oskari had set these steps to run without stopping.',
+  movedOn: 'Moved on by itself.',
+  waiting: 'Waiting for Oskari to look at it.',
+  reopened: 'Approved earlier, then opened again.',
+} as const;
+/** The words the scene's script writes. */
+export const SCENE_WORDS = {
+  rail: 'Every loop, in order',
+  loop: 'Loop',
+  of: 'of',
+  check: 'check',
+  checks: 'checks',
+  passed: 'Passed',
+  passedWith: 'Passed, with',
+  note: 'note',
+  notes: 'notes',
+  found: 'Found',
+  notPassed: 'Did not pass',
+  problem: 'problem',
+  problems: 'problems',
+  writer: 'Written by',
+  lastPassed: 'last check passed',
+  lastNotPassed: 'last check did not pass',
+  approved: 'result approved',
+  /** What the marks on the rail mean. */
+  key: {
+    ok: 'Passed',
+    fixed: 'Passed later',
+    open: 'No later pass',
+    gold: 'Approved',
+  },
+  review: 'Read the review',
+  previous: 'Previous',
+  next: 'Next loop',
+  whole: 'Whole build',
+  pause: 'Pause',
+  play: 'Play',
+  knots: {
+    orchestrator: 'Orchestrator',
+    'product-lead': 'Product reviewer',
+    'architecture-reviewer': 'Architecture reviewer',
+    developer: 'Developer',
+    record: 'Shared record',
+    oskari: 'Oskari',
+  },
+} as const;
 
 export const CHART_FIGCAPTION =
   'Decisions, findings raised and findings settled, added up step by step across the build, with its phases shaded.';
@@ -146,7 +213,9 @@ export function labelCut(page: string, label: string): string {
 // Fixed page descriptions (the `<meta name="description">` of each page).
 export const DESCRIPTIONS = {
   guides: 'Guides on how the work is split and checked, and shorter notes from practice.',
-  work: 'How this site was built, step by step, with every count linked to the record it came from.',
+  work: 'Every check behind this site, loop by loop, and how Oskari thinks about building with agents.',
+  record:
+    'How this site was built, step by step, with every count linked to the record it came from.',
   about: 'Who Oskari is, what he has worked on and how to reach him.',
   notFound: 'There is nothing at this address.',
 } as const;
@@ -173,7 +242,11 @@ export const GENERAL_FACING: readonly string[] = [
   ...Object.values(THREAD_PARTS),
   SKIP_STORY,
   THREAD_FIGCAPTION,
-  EXPLORE_HINT,
+  ...Object.values(SCENE_TEXT),
+  ...Object.values(OUTCOMES),
+  ...Object.values(SCENE_WORDS).filter((text) => typeof text === 'string'),
+  ...Object.values(SCENE_WORDS.knots),
+  ...Object.values(SCENE_WORDS.key),
   GENERAL_AGENT_GRAPH_FIGCAPTION,
   GENERAL_LOOP_FIGCAPTION,
 ];

@@ -229,3 +229,14 @@ Oskari asked for a stronger first impression and allowed a script (message f9769
 - **"Steps approved by Oskari"** is now "results approved by Oskari" (`loopTotals.resultsApproved`, a new count in the export), and the gold marks show the same steps: those that ended with Oskari's recorded approval at a gate or a checkpoint. Before, it counted `loopExits.approved`, which took in 8 approvals of a plan and left out two results approved after a last check that found problems.
 
 The original wording above is kept as history.
+
+### Note from Deployment Execution, Work page redesign (2026-12-29)
+
+Oskari was not happy with the Work page (message 30e7f65b) and approved the design in `docs/superpowers/specs/2026-12-29-work-scene-design.md` (message 28fd3b27):
+- **FR4** is now met by two pages. The **Work page** (`/work/`) shows the build as a ring with its agents inside. It replays the steps in order, and a reader can pick any loop and read each check, its reviewer, one whole finding where it fits, a link to each review, and how the loop ended. Below it, Oskari says how they think about building with agents (`src/data/research.yaml`). The **Full record** (`/record/`) holds everything the Work page had before: the agent graph (FR4.3), the totals chart (FR4.4), the loops, the timeline and every finding. It is not in the main menu; Work, Home and the guides link to it.
+- **FR4.5** now reads "One script each on Home and Work, from the site's own address". Its pass is unchanged: with scripts off, Work shows a still ring, the totals and a list of every loop.
+- **FR4.6** still holds for both pages: the curls, checks and approvals drawn equal the totals listed on the page. An agent lights up only for a step the record says it worked on, and Oskari's strand appears only for a result they approved.
+- **FR5.5** now reads "The guides and the Full record page link to each other", with the same two sections, `#agent-graph` and `#loop`.
+- Other projects are no longer listed on the site. They stay in the brand data.
+
+The original wording above is kept as history.

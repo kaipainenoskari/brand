@@ -17,17 +17,21 @@ function hasClass(element: ElementNode, name: string): boolean {
 }
 
 /**
- * The thread's still picture has its text beside it: Home's story as headed
- * chapters in the same section, Work's list after the section (home loop
- * story design).
+ * The thread's still picture has its text in the same section: Home's story
+ * as headed chapters, Work's as the list of every loop.
  */
 function hasThreadText(figure: ElementNode): boolean {
-  const section = ancestors(figure).find((up) => attr(up, 'data-thread') !== undefined);
-  if (section === undefined) return false;
-  if (elements(section).some((element) => attr(element, 'data-chapter') === 'whole')) return true;
-  let next = nextElementSibling(section);
-  while (next?.name === 'p' || next?.name === 'script') next = nextElementSibling(next);
-  return next !== undefined && isTextVersion(next);
+  const section = ancestors(figure).find(
+    (up) => attr(up, 'data-thread') !== undefined || attr(up, 'data-scene') !== undefined,
+  );
+  return (
+    section !== undefined &&
+    elements(section).some(
+      (element) =>
+        attr(element, 'data-chapter') === 'whole' ||
+        (hasClass(element, 'every-loop') && byName(element, 'li').length > 0),
+    )
+  );
 }
 
 /** A table, a list, or U5's `div.table-wrap` whose first element child is a table. */
@@ -165,11 +169,11 @@ export function a11yProblems(
     }
   }
 
-  // A21: /work has a visible #findings.
-  if (doc.page === '/work') {
+  // A21: /record has a visible #findings.
+  if (doc.page === '/record') {
     const findings = all.find((element) => attr(element, 'id') === 'findings');
     if (findings === undefined) {
-      add('A21', '/work has no #findings');
+      add('A21', '/record has no #findings');
     } else if (ancestors(findings).some((ancestor) => ancestor.name === 'details')) {
       add('A21', '#findings is inside a closed details element');
     }

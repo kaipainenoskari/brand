@@ -1,6 +1,6 @@
 import { startThread } from './loop-story.ts';
 
-/** The one script the site serves, on Home and Work: starts every thread on the page. */
+/** Home's script: starts the loop story. */
 document.querySelectorAll<HTMLElement>('[data-thread]').forEach((section) => {
   void startThread(section);
 });

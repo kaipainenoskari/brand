@@ -2,7 +2,7 @@
 import type { RunningTotalRow } from '../../lib/site/types.ts';
 import WorkLoop from '../diagrams/WorkLoop.astro';
 
-/** The work-loop slot: the thread to explore, every loop and the loop chart. U5's `rows` are not used (R-01). */
+/** The work-loop slot: the loop totals, every loop and the loop chart. U5's `rows` are not used (R-01). */
 interface Props {
   data: { running: readonly RunningTotalRow[] };
 }
@@ -10,4 +10,4 @@ interface Props {
 const { data } = Astro.props;
 ---
 
-<WorkLoop running={data.running} page="/work" />
+<WorkLoop running={data.running} page="/record" />

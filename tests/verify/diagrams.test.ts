@@ -110,6 +110,54 @@ describe('the thread', () => {
     expect(bad(from, to)).toEqual([{ page: '/', check: 'thread', message }]);
   });
 
+  it('reads Work’s scene the same way', () => {
+    const checks = [{ passed: true, findings: 2, review: '1.md' }];
+    const steps = [{ part: 'Planning', name: 'Scope', approved: true, checks }];
+    const LIST =
+      '<details class="every-loop"><ul><li><strong>Planning: Scope</strong><ul><li><a href="https://x.example/1.md">pass 1</a> · architect · 2 findings · ready</li></ul></li></ul></details>';
+    const work = (scene: unknown, list: string) =>
+      doc(
+        'work/index.html',
+        read('home-ok.html')
+          .replace(
+            /data-thread="[^"]*"/,
+            `data-scene="${JSON.stringify(scene).replaceAll('"', '&quot;')}"`,
+          )
+          .replace('</section>', `${list}</section>`),
+      );
+    const messages = (scene: object, list = LIST) =>
+      diagramProblems(site([SLOTS_PAGE, work({ base: 'https://x.example/', ...scene }, list)])).map(
+        (problem) => problem.message,
+      );
+    expect(messages({ steps })).toEqual([]);
+    // A wrong name, review, number of findings or verdict in the list is found.
+    for (const [from, to] of [
+      ['Planning: ', ''],
+      ['1.md', '2.md'],
+      ['2 findings', '3 findings'],
+      ['· ready', '· not ready'],
+    ] as const) {
+      expect(messages({ steps }, LIST.replace(from, to))).toEqual([
+        'the scene and the list differ on loop 1, Planning: Scope',
+      ]);
+    }
+    expect(messages({ steps }, '')).toEqual(['the scene has 1 loops; the list has 0']);
+    const twice = LIST.replace(/<li><strong>.*<\/ul><\/li>/, '$&$&');
+    expect(messages({ steps: [...steps, ...steps] }, twice)).toContain(
+      'two loops have the same name',
+    );
+    expect(messages({ steps: [...steps, ...steps] })).toEqual([
+      'the thread draws 2 loops; the page lists 1',
+      'the thread draws 2 checks; the page lists 1',
+      'the thread draws 2 approvals; the page lists 1',
+      'the scene has 2 loops; the list has 1',
+    ]);
+    expect(messages({ steps: [{ approved: true, checks: [] }] })).toEqual([
+      'the thread data cannot be read',
+    ]);
+    expect(messages({})).toEqual(['the thread data cannot be read']);
+  });
+
   it('fails a thread on another page, and two on one page', () => {
     const about = doc('about/index.html', read('home-ok.html'));
     expect(diagramProblems(site([about, ...OK()])).map((problem) => problem.message)).toEqual([
@@ -136,7 +184,8 @@ describe('slots and the element budget', () => {
 
   it.each([
     ['index.html', 1400, '/'],
-    ['work/index.html', 2000, '/work'],
+    ['work/index.html', 200, '/work'],
+    ['record/index.html', 2000, '/record'],
   ])('fails %s over its element limit and passes at it', (file, limit, id) => {
     const make = (count: number) =>
       doc(

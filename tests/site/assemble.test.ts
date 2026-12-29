@@ -126,11 +126,11 @@ describe('sectionWarnings', () => {
       stepLines: { story: [], units: {}, lines: {} },
     });
     expect(warnings).toEqual([
-      'site: no guide has workAnchor #agent-graph; its Home method card and its Work back link are left out',
-      'site: no guide has workAnchor #loop; its Home method card and its Work back link are left out',
-      'site: no agent data; /work#agent-graph shows no graph',
-      'site: no laps; /work#loop shows no loop table',
-      'site: no story in src/data/step-lines.yaml; /work shows only the counted-on line',
+      'site: no guide has workAnchor #agent-graph; its Home method card and its back link on the full record are left out',
+      'site: no guide has workAnchor #loop; its Home method card and its back link on the full record are left out',
+      'site: no agent data; /record#agent-graph shows no graph',
+      'site: no laps; /record#loop shows no loop table',
+      'site: no story in src/data/step-lines.yaml; /record shows only the counted-on line',
     ]);
   });
 

@@ -1,7 +1,7 @@
 import type { LoadedBrandData } from '../../brand/load.ts';
 import type { BrandData } from '../../brand/schema.ts';
 import { CONTACT_LABELS, NOW } from '../copy.ts';
-import type { ContactView, DatedRow, PhotoView, ProjectMentionView, TextLink } from '../types.ts';
+import type { ContactView, DatedRow, PhotoView, TextLink } from '../types.ts';
 
 /**
  * The About and contact views (W2 About; BR1.5, BR1.6). The email is drawn
@@ -24,15 +24,6 @@ export function contactView(brand: Pick<LoadedBrandData, 'data' | 'displayEmail'
       textLink(CONTACT_LABELS.linkedin, links.linkedin),
     ],
   };
-}
-
-export function projectMentions(data: BrandData): ProjectMentionView[] {
-  return data.projects.map((project) => ({
-    id: project.id,
-    name: project.name,
-    oneLine: project.oneLine,
-    link: textLink(project.name, project.url),
-  }));
 }
 
 /** "YYYY-MM – YYYY-MM", or "YYYY-MM – now" for an entry that has not ended. */

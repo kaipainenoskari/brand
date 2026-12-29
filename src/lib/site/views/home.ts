@@ -58,7 +58,7 @@ export function methodCards(data: SiteData): MethodCardView[] {
         title: METHOD_TITLES[anchor],
         gist: guide.gist,
         guideHref: pieceHref(guide.slug),
-        workHref: `/work${anchor}`,
+        workHref: `/record${anchor}`,
       });
     }
   }

@@ -34,6 +34,12 @@
       "path": "src/components/FindingRow.astro"
     },
     {
+      "path": "src/components/InThisBuildBlock.astro"
+    },
+    {
+      "path": "src/components/RichText.astro"
+    },
+    {
       "path": "src/components/TimelineStep.astro"
     },
     {
@@ -55,16 +61,25 @@
       "path": "src/components/diagrams/WorkLoop.astro"
     },
     {
+      "path": "src/components/diagrams/WorkScene.astro"
+    },
+    {
       "path": "src/components/slots/HomeHero.astro"
     },
     {
       "path": "src/components/slots/WorkLoopSlot.astro"
     },
     {
+      "path": "src/data/brand.yaml"
+    },
+    {
       "path": "src/data/home-story.yaml"
     },
     {
       "path": "src/data/receipts.json"
+    },
+    {
+      "path": "src/data/research.yaml"
     },
     {
       "path": "src/data/step-lines.yaml"
@@ -80,6 +95,12 @@
     },
     {
       "path": "src/lib/diagrams/layout-general.ts"
+    },
+    {
+      "path": "src/lib/diagrams/loose.ts"
+    },
+    {
+      "path": "src/lib/diagrams/scene.ts"
     },
     {
       "path": "src/lib/diagrams/still.ts"
@@ -103,16 +124,25 @@
       "path": "src/lib/launch/copy.ts"
     },
     {
+      "path": "src/lib/launch/items/guides.ts"
+    },
+    {
       "path": "src/lib/receipts/loop.ts"
     },
     {
       "path": "src/lib/receipts/schema.ts"
     },
     {
+      "path": "src/lib/site/assemble.ts"
+    },
+    {
       "path": "src/lib/site/copy.ts"
     },
     {
       "path": "src/lib/site/home-story.ts"
+    },
+    {
+      "path": "src/lib/site/research.ts"
     },
     {
       "path": "src/lib/site/types.ts"
@@ -124,6 +154,18 @@
       "path": "src/lib/site/views/findings.ts"
     },
     {
+      "path": "src/lib/site/views/home.ts"
+    },
+    {
+      "path": "src/lib/site/views/loop.ts"
+    },
+    {
+      "path": "src/lib/site/views/profile.ts"
+    },
+    {
+      "path": "src/lib/site/views/scene.ts"
+    },
+    {
       "path": "src/lib/site/views/thread.ts"
     },
     {
@@ -131,6 +173,9 @@
     },
     {
       "path": "src/pages/index.astro"
+    },
+    {
+      "path": "src/pages/record.astro"
     },
     {
       "path": "src/pages/work.astro"
@@ -142,10 +187,34 @@
       "path": "src/scripts/loop-story.ts"
     },
     {
+      "path": "src/scripts/loose.ts"
+    },
+    {
+      "path": "src/scripts/page.ts"
+    },
+    {
+      "path": "src/scripts/scene.ts"
+    },
+    {
+      "path": "src/scripts/strands.ts"
+    },
+    {
       "path": "src/scripts/thread.ts"
     },
     {
+      "path": "src/scripts/work.ts"
+    },
+    {
       "path": "src/styles/diagrams.css"
+    },
+    {
+      "path": "src/styles/night.css"
+    },
+    {
+      "path": "src/styles/scene.css"
+    },
+    {
+      "path": "src/styles/site.css"
     },
     {
       "path": "src/styles/thread.css"
@@ -172,6 +241,12 @@
       "path": "tests/diagrams/models.ts"
     },
     {
+      "path": "tests/diagrams/scene-steps.ts"
+    },
+    {
+      "path": "tests/diagrams/scene.test.ts"
+    },
+    {
       "path": "tests/diagrams/still.test.ts"
     },
     {
@@ -187,6 +262,12 @@
       "path": "tests/diagrams/vec.test.ts"
     },
     {
+      "path": "tests/fixtures/built-site/shown-numbers.json"
+    },
+    {
+      "path": "tests/fixtures/built-site/site/record/index.html"
+    },
+    {
       "path": "tests/fixtures/data/receipts-valid.json"
     },
     {
@@ -197,6 +278,24 @@
     },
     {
       "path": "tests/fixtures/html/script.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/brand.yaml"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/guides/agent-graphs/index.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/guides/loops/index.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/index.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/record/index.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/work/index.html"
     },
     {
       "path": "tests/fixtures/launch/golden/report-fail.txt"
@@ -211,7 +310,22 @@
       "path": "tests/github/token-names.test.ts"
     },
     {
+      "path": "tests/launch/fixture.ts"
+    },
+    {
+      "path": "tests/launch/inputs.test.ts"
+    },
+    {
+      "path": "tests/launch/items/claims.test.ts"
+    },
+    {
+      "path": "tests/launch/items/guides.test.ts"
+    },
+    {
       "path": "tests/launch/main.test.ts"
+    },
+    {
+      "path": "tests/launch/pages.test.ts"
     },
     {
       "path": "tests/launch/report.test.ts"
@@ -235,6 +349,15 @@
       "path": "tests/scripts/loop-story.test.ts"
     },
     {
+      "path": "tests/scripts/scene.test.ts"
+    },
+    {
+      "path": "tests/scripts/strands.test.ts"
+    },
+    {
+      "path": "tests/site/assemble.test.ts"
+    },
+    {
       "path": "tests/site/contrast.test.ts"
     },
     {
@@ -250,6 +373,9 @@
       "path": "tests/site/real-site.test.ts"
     },
     {
+      "path": "tests/site/research.test.ts"
+    },
+    {
       "path": "tests/site/source-guard.test.ts"
     },
     {
@@ -257,6 +383,18 @@
     },
     {
       "path": "tests/site/views/findings.test.ts"
+    },
+    {
+      "path": "tests/site/views/home.test.ts"
+    },
+    {
+      "path": "tests/site/views/loop.test.ts"
+    },
+    {
+      "path": "tests/site/views/profile.test.ts"
+    },
+    {
+      "path": "tests/site/views/scene.test.ts"
     },
     {
       "path": "tests/site/views/thread.test.ts"
@@ -280,7 +418,22 @@
       "path": "tests/verify/diagrams.test.ts"
     },
     {
+      "path": "tests/verify/links.test.ts"
+    },
+    {
+      "path": "tests/verify/page.test.ts"
+    },
+    {
       "path": "tests/verify/raw.test.ts"
+    },
+    {
+      "path": "tests/verify/record-links.test.ts"
+    },
+    {
+      "path": "tests/verify/report.test.ts"
+    },
+    {
+      "path": "tests/verify/shown.test.ts"
     },
     {
       "path": "tests/verify/verify-built-problems.test.ts"

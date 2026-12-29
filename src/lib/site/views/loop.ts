@@ -10,6 +10,7 @@ import {
   guideBackLink as guideBackLinkText,
   NOT_CHECKED_AGAIN,
   NOT_IN_RECORD,
+  NOT_PASSED_LAST,
   WAITING,
 } from '../copy.ts';
 import { stepName } from '../names.ts';
@@ -22,7 +23,17 @@ import { pieceHref } from './home.ts';
  * running totals, the approvals line and the back link to the `#loop` guide.
  */
 
-export const WORK_PAGE = '/work';
+export const RECORD_PAGE = '/record';
+
+/**
+ * True when the record holds a fix for the step's last check. Only then may a
+ * page say that its problems were fixed.
+ */
+export function lastFixRecorded(data: SiteData, stepKey: string): boolean {
+  const laps = data.index.lapsByStep.get(stepKey) ?? [];
+  const last = Math.max(...laps.map((lap) => lap.lap));
+  return laps.some((lap) => lap.lap === last && lap.fixSource !== null);
+}
 
 /**
  * BR4.5 approval wording. A loop that ended `not-checked-again` says so, and
@@ -34,16 +45,18 @@ export function approvalView(
   step: Pick<TimelineStep, 'waiting'>,
   loop: StepLoop | undefined,
   commit: string,
+  fixRecorded: boolean,
 ): ApprovalView {
+  const ending = fixRecorded ? NOT_CHECKED_AGAIN : NOT_PASSED_LAST;
   const unchecked = loop?.exit === 'not-checked-again';
   if (unchecked && !resultApproved(loop.approval)) {
-    return { kind: 'not-checked-again', text: NOT_CHECKED_AGAIN };
+    return { kind: 'not-checked-again', text: ending };
   }
   if (loop?.approval != null) {
     return {
       kind: 'approved',
       approvalKind: loop.approval.kind,
-      text: `${unchecked ? `${NOT_CHECKED_AGAIN} · ` : ''}${approvedBy(loop.approval.kind)}`,
+      text: `${unchecked ? `${ending} · ` : ''}${approvedBy(loop.approval.kind)}`,
       href: buildRecordUrl(commit, loop.approval.href),
     };
   }
@@ -60,7 +73,7 @@ export function approvalView(
  */
 export function stepApproval(data: SiteData, step: TimelineStep): ApprovalView {
   const loop = data.index.loopByStep.get(step.stepKey);
-  const view = approvalView(step, loop, data.commit);
+  const view = approvalView(step, loop, data.commit, lastFixRecorded(data, step.stepKey));
   if (loop !== undefined || view.kind !== 'not-in-record' || step.unit !== null) return view;
   const runs = data.exported.timeline.filter((other) => other.stage === step.stage);
   const approved = data.exported.events.some(
@@ -107,7 +120,7 @@ export function loopRow(data: SiteData, step: TimelineStep, page: string): LoopR
 }
 
 /** One row per step, in timeline order. */
-export function loopRows(data: SiteData, page: string = WORK_PAGE): LoopRow[] {
+export function loopRows(data: SiteData, page: string = RECORD_PAGE): LoopRow[] {
   return data.exported.timeline.map((step) => loopRow(data, step, page));
 }
 
@@ -116,7 +129,7 @@ function running(page: string, stepKey: string, measure: RunningMeasure, label: 
 }
 
 /** The running totals after each step, from the export's `totals` points. */
-export function runningTotals(data: SiteData, page: string = WORK_PAGE): RunningTotalRow[] {
+export function runningTotals(data: SiteData, page: string = RECORD_PAGE): RunningTotalRow[] {
   const rows: RunningTotalRow[] = [];
   for (const point of data.exported.totals) {
     const step = data.index.stepByKey.get(point.stepKey);
@@ -141,7 +154,7 @@ export interface ApprovalsView {
   honestCount: ShownNumber | undefined;
 }
 
-export function approvalsView(page: string = WORK_PAGE): ApprovalsView {
+export function approvalsView(page: string = RECORD_PAGE): ApprovalsView {
   return {
     line: APPROVALS_LINE,
     honestCount: shown(page, { kind: 'loopExits', exit: 'no-gate' }, 'steps'),

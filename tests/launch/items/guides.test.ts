@@ -49,17 +49,17 @@ it('passes on the complete fixture, with the worked-steps note', () => {
   });
 });
 
-describe('the links between guides and Work', () => {
+describe('the links between guides and the full record', () => {
   it('fail when a guide does not link to its section', () => {
     const changed = changePage(inputs, '/guides/loops', (page) => {
       page.links = page.links.filter((link) => link.marker !== 'see-work-link');
     });
     expect(failing(changed)).toEqual([6]);
-    expect(problemsOf(changed, 6)).toEqual([`${LOOPS}: no link to /work/#loop`]);
+    expect(problemsOf(changed, 6)).toEqual([`${LOOPS}: no link to /record/#loop`]);
   });
 
-  it('fail when a Work section links back to another guide', () => {
-    const changed = changePage(inputs, '/work', (page) => {
+  it('fail when a section links back to another guide', () => {
+    const changed = changePage(inputs, '/record', (page) => {
       const link = page.links.find(
         (one) => one.marker === 'guide-back-link' && one.section?.id === 'loop',
       );
@@ -67,12 +67,12 @@ describe('the links between guides and Work', () => {
     });
     expect(failing(changed)).toEqual([6]);
     expect(problemsOf(changed, 6)).toEqual([
-      'work/index.html: section #loop has no link back to /guides/loops/',
+      'record/index.html: section #loop has no link back to /guides/loops/',
     ]);
   });
 
-  it('fail when a Work section has no link back', () => {
-    const changed = changePage(inputs, '/work', (page) => {
+  it('fail when a section has no link back', () => {
+    const changed = changePage(inputs, '/record', (page) => {
       page.links = page.links.filter((link) => link.marker !== 'guide-back-link');
     });
     expect(problemsOf(changed, 6)).toHaveLength(2);
@@ -134,7 +134,7 @@ describe('the "In this build" section', () => {
 
 describe('a link in "In this build"', () => {
   it.each([
-    ['a missing anchor', '/work/#nowhere', { page: '/work', anchor: 'nowhere' }],
+    ['a missing anchor', '/record/#nowhere', { page: '/record', anchor: 'nowhere' }],
     ['a page that is not built', '/nowhere/', { page: '/nowhere', anchor: null }],
     ['a broken % code', '/%E0%A4%A/', null],
   ])('to %s fails', (_name, href, target) => {

@@ -5,7 +5,6 @@ import {
   educationRows,
   experienceRows,
   photoView,
-  projectMentions,
 } from '../../../src/lib/site/views/profile.ts';
 import { fixtureSite } from '../fixture.ts';
 
@@ -27,18 +26,6 @@ describe('contactView', () => {
     const draft = { ...brand, data: { ...brand.data, profile: { ...brand.data.profile, links } } };
     expect(contactView(draft).links[1]).toEqual({ label: 'LinkedIn', href: null });
     expect(JSON.stringify(contactView(draft))).not.toContain('@');
-  });
-});
-
-describe('projectMentions', () => {
-  it('links a project, or draws a draft URL as text', async () => {
-    const { brand } = await fixtureSite();
-    expect(projectMentions(brand.data)[0]?.link).toEqual({
-      label: 'One Project',
-      href: 'https://github.com/test-person/one-project',
-    });
-    const projects = [{ ...brand.data.projects[0]!, url: 'TODO: link' }];
-    expect(projectMentions({ ...brand.data, projects })[0]?.link.href).toBeNull();
   });
 });
 

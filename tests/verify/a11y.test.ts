@@ -5,7 +5,7 @@ import { checks, context, doc, variant } from './helpers.ts';
 const run = (page: ReturnType<typeof doc>) => a11yProblems(page, context);
 
 describe('a11yProblems: passing pages', () => {
-  it.each(['index.html', 'work/index.html', '404.html'])('passes %s', (file) => {
+  it.each(['index.html', 'record/index.html', '404.html'])('passes %s', (file) => {
     expect(run(doc(file))).toEqual([]);
   });
 });
@@ -13,20 +13,20 @@ describe('a11yProblems: passing pages', () => {
 describe('a11yProblems: each item fails on at least two fixtures', () => {
   it.each<[string, string, string | RegExp, string]>([
     ['A1', 'index.html', '<h1>Builds things &amp; ships them.</h1>', ''],
-    ['A1', 'work/index.html', '<h1>Work</h1>', '<h1>Work</h1><h1>More</h1>'],
+    ['A1', 'record/index.html', '<h1>Work</h1>', '<h1>Work</h1><h1>More</h1>'],
     ['A2', 'index.html', '<h3>Ownership</h3>', '<h4>Ownership</h4>'],
-    ['A2', 'work/index.html', '<h3>Findings</h3>', '<h5>Findings</h5>'],
+    ['A2', 'record/index.html', '<h3>Findings</h3>', '<h5>Findings</h5>'],
     ['A3', 'index.html', '<nav aria-label="Main">', '<nav>'],
     ['A3', '404.html', '<footer>', '<footer></footer><footer>'],
-    ['A3', 'work/index.html', '<main id="main"', '<main id="content"'],
+    ['A3', 'record/index.html', '<main id="main"', '<main id="content"'],
     ['A7', 'index.html', '<a href="/guides/">', '<a href="/guides/" aria-current="page">'],
-    ['A7', 'work/index.html', '<h1>Work</h1>', '<h1 aria-current="page">Work</h1>'],
+    ['A7', 'record/index.html', '<h1>Work</h1>', '<h1 aria-current="page">Work</h1>'],
     ['A11', 'index.html', '<h3>Ownership</h3>', '<h3>Ownership</h3><img src="/a.webp">'],
     ['A11', '404.html', '<h1>', '<img src="/a.webp" alt=" "><h1>'],
     ['A13', 'index.html', 'aria-label="6 decisions, source record"', 'aria-label="6 decisions"'],
     [
       'A13',
-      'work/index.html',
+      'record/index.html',
       'aria-label="2 decisions, source record"',
       'aria-label="3 decisions, source record"',
     ],
@@ -36,22 +36,22 @@ describe('a11yProblems: each item fails on at least two fixtures', () => {
     ['A18', '404.html', 'There is nothing at this address.', 'Last checked 2026-12-15.'],
     [
       'A20',
-      'work/index.html',
+      'record/index.html',
       '<div role="region" tabindex="0" aria-label="Code example (ts)">',
       '<div>',
     ],
     [
       'A20',
-      'work/index.html',
+      'record/index.html',
       '<pre role="region" tabindex="0" aria-label="Code example">',
       '<pre role="region" aria-label="Code example">',
     ],
-    ['A21', 'work/index.html', 'id="findings"', 'id="other"'],
-    ['A21', 'work/index.html', '<h3>Findings</h3>', '<h3 id="findings">Findings</h3>'],
-    ['A22', 'work/index.html', '<table>', '<p>a</p><table>'],
-    ['A22', 'work/index.html', /<table>[\s\S]*<\/table>/, ''],
-    ['A23', 'work/index.html', '<svg aria-hidden="true"', '<svg'],
-    ['A23', 'work/index.html', '<circle cx="5" cy="5" r="4"></circle>', '<a href="/">x</a>'],
+    ['A21', 'record/index.html', 'id="findings"', 'id="other"'],
+    ['A21', 'record/index.html', '<h3>Findings</h3>', '<h3 id="findings">Findings</h3>'],
+    ['A22', 'record/index.html', '<table>', '<p>a</p><table>'],
+    ['A22', 'record/index.html', /<table>[\s\S]*<\/table>/, ''],
+    ['A23', 'record/index.html', '<svg aria-hidden="true"', '<svg'],
+    ['A23', 'record/index.html', '<circle cx="5" cy="5" r="4"></circle>', '<a href="/">x</a>'],
     ['viewport', 'index.html', /<meta name="viewport"[^>]*>/, ''],
     ['viewport', '404.html', 'width=device-width, ', ''],
     ['home-h1', 'index.html', 'Builds things &amp; ships them.', 'Something else'],
@@ -79,7 +79,7 @@ describe('a11yProblems: edges', () => {
     '<figure><svg aria-hidden="true" viewBox="0 0 10 10"></svg><figcaption>The loop</figcaption></figure>';
   const A22_TABLE = '<table><caption>Each step</caption><tr><th>a</th><td>1</td></tr></table>';
   const a22 = (between: string) =>
-    checks(run(variant('work/index.html', FIGURE, `${A22_FIGURE}${between}`))).filter(
+    checks(run(variant('record/index.html', FIGURE, `${A22_FIGURE}${between}`))).filter(
       (check) => check === 'A22',
     );
 
@@ -102,16 +102,17 @@ describe('a11yProblems: edges', () => {
     checks(
       run(
         variant(
-          'work/index.html',
+          'record/index.html',
           FIGURE,
           `<section data-thread="{}">${A22_FIGURE}${inside}</section>${after}`,
         ),
       ),
     ).filter((check) => check === 'A22');
 
-  it('A22 passes a thread with its story, or with a list after it', () => {
+  it('A22 passes a thread with its story, or with the list of every loop', () => {
     expect(thread('<div data-chapter="whole"><p>All</p></div>', '')).toEqual([]);
-    expect(thread('', '<p>a</p><ul><li>a loop</li></ul>')).toEqual([]);
+    expect(thread('<details class="every-loop"><ul><li>a</li></ul></details>', '')).toEqual([]);
+    expect(thread('<details class="every-loop"></details>', '')).toEqual(['A22']);
   });
 
   it('A22 fails a thread with no text at all', () => {
@@ -136,7 +137,7 @@ describe('a11yProblems: edges', () => {
   it('counts an svg holding a link and missing aria-hidden as two problems', () => {
     const problems = run(
       variant(
-        'work/index.html',
+        'record/index.html',
         '<svg aria-hidden="true" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"></circle>',
         '<svg><a href="/">x</a>',
       ),

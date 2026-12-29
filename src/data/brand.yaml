@@ -43,7 +43,7 @@ claims:
     receiptKeys: [stages-done, decisions, review-findings]
     link:
       text: See the record
-      href: /work#timeline
+      href: /record#timeline
   - id: trust
     label: Trust
     statement: 'TODO: claim statement'
@@ -51,7 +51,7 @@ claims:
     receiptKeys: [review-findings]
     link:
       text: See the record
-      href: /work#findings
+      href: /record#findings
   - id: applied-ai
     label: Applied AI
     statement: 'TODO: claim statement'

@@ -15,7 +15,7 @@ import type { SiteData } from '../types.ts';
  * the numbers beside it, and the story with the record's own counts in it.
  */
 
-function partName(data: SiteData, step: TimelineStep): string {
+export function partName(data: SiteData, step: TimelineStep): string {
   if (step.unit !== null) return unitName(step.unit, data.stepLines.units);
   return step.phase === 'ideation' || step.phase === 'inception'
     ? THREAD_PARTS.planning
@@ -52,11 +52,11 @@ export interface ThreadPayload {
   base: string;
   steps: ThreadData;
   words: typeof THREAD_WORDS;
-  /** Only with the scroll story: the step it follows and the words on the thread. */
-  story?: { focus: number; tags: Record<TagName, string> };
+  /** The step the story follows and the words on the thread. */
+  story: { focus: number; tags: Record<TagName, string> };
 }
 
-function sharedStart(texts: readonly string[]): string {
+export function sharedStart(texts: readonly string[]): string {
   const [first = '', ...rest] = texts;
   let length = first.length;
   for (const text of rest) {
@@ -67,7 +67,7 @@ function sharedStart(texts: readonly string[]): string {
 
 export function threadPayload(
   steps: readonly ThreadStep[],
-  story?: ThreadPayload['story'],
+  story: ThreadPayload['story'],
 ): ThreadPayload {
   const base = sharedStart(steps.flatMap((step) => step.checks.map((check) => check.review)));
   const short = steps.map((step) => ({
@@ -78,7 +78,7 @@ export function threadPayload(
     base,
     steps: packSteps(short),
     words: THREAD_WORDS,
-    ...(story === undefined ? {} : { story }),
+    story,
   };
 }
 

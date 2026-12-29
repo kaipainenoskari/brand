@@ -38,6 +38,7 @@ describe('the fixture pages', () => {
       '/guides/lint-rules',
       '/guides/loops',
       '/guides/workflows-tried',
+      '/record',
       '/work',
     ]);
     expect(site.unreadable.size).toBe(0);
@@ -74,7 +75,7 @@ describe('the fixture pages', () => {
   });
 
   it('give each link its marker, target and section', () => {
-    const back = site.pages.get('/work')?.links.find((link) => link.marker === 'guide-back-link');
+    const back = site.pages.get('/record')?.links.find((link) => link.marker === 'guide-back-link');
     expect(back).toEqual({
       marker: 'guide-back-link',
       text: 'How this works in general: Agent graphs guide',
@@ -138,10 +139,10 @@ describe('a broken build', () => {
 
   it('lists a page that does not parse and still reads the others', async () => {
     const { root } = await buildFixture('pages-broken');
-    await writeFile(join(root, 'dist/work/index.html'), UNPARSABLE, 'utf8');
+    await writeFile(join(root, 'dist/record/index.html'), UNPARSABLE, 'utf8');
     const { pages, unreadable } = await loadPages(root, commit);
-    expect([...unreadable]).toEqual(['/work']);
-    expect(pages.has('/work')).toBe(false);
+    expect([...unreadable]).toEqual(['/record']);
+    expect(pages.has('/record')).toBe(false);
     expect(pages.has('/about')).toBe(true);
   });
 
@@ -172,6 +173,6 @@ describe('a broken build', () => {
     const error = new Error('no export');
     const { pages } = await loadPages(root, { ok: false, error });
     expect(pages.get('/guides/loops')?.recordProblems).toEqual({ ok: false, error });
-    expect(pages.get('/work')?.recordProblems).toEqual({ ok: true, value: [] });
+    expect(pages.get('/record')?.recordProblems).toEqual({ ok: true, value: [] });
   });
 });

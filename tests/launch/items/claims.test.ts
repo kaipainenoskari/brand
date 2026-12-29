@@ -56,14 +56,14 @@ describe('on Home', () => {
     expect(problemsOf(changed, 3)).toEqual(['index.html: more than one claim trust link']);
   });
 
-  it('a link to /work#nowhere fails', () => {
+  it('a link to /record#nowhere fails', () => {
     const changed = changeClaimLink('ownership', (link) => {
-      link.href = '/work#nowhere';
-      link.target = { page: '/work', anchor: 'nowhere' };
+      link.href = '/record#nowhere';
+      link.target = { page: '/record', anchor: 'nowhere' };
     });
     expect(failing(changed)).toEqual([3]);
     expect(problemsOf(changed, 3)).toEqual([
-      "index.html: claim ownership link is '/work#nowhere', expected '/work#timeline'",
+      "index.html: claim ownership link is '/record#nowhere', expected '/record#timeline'",
     ]);
   });
 
@@ -77,12 +77,12 @@ describe('on Home', () => {
   });
 
   it('a target anchor that the page does not have fails', () => {
-    const changed = changePage(inputs, '/work', (page) => {
+    const changed = changePage(inputs, '/record', (page) => {
       page.ids.delete('timeline');
     });
     expect(failing(changed)).toEqual([3]);
     expect(problemsOf(changed, 3)).toEqual([
-      'index.html: claim ownership links to /work#timeline, which has no such anchor',
+      'index.html: claim ownership links to /record#timeline, which has no such anchor',
     ]);
   });
 
@@ -98,7 +98,7 @@ describe('on Home', () => {
 describe('in the README', () => {
   it('a claim without a link fails', () => {
     const changed = changeReadme(inputs, (text) =>
-      text.replace('[See the record](https://example.test/work#timeline)', 'See the record'),
+      text.replace('[See the record](https://example.test/record#timeline)', 'See the record'),
     );
     expect(failing(changed)).toEqual([3]);
     expect(problemsOf(changed, 3)).toEqual([
@@ -109,12 +109,12 @@ describe('in the README', () => {
   it('a link to another target, or with another text, fails', () => {
     const changed = changeReadme(inputs, (text) =>
       text.replace(
-        '[See the record](https://example.test/work#timeline)',
-        '[See it](https://example.test/work#findings)',
+        '[See the record](https://example.test/record#timeline)',
+        '[See it](https://example.test/record#findings)',
       ),
     );
     expect(problemsOf(changed, 3)).toEqual([
-      "out/github/README.md: claim ownership link is 'https://example.test/work#findings', expected 'https://example.test/work#timeline'",
+      "out/github/README.md: claim ownership link is 'https://example.test/record#findings', expected 'https://example.test/record#timeline'",
       "out/github/README.md: claim ownership link text is 'See it', expected 'See the record'",
     ]);
   });

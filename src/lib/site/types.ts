@@ -310,13 +310,6 @@ export interface ContactView {
   links: TextLink[];
 }
 
-export interface ProjectMentionView {
-  id: string;
-  name: string;
-  oneLine: string;
-  link: TextLink;
-}
-
 export interface PhotoView {
   src: string;
   alt: string;

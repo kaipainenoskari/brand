@@ -23,8 +23,12 @@ export const SLOT_NAMES_LOCAL = [
 ] as const;
 
 /** The element budget per page (NFR1.11). */
-export const ELEMENT_LIMITS: Readonly<Record<string, number>> = { '/': 1400, '/work': 2000 };
-/** The pages that carry the thread, and with it the site's only script. */
+export const ELEMENT_LIMITS: Readonly<Record<string, number>> = {
+  '/': 1400,
+  '/work': 200,
+  '/record': 2000,
+};
+/** The pages that carry the thread, and with it one script each. */
 export const THREAD_PAGES: ReadonlySet<string> = new Set(['/', '/work']);
 const BANNED_SVG = new Set([
   'image',
@@ -131,9 +135,19 @@ function pairProblems(doc: PageDoc, add: (check: string, message: string) => voi
   }
 }
 
-/** The thread's data as the page carries it, or undefined when it cannot be read. */
-export function threadOf(section: ElementNode): ThreadStep[] | undefined {
+type DrawnStep = Pick<ThreadStep, 'approved'> & { checks: readonly unknown[] };
+
+const isThread = (element: ElementNode): boolean =>
+  attr(element, 'data-thread') !== undefined || attr(element, 'data-scene') !== undefined;
+
+/** The data of Home's thread or Work's scene, or undefined when it cannot be read. */
+export function threadOf(section: ElementNode): DrawnStep[] | undefined {
   try {
+    const scene = attr(section, 'data-scene');
+    if (scene !== undefined) {
+      const { steps } = JSON.parse(scene) as { steps: DrawnStep[] };
+      return steps.length > 0 && steps.every((step) => step.checks.length > 0) ? steps : undefined;
+    }
     const { steps } = JSON.parse(attr(section, 'data-thread') ?? '') as { steps: ThreadData };
     const read = unpackSteps(steps);
     return read.length > 0 && read.every((step) => step.checks.length > 0) ? read : undefined;
@@ -142,14 +156,65 @@ export function threadOf(section: ElementNode): ThreadStep[] | undefined {
   }
 }
 
+type SceneData = {
+  base: string;
+  steps: {
+    part: string;
+    name: string;
+    checks: { passed: boolean; findings: number; review: string }[];
+  }[];
+};
+
+const childItems = (list: ElementNode | undefined): ElementNode[] =>
+  (list?.children ?? []).filter(
+    (child): child is ElementNode => (child as ElementNode).name === 'li',
+  );
+
+/**
+ * The scene and the plain list on Work say the same: every loop by name, and
+ * every check with its review, its findings and whether it passed.
+ */
+function sceneListProblems(
+  section: ElementNode,
+  add: (check: string, message: string) => void,
+): void {
+  const { base, steps } = JSON.parse(attr(section, 'data-scene') ?? '') as SceneData;
+  const box = elements(section).find((element) => hasClass(element, 'every-loop'));
+  const items = childItems(box === undefined ? undefined : byName(box, 'ul')[0]);
+  if (items.length !== steps.length) {
+    add('scene-list', `the scene has ${steps.length} loops; the list has ${items.length}`);
+    return;
+  }
+  const names = steps.map((step) => `${step.part}: ${step.name}`);
+  if (new Set(names).size < names.length) add('scene-list', 'two loops have the same name');
+  steps.forEach((step, index) => {
+    const item = items[index]!;
+    const name = byName(item, 'strong')[0];
+    const drawn = [
+      names[index],
+      ...step.checks.map((check) => `${base}${check.review} ${check.findings} ${check.passed}`),
+    ];
+    const listed = [
+      name === undefined ? '' : textOf(name).trim(),
+      ...childItems(byName(item, 'ul')[0]).map((check) => {
+        const text = textOf(check);
+        const link = byName(check, 'a')[0];
+        const href = link === undefined ? '' : attr(link, 'href');
+        return `${href} ${/(\d+) findings/.exec(text)?.[1]} ${!text.includes('not ready')}`;
+      }),
+    ];
+    if (drawn.join('\n') !== listed.join('\n')) {
+      add('scene-list', `the scene and the list differ on loop ${index + 1}, ${names[index]}`);
+    }
+  });
+}
+
 /**
  * The thread draws what the page says: its loops, checks and gold marks equal
  * the page's linked totals, and its text is there without the script.
  */
 function threadProblems(doc: PageDoc, add: (check: string, message: string) => void): void {
-  const sections = elements(doc.tree).filter(
-    (element) => attr(element, 'data-thread') !== undefined,
-  );
+  const sections = elements(doc.tree).filter(isThread);
   if (sections.length === 0) return;
   if (!THREAD_PAGES.has(doc.page)) add('thread', `a thread is on ${doc.page}`);
   if (sections.length > 1) add('thread', `the page has ${sections.length} threads`);
@@ -178,6 +243,7 @@ function threadProblems(doc: PageDoc, add: (check: string, message: string) => v
     if (!elements(section).some((element) => hasClass(element, 'still'))) {
       add('thread', 'the thread has no still picture for readers without the script');
     }
+    if (attr(section, 'data-scene') !== undefined) sceneListProblems(section, add);
   }
 }
 

@@ -25,12 +25,14 @@ const ASTRO_BANNED: [string, RegExp][] = [
   ['style=', /\sstyle\s*=/i],
 ];
 
-/** The one component that may load the one script (home loop story design). */
-const SCRIPT_FILE = 'src/components/diagrams/ThreadSection.astro';
-const SCRIPT_TAG = '<script src="../../scripts/thread.ts"></script>';
+/** The two components that may load a script, each its own (home loop story and work scene designs). */
+const SCRIPTS: Readonly<Record<string, string>> = {
+  'src/components/diagrams/ThreadSection.astro': '<script src="../../scripts/thread.ts"></script>',
+  'src/components/diagrams/WorkScene.astro': '<script src="../../scripts/work.ts"></script>',
+};
 
 export function astroProblems(file: string, source: string): string[] {
-  const own = file === SCRIPT_FILE ? source.replace(SCRIPT_TAG, '') : source;
+  const own = source.replace(SCRIPTS[file] ?? '', '');
   return ASTRO_BANNED.filter(([, pattern]) => pattern.test(own)).map(
     ([name]) => `${file}: ${name}`,
   );
@@ -59,12 +61,15 @@ describe('the guard itself', () => {
     expect(astroProblems('x.astro', sample[name]!)).toContain(`x.astro: ${name}`);
   });
 
-  it('lets one component load the one script, once, and no other', () => {
-    expect(astroProblems(SCRIPT_FILE, SCRIPT_TAG)).toEqual([]);
-    expect(astroProblems(SCRIPT_FILE, SCRIPT_TAG + SCRIPT_TAG)).toHaveLength(1);
-    expect(astroProblems('src/pages/index.astro', SCRIPT_TAG)).toHaveLength(1);
-    expect(astroProblems(SCRIPT_FILE, '<script src="./other.ts"></script>')).toHaveLength(1);
-  });
+  it.each(Object.entries(SCRIPTS))(
+    'lets %s load its own script, once, and no other',
+    (file, tag) => {
+      expect(astroProblems(file, tag)).toEqual([]);
+      expect(astroProblems(file, tag + tag)).toHaveLength(1);
+      expect(astroProblems('src/pages/index.astro', tag)).toHaveLength(1);
+      expect(astroProblems(file, '<script src="./other.ts"></script>')).toHaveLength(1);
+    },
+  );
 
   it('passes a clean component, and does not take data-style= for style=', () => {
     expect(
@@ -102,6 +107,8 @@ describe('src/', () => {
     const css = files.filter((file) => file.endsWith('.css'));
     expect(css).toEqual([
       'src/styles/diagrams.css',
+      'src/styles/night.css',
+      'src/styles/scene.css',
       'src/styles/site.css',
       'src/styles/thread.css',
       'src/styles/tokens.css',

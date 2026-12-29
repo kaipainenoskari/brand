@@ -4,22 +4,21 @@ import '../../styles/diagrams.css';
 import '../../styles/thread.css';
 
 /**
- * One thread on a page (home loop story design): the section, its data for
- * the script, and the site's only script. Everything inside reads as an
- * ordinary page until the script takes over.
+ * Home's thread (home loop story design): the section, its data for the
+ * script, and the script. Everything inside reads as an ordinary page until
+ * the script takes over.
  */
 interface Props {
   payload: ThreadPayload;
-  kind: 'story' | 'explore';
-  slotName?: string;
+  slotName: string;
   label: string;
 }
 
-const { payload, kind, slotName, label } = Astro.props;
+const { payload, slotName, label } = Astro.props;
 ---
 
 <section
-  class={`thread ${kind}`}
+  class="thread story"
   aria-label={label}
   data-slot={slotName}
   data-thread={JSON.stringify(payload)}

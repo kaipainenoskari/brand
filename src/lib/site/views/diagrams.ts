@@ -13,14 +13,15 @@ import {
   LOOP_NUMBER_LABELS,
   MOVED_ON,
   NOT_CHECKED_AGAIN,
+  NOT_PASSED_LAST,
   REOPENED_LINE,
   WAITING,
 } from '../copy.ts';
 import { displayAgentName, stepName } from '../names.ts';
 import { shown } from '../shown.ts';
 import type { AgentsView, RunningTotalRow, SiteData } from '../types.ts';
-import { approvalView } from './loop.ts';
-import { threadTimeline } from './thread.ts';
+import { approvalView, lastFixRecorded } from './loop.ts';
+import { partName, threadTimeline } from './thread.ts';
 
 /**
  * The diagram views (u6 frontend-components "Diagram view functions";
@@ -49,6 +50,8 @@ export interface DecisionView {
 export interface RingView {
   index: number;
   stepKey: string;
+  /** The part of the build the step belongs to; many parts have a step of the same name. */
+  part: string;
   /** The full step name, never cut. */
   stepName: string;
   laps: LapView[];
@@ -77,7 +80,10 @@ function fixOf(lap: LoopLap, next: LoopLap | undefined, commit: string): LapView
 function decisionOf(data: SiteData, stepKey: string): DecisionView {
   const step = data.index.stepByKey.get(stepKey);
   const loop = data.index.loopByStep.get(stepKey);
-  const approval = step === undefined ? undefined : approvalView(step, loop, data.commit);
+  const approval =
+    step === undefined
+      ? undefined
+      : approvalView(step, loop, data.commit, lastFixRecorded(data, stepKey));
   const linked = approval?.kind === 'approved' ? { href: approval.href } : {};
   switch (loop?.exit) {
     case 'approved':
@@ -87,7 +93,11 @@ function decisionOf(data: SiteData, stepKey: string): DecisionView {
     case 'waiting':
       return { text: WAITING };
     case 'not-checked-again':
-      return { text: approval?.text ?? NOT_CHECKED_AGAIN, ...linked };
+      return {
+        text:
+          approval?.text ?? (lastFixRecorded(data, stepKey) ? NOT_CHECKED_AGAIN : NOT_PASSED_LAST),
+        ...linked,
+      };
     default:
       return { text: MOVED_ON };
   }
@@ -124,6 +134,7 @@ export function loopsView(data: SiteData, page: string): LoopsView | undefined {
     return {
       index,
       stepKey: step.stepKey,
+      part: partName(data, step),
       stepName: stepName(step),
       laps: laps.map((lap, at): LapView => ({
         lap: lap.lap,

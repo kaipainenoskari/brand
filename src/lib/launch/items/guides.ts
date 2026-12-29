@@ -38,7 +38,7 @@ function linkProblem(link: LinkFacts, pages: PagesFacts): string | undefined {
 
 /** BR7.1, BR7.3: a guide's built page. */
 function guidePageProblems(guide: Guide, page: PageFacts, pages: PagesFacts): string[] {
-  const work = `/work/${guide.workAnchor}`;
+  const work = `/record/${guide.workAnchor}`;
   const problems: string[] = [];
   if (
     !page.links.some((link) => link.marker === 'see-work-link' && sameTarget(link.target, work))
@@ -71,7 +71,7 @@ function termProblems(
   );
 }
 
-/** Item 6: guides and Work link both ways, and each guide stands alone (u9 BR7.1 to BR7.4). */
+/** Item 6: guides and the full record link both ways, and each guide stands alone (u9 BR7.1 to BR7.4). */
 export const guidesItem: ItemCheck = (inputs) => {
   const { guides } = need(inputs.writing);
   const terms = need(inputs.terms);
@@ -81,7 +81,7 @@ export const guidesItem: ItemCheck = (inputs) => {
   if (guides.length === 0) {
     problems.push({ place: GUIDES_DIR, message: nothingToCompare(WHAT.guides) });
   }
-  const work = needPage(pages, '/work');
+  const work = needPage(pages, '/record');
   if (isMissing(work)) {
     problems.push(work);
   }

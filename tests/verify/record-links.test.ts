@@ -80,7 +80,7 @@ describe('recordLinksAcross: the tracked rule', () => {
   it('gives one notice without .git and checks only the working tree', () => {
     const notify = vi.fn();
     expect(
-      recordLinksAcross([doc('index.html'), doc('work/index.html')], {
+      recordLinksAcross([doc('index.html'), doc('record/index.html')], {
         ...context,
         tracked: null,
         notify,

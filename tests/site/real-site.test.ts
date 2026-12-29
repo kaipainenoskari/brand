@@ -2,12 +2,14 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { loadBrandData } from '../../src/lib/brand/load.ts';
 import { loadReceiptsExport } from '../../src/lib/receipts/load.ts';
 import { assembleSiteData, type Assembled } from '../../src/lib/site/assemble.ts';
+import { OUTCOMES } from '../../src/lib/site/copy.ts';
 import { collected, resetCollector, setProofContext } from '../../src/lib/site/shown.ts';
 import { loadStepLines } from '../../src/lib/site/step-lines.ts';
 import { agentsView } from '../../src/lib/site/views/agents.ts';
 import { countedOn } from '../../src/lib/site/views/counted-on.ts';
 import { findingGroups, findingTotals } from '../../src/lib/site/views/findings.ts';
 import { guideListView } from '../../src/lib/site/views/guides.ts';
+import { loopsView } from '../../src/lib/site/views/diagrams.ts';
 import { cardViews, latestItems, methodCards } from '../../src/lib/site/views/home.ts';
 import { approvalsView, loopRows, runningTotals } from '../../src/lib/site/views/loop.ts';
 import {
@@ -15,8 +17,9 @@ import {
   educationRows,
   experienceRows,
   photoView,
-  projectMentions,
 } from '../../src/lib/site/views/profile.ts';
+import { sceneSteps } from '../../src/lib/site/views/scene.ts';
+import { threadTimeline } from '../../src/lib/site/views/thread.ts';
 import { timelineGroups } from '../../src/lib/site/views/timeline.ts';
 import { workedStepView } from '../../src/lib/site/views/worked-step.ts';
 import { loadWriting } from '../../src/lib/writing/load.ts';
@@ -58,6 +61,31 @@ describe('the real site data', () => {
     );
   });
 
+  it('says of every loop on Work only what the record says', () => {
+    const { data } = assembled;
+    const steps = sceneSteps(data);
+    const names = steps.map((step) => `${step.part}: ${step.name}`);
+    expect(new Set(names).size).toBe(names.length);
+    threadTimeline(data).forEach(({ stepKey }, index) => {
+      const step = steps[index]!;
+      const loop = data.index.loopByStep.get(stepKey);
+      const laps = data.exported.laps
+        .filter((lap) => lap.stepKey === stepKey)
+        .sort((a, b) => a.lap - b.lap);
+      expect(step.checks.map((check) => [check.passed, check.findings])).toEqual(
+        laps.map((lap) => [lap.verdict === 'READY', lap.findings]),
+      );
+      expect(step.checks.every((check, at) => check.review.endsWith(laps[at]!.reviewHref))).toBe(
+        true,
+      );
+      const fixed = loop?.exit === 'not-checked-again' && laps.at(-1)?.fixSource !== null;
+      expect(step.outcome.includes(OUTCOMES.notCheckedAgain)).toBe(fixed);
+      // The list on Work and the full record follow the same rule.
+      expect(loopsView(data, '/work')!.rings[index]!.decision.text.includes('fixed')).toBe(fixed);
+      if (step.outcome.includes(OUTCOMES.approved)) expect(loop?.approval?.kind).not.toBe('plan');
+    });
+  });
+
   it('resolves every number of every view', () => {
     const { data } = assembled;
     cardViews(data);
@@ -81,7 +109,6 @@ describe('the real site data', () => {
     findingGroups(data);
     findingTotals();
     contactView(data.brand);
-    projectMentions(data.brand.data);
     experienceRows(data.brand.data);
     educationRows(data.brand.data);
     photoView(data.brand.data);

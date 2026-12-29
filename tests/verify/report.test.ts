@@ -11,7 +11,7 @@ beforeAll(async () => {
   await mkdir('tests/.tmp', { recursive: true });
   dir = relative(process.cwd(), await mkdtemp(join('tests/.tmp', 'report-')));
   await cp(FIXTURE_DIST, dir, { recursive: true });
-  const work = join(dir, 'work', 'index.html');
+  const work = join(dir, 'record', 'index.html');
   const html = await readFile(work, 'utf8');
   await writeFile(
     work,
@@ -39,14 +39,14 @@ describe('the report', () => {
     expect(formatProblems(problems)).toEqual([
       '/404: 404: the page has no link to Home (/)',
       '/404: script: the page contains a <script> tag',
-      '/work: A1: the page has 2 h1 elements; expected exactly 1',
-      '/work: A21: /work has no #findings',
+      '/record: A1: the page has 2 h1 elements; expected exactly 1',
+      '/record: A21: /record has no #findings',
     ]);
   });
 
   it('formats the summary line in KB', () => {
-    expect(summaryLine({ page: '/work', htmlGzip: 2048, css: 512, total: 4096 })).toBe(
-      '/work: html 2.0 KB gzip, css 0.5 KB, total 4.0 KB',
+    expect(summaryLine({ page: '/record', htmlGzip: 2048, css: 512, total: 4096 })).toBe(
+      '/record: html 2.0 KB gzip, css 0.5 KB, total 4.0 KB',
     );
   });
 

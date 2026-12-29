@@ -165,7 +165,8 @@ const cases: [string, Break, Expected][] = [
     holding('dist/about/index.html', UNPARSABLE),
     notBuilt([1, 2, 3, 4], 'about/index.html'),
   ],
-  ['no Work page', without('dist/work/index.html'), notBuilt([3, 4, 6], 'work/index.html')],
+  ['no full record page', without('dist/record/index.html'), notBuilt([3, 6], 'record/index.html')],
+  ['no Work page', without('dist/work/index.html'), notBuilt([4], 'work/index.html')],
   ['no Guides page', without('dist/guides/index.html'), notBuilt([3, 4], 'guides/index.html')],
   [
     'no page for one guide',

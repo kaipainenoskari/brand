@@ -105,7 +105,7 @@ export async function buildFixture(name: string): Promise<{ root: string; starte
     shownNumber(exported, '/', 'decisions'),
     shownNumber(exported, '/', 'review-findings'),
     shownNumber(exported, '/', 'stages-done'),
-    shownNumber(exported, '/work', 'findings.total', { kind: 'findings', measure: 'total' }),
+    shownNumber(exported, '/record', 'findings.total', { kind: 'findings', measure: 'total' }),
   ];
   await put(
     root,

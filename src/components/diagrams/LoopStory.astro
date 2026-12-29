@@ -38,7 +38,7 @@ const open = steps.some((step) => {
     <h1>{title}</h1>
     <p>
       {HOME_HERO_FALLBACK}{' '}
-      <a href="/work/#loop" data-testid="hero-loop-link">
+      <a href="/work/" data-testid="hero-loop-link">
         {HOME_HERO_LINK}
       </a>
     </p>
@@ -49,7 +49,6 @@ const open = steps.some((step) => {
       {SKIP_STORY}
     </a>
     <ThreadSection
-      kind="story"
       slotName="home-hero"
       label={title}
       payload={threadPayload(steps, { focus: view.focus, tags: words.tags })}
@@ -101,7 +100,7 @@ const open = steps.some((step) => {
             {open && ` ${view.lines.whole.open}`}
           </p>
           <p>
-            <a href="/work/#loop" data-testid="hero-loop-link">
+            <a href="/work/" data-testid="hero-loop-link">
               {HOME_HERO_LINK}
             </a>
           </p>

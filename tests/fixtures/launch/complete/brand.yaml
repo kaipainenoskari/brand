@@ -27,7 +27,7 @@ claims:
     receiptKeys: [stages-done, decisions]
     link:
       text: See the record
-      href: /work#timeline
+      href: /record#timeline
   - id: trust
     label: Trust
     statement: Every claim is backed by a review.
@@ -35,7 +35,7 @@ claims:
     receiptKeys: [review-findings]
     link:
       text: See the findings
-      href: /work#findings
+      href: /record#findings
   - id: applied-ai
     label: Applied AI
     statement: Applies AI where it helps.

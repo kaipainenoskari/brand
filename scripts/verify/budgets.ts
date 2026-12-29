@@ -48,11 +48,22 @@ export function pictureBytes(doc: PageDoc, site: Pick<SiteFiles, 'files'>): numb
   return total;
 }
 
-/** The gzipped size of the scripts a page loads. */
+/** The gzipped size of the scripts a page loads, with the files those import. */
 export function scriptBytes(doc: PageDoc, site: Pick<SiteFiles, 'js'>): number {
-  return byName(doc.tree, 'script')
-    .map((script) => distPath(doc.file, attr(script, 'src') ?? ''))
-    .reduce((sum, path) => sum + gzipSize(site.js?.get(path ?? '') ?? ''), 0);
+  const wanted = byName(doc.tree, 'script').map((script) =>
+    distPath(doc.file, attr(script, 'src') ?? ''),
+  );
+  const loaded = new Map<string, string>();
+  for (const path of wanted) {
+    const text = path === undefined ? undefined : site.js?.get(path);
+    if (path === undefined || text === undefined || loaded.has(path)) continue;
+    loaded.set(path, text);
+    // Astro puts what two pages share in a file of its own, next to theirs.
+    for (const match of text.matchAll(/(?:from|import)\s*["']\.\/([\w.-]+\.js)["']/g)) {
+      wanted.push(`_astro/${match[1] ?? ''}`);
+    }
+  }
+  return [...loaded.values()].reduce((sum, text) => sum + gzipSize(text), 0);
 }
 
 export function pageSummary(doc: PageDoc, site: SiteFiles): PageSummary {

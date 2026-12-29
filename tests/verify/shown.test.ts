@@ -11,7 +11,7 @@ import { doc, FIXTURE_SHOWN } from './helpers.ts';
 
 let dir: string;
 let listed: ListedNumber[];
-const pages = () => [doc('index.html'), doc('work/index.html')];
+const pages = () => [doc('index.html'), doc('record/index.html')];
 const site = (indexMtimeMs: number | null = 0) => ({ pages: pages(), indexMtimeMs });
 
 beforeAll(async () => {
@@ -79,7 +79,7 @@ describe('compareShown', () => {
   });
 
   it('fails a number only in the list', () => {
-    const extra = { page: '/work', key: 'findings.total', value: 5, href: 'x' };
+    const extra = { page: '/record', key: 'findings.total', value: 5, href: 'x' };
     expect(compareShown(pages(), [...listed, extra])[0]?.message).toBe(
       'the list holds findings.total = 5, which the page does not show',
     );

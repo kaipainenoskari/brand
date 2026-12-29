@@ -6,7 +6,7 @@ import ShownCount from '../ShownCount.astro';
 /**
  * Every loop as a list (u6 frontend-components "EveryLoopList"; BR3.5, R-09):
  * one item per step with its checks, each linked to its review. It is the
- * text version of the thread above it.
+ * text version of the scene on Work, and stands on its own on the full record.
  */
 interface Props {
   rings: readonly RingView[];
@@ -21,7 +21,7 @@ const { separator } = PASS_WORDS;
   <ul>
     {rings.map((ring) => (
       <li>
-        <strong>{ring.stepName}</strong>
+        <strong>{`${ring.part}: ${ring.stepName}`}</strong>
         {ring.passes !== undefined && (
           <>
             {separator}

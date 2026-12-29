@@ -17,7 +17,7 @@ describe('loadSite', () => {
   it('lists every file with its size, parses every page and reads every stylesheet', async () => {
     const { site, problems } = await loadSite(FIXTURE_DIST);
     expect(problems).toEqual([]);
-    expect(site.pages.map((page) => page.page)).toEqual(['/404', '/', '/work']);
+    expect(site.pages.map((page) => page.page)).toEqual(['/404', '/', '/record']);
     expect(site.files.map((file) => file.path)).toContain('_astro/site.AbCdEf12.css');
     expect(site.files.every((file) => file.size > 0)).toBe(true);
     expect([...site.css.keys()]).toEqual(['_astro/site.AbCdEf12.css']);
@@ -26,11 +26,11 @@ describe('loadSite', () => {
 
   it('reports a page that does not parse and still checks the others', async () => {
     const { site, problems } = await loadSite(FIXTURE_DIST, (file, html) =>
-      file === 'work/index.html'
-        ? { page: '/work', check: 'parse', message: 'broken' }
+      file === 'record/index.html'
+        ? { page: '/record', check: 'parse', message: 'broken' }
         : parsePage(file, html),
     );
-    expect(problems).toEqual([{ page: '/work', check: 'parse', message: 'broken' }]);
+    expect(problems).toEqual([{ page: '/record', check: 'parse', message: 'broken' }]);
     expect(site.pages.map((page) => page.page)).toEqual(['/404', '/']);
   });
 });
@@ -65,7 +65,7 @@ describe('the tree helpers', () => {
   });
 
   it('finds the next element sibling, stopping at text', () => {
-    const work = doc('work/index.html');
+    const work = doc('record/index.html');
     expect(nextElementSibling(byName(work.tree, 'figure')[0]!)?.name).toBe('table');
     const p = doc('x.html', '<div><span>a</span> words <b>b</b></div>');
     expect(nextElementSibling(byName(p.tree, 'span')[0]!)).toBeUndefined();
@@ -76,7 +76,7 @@ describe('the tree helpers', () => {
   });
 
   it('resolves a URL path to a dist path, and nothing for an off-site URL', () => {
-    expect(distPath('work/index.html', '/_astro/a.css?v=1')).toBe('_astro/a.css');
+    expect(distPath('record/index.html', '/_astro/a.css?v=1')).toBe('_astro/a.css');
     expect(distPath('_astro/site.css', '../fonts/f.woff2')).toBe('fonts/f.woff2');
     expect(distPath('index.html', 'https://example.com/a.css')).toBeUndefined();
     expect(distPath('index.html', '//cdn.example.com/a.css')).toBeUndefined();

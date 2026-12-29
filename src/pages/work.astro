@@ -1,140 +1,76 @@
 ---
-import AgentTable from '../components/AgentTable.astro';
-import CountedOn from '../components/CountedOn.astro';
-import DiagramSlot from '../components/DiagramSlot.astro';
-import FindingRow from '../components/FindingRow.astro';
-import GuideBackLink from '../components/GuideBackLink.astro';
-import LoopTable from '../components/LoopTable.astro';
-import OutcomeNote from '../components/OutcomeNote.astro';
-import PhaseHeading from '../components/PhaseHeading.astro';
-import RunningTotalsTable from '../components/RunningTotalsTable.astro';
-import ShownCount from '../components/ShownCount.astro';
-import ShownCounts from '../components/ShownCounts.astro';
-import TimelineStep from '../components/TimelineStep.astro';
+import WorkScene from '../components/diagrams/WorkScene.astro';
+import RichText from '../components/RichText.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { DESCRIPTIONS, GLOSS, HONEST_LINE_AFTER_COUNT } from '../lib/site/copy.ts';
+import { DESCRIPTIONS, SCENE_TEXT } from '../lib/site/copy.ts';
 import { getSiteData } from '../lib/site/data.ts';
+import { loadResearch } from '../lib/site/research.ts';
 import { beginPage } from '../lib/site/shown.ts';
-import { agentsView, hasAgentData } from '../lib/site/views/agents.ts';
-import { countedOn } from '../lib/site/views/counted-on.ts';
-import { findingGroups, findingTotals } from '../lib/site/views/findings.ts';
-import {
-  approvalsView,
-  guideBackLink,
-  loopRows,
-  runningTotals,
-  WORK_PAGE,
-} from '../lib/site/views/loop.ts';
-import { projectMentions } from '../lib/site/views/profile.ts';
-import { timelineGroups } from '../lib/site/views/timeline.ts';
+import { WORK_PAGE } from '../lib/site/views/scene.ts';
+import '../styles/scene.css';
 
-// The Work page (FR2.7, FR2.8, FR4.1 to FR4.5): the story, then each part
-// of the build with every count linked to its record.
+// The Work page (work scene design): the build to explore, then how Oskari
+// thinks about agents. The lists are on the full record page.
 const data = await getSiteData();
 beginPage(WORK_PAGE);
 const name = data.brand.data.profile.name;
-const counted = countedOn(data.exported);
-const agents = hasAgentData(data.exported) ? agentsView(data, WORK_PAGE) : null;
-const rows = loopRows(data, WORK_PAGE);
-const running = runningTotals(data, WORK_PAGE);
-const approvals = approvalsView(WORK_PAGE);
-const groups = timelineGroups(data, WORK_PAGE);
-const totals = findingTotals(WORK_PAGE);
-const findings = findingGroups(data);
-const mentions = projectMentions(data.brand.data);
+const research = await loadResearch();
+const { questions, learning } = research;
 ---
 
-<BaseLayout title={`Work · ${name}`} description={DESCRIPTIONS.work} current="work">
-  <h1>Work</h1>
-
-  <h2>How this site was built</h2>
-  {data.stepLines.story.map((paragraph) => (
-    <p>{paragraph}</p>
-  ))}
-  <CountedOn counted={counted} />
-
-  <h2 id="agent-graph">Agent graph</h2>
-  {agents !== null && (
-    <>
-      <DiagramSlot name="work-agent-graph" data={agents} />
-      <AgentTable view={agents} />
-    </>
-  )}
-  <GuideBackLink link={guideBackLink(data, '#agent-graph')} />
-
-  <h2 id="loop">Loop</h2>
-  <DiagramSlot name="work-loop" data={{ rows, running }} />
-  <LoopTable rows={rows} />
-  <p class="gloss">reviews {GLOSS.reviewPass}</p>
-  {rows.length > 0 && <OutcomeNote />}
-  <RunningTotalsTable rows={running} />
-  <p>
-    {approvals.line}
-    {approvals.honestCount !== undefined && (
-      <>
-        {' '}
-        <ShownCount number={approvals.honestCount} /> {HONEST_LINE_AFTER_COUNT}
-      </>
-    )}
-  </p>
-  <GuideBackLink link={guideBackLink(data, '#loop')} />
-
-  <h2 id="timeline">Timeline</h2>
-  {groups.map((group, index) => (
-    <section class="phase" aria-label={group.title}>
-      <PhaseHeading level={3} title={group.title} counts={group.counts} />
-      {group.steps.map((step) => (
-        <TimelineStep step={step} />
-      ))}
-      {group.pieces.map((piece, pieceIndex) => (
-        <>
-          <PhaseHeading level={4} title={piece.title} counts={piece.counts} />
-          {index === groups.findIndex((candidate) => candidate.pieces.length > 0) &&
-            pieceIndex === 0 && <p class="gloss">{GLOSS.unit}</p>}
-          {piece.steps.map((step) => (
-            <TimelineStep step={step} />
-          ))}
-        </>
-      ))}
-    </section>
-  ))}
-
-  <h2 id="findings">Review findings</h2>
-  <p>
-    <ShownCounts numbers={[totals.total, totals.settled, totals.unsettled]} />
-  </p>
-  {findings.length > 0 && (
-    <>
-      {findings.map((group) => (
-        <details class="finding-group" id={group.id}>
-          <summary>{group.title}</summary>
-          <ol class="finding-list">
-            {group.rows.map((finding) => (
-              <FindingRow finding={finding} />
-            ))}
-          </ol>
-        </details>
-      ))}
-    </>
-  )}
-
-  {mentions.length > 0 && (
-    <>
-      <h2>Also</h2>
-      <ul>
-        {mentions.map((mention) => (
+<BaseLayout title={`Work · ${name}`} description={DESCRIPTIONS.work} current="work" night>
+  <WorkScene page={WORK_PAGE} />
+  <div class="research">
+    <h2>{research.heading}</h2>
+    <p class="lead">{research.intro}</p>
+    <div class="loose" data-loose>
+      <svg aria-hidden="true">
+        <path></path>
+        <path></path>
+      </svg>
+      <ol>
+        {research.topics.map((topic) => (
           <li>
-            {mention.link.href === null ? (
-              <strong>{mention.name}</strong>
-            ) : (
-              <a href={mention.link.href} data-testid={`project-${mention.id}`}>
-                {mention.name}
-              </a>
-            )}{' '}
-            <span class="muted">{mention.oneLine}</span>
+            <h3>{topic.title}</h3>
+            {topic.text.map((text) => (
+              <p>
+                <RichText text={text} />
+              </p>
+            ))}
           </li>
         ))}
-      </ul>
-    </>
-  )}
+      </ol>
+    </div>
+
+    <h2 class="small">{questions.heading}</h2>
+    <p>{questions.lead}</p>
+    <ul class="asks">
+      {questions.items.map((item) => (
+        <li>
+          {item.question}
+          {item.note !== undefined && <span>{item.note}</span>}
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="small">{learning.heading}</h2>
+    <ul class="others">
+      {learning.items.map((item) => (
+        <li>
+          <a href={item.href}>{item.name}</a>
+          <span>{item.about}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="to-record">
+      <div>
+        <h2 class="small">{SCENE_TEXT.recordHeading}</h2>
+        <p>{SCENE_TEXT.recordText}</p>
+      </div>
+      <a href="/record/" data-testid="full-record-link">
+        {SCENE_TEXT.recordLink}
+      </a>
+    </div>
+  </div>
 </BaseLayout>

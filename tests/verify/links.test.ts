@@ -5,7 +5,7 @@ import { checks, doc, variant } from './helpers.ts';
 describe('linkProblems', () => {
   it('passes the fixture pages, which hold an allowed off-site https anchor', () => {
     expect(linkProblems(doc('index.html'))).toEqual([]);
-    expect(linkProblems(doc('work/index.html'))).toEqual([]);
+    expect(linkProblems(doc('record/index.html'))).toEqual([]);
   });
 
   it.each<[string, string]>([

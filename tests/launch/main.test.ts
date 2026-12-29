@@ -89,12 +89,12 @@ describe('a run that stops', () => {
 describe('a run that fails an item', () => {
   it('gives 1 with the whole report', async () => {
     const built = await buildFixture('main-fail');
-    await rm(join(built.root, 'dist/work/index.html'));
+    await rm(join(built.root, 'dist/record/index.html'));
     const { deps, lines } = runDeps(built.root);
     expect(await main([], deps)).toBe(1);
     expect(lines.filter((line) => ITEM_LINE.test(line))).toHaveLength(8);
     expect(lines.at(-1)).toBe(
-      'Launch check: 5 of 8 automatic items pass; 24 by-hand items to confirm',
+      'Launch check: 6 of 8 automatic items pass; 24 by-hand items to confirm',
     );
   });
 
