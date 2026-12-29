@@ -108,8 +108,6 @@ main .notes-heading {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
-  border-radius: var(--radius);
-  object-fit: cover;
 }
 .life {
   margin-top: 0;

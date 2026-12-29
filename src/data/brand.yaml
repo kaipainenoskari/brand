@@ -22,37 +22,33 @@ profile:
   name: Oskari Kaipainen
   identityLine: Software Engineer making AI agents earn their trust.
   currentRole: Software Engineer
-  nowLine: Building software at Smartly, writing a thesis on code review during AI tool adoption, and working as Scrum Master for a student team.
-  shortBio: Software Engineer at Smartly, studying at Aalto. I care about agents that prove their work and teams that own theirs.
+  nowLine: Building software at Smartly.io, writing a thesis on code review during AI tool adoption, and working as Scrum Master for a student team.
+  shortBio: Software Engineer at Smartly.io, studying at Aalto. I care about agents that prove their work and teams that own theirs.
   # Shown only in the LinkedIn About text, followed by atSmartly.
   longBio: |-
-    I’m a Software Engineer, studying for my master’s at Aalto University.
+    Agents can write code faster than anyone can read it. What interests me is how you know it’s right. So I build loops where agents have to prove their work, and I turn the rules that matter into checks.
 
-    Agents can write code faster than anyone can read it. The part I care about is knowing when it’s right. So I build loops where agents have to prove their work, and I turn the rules that matter into checks.
+    Teams run on trust too. As a Scrum Master, I’ve found that the hard part is letting go, so the team owns the work.
 
-    Teams need trust too. As a Scrum Master, I’ve found the hard part is letting go, so that the team owns the work.
-
-    My thesis is a case study of code review during AI tool adoption.
+    I’m a Software Engineer at Smartly.io and a master’s student at Aalto University.
   # A blank line starts a new paragraph.
   atSmartly: |-
-    Smartly is where I’m learning what high-quality software takes. It has to scale, stay easy to change, and make sense to the person using it. I work on projects with many developers, so part of the job is explaining a technical decision clearly. I’ve learned to think like the customer: what they need, and where they’ll get lost.
-
-    I also work on how we work. I update my team’s ways of working, hold workshops about AI and share what I learn.
+    AI is changing how software gets built, and a new tool only helps once the whole team knows how to use it. I’ve taken ownership of updating my team’s ways of working. I’ve held workshops for my team and one other, and I share what I learn.
   outsideWork: 'Outside work I play football, tennis, padel and chess. Chess became a side project too: Chess Coach, where agents often work through the night.'
   email: oskari.kaipainen(at)hotmail.com
   photo:
-    src: src/assets/photo.jpg
+    src: src/assets/photo.webp
     alt: Oskari Kaipainen, smiling, in a red collared sweater
   links:
     github: https://github.com/kaipainenoskari
     linkedin: https://www.linkedin.com/in/oskari-kaipainen-812b77208
-    site: 'TODO: site URL once the domain is chosen'
+    site: https://oskarikaipainen.dev
 
 claims:
   - id: ownership
     label: Ownership
-    statement: I look after how we work, not only what we ship.
-    summary: At work I update our ways of working, hold workshops and share what I learn about AI. This site is my own project, and you can read the record of how it was built.
+    statement: How a team works is part of the work.
+    summary: At Smartly.io I’ve taken ownership of updating my team’s ways of working. This site is my own project, and the record shows how it was built.
     receiptKeys: [stages-done, decisions, review-findings]
     link:
       text: See the record
@@ -60,7 +56,7 @@ claims:
   - id: trust
     label: Trust
     statement: Trust comes from evidence.
-    summary: The checks behind this site, and the problems they found, are in the record. I expect the same from agents and from myself.
+    summary: The checks behind this site are in the record, including the ones that failed. I expect the same openness from agents and from myself.
     receiptKeys: [review-findings]
     link:
       text: See the record
@@ -76,20 +72,20 @@ claims:
   - id: scaling-to-team
     label: Scaling to team
     statement: The best teams own their work.
-    summary: After my Scrum Master certificate, I updated my team’s ways of working and taught it in workshops. The hard part now is letting go, so the team takes ownership.
+    summary: As a Scrum Master, I teach a student team Scrum. The teaching is rewarding. The hard part is letting go, so the team can take over.
     receiptKeys: []
     link:
-      text: See 'At Smartly'
-      href: /about#at-smartly
+      text: See my experience
+      href: /about#experience
 
 # An entry without an end shows "now". Software Project 3 ends in May 2027 and
 # the MSc around June 2027: add their ends then.
 experience:
   - id: smartly
-    organisation: Smartly
+    organisation: Smartly.io
     role: Software Engineer
     start: 2025-05
-    summary: Building advertising software in projects with many developers. I started as an intern in the LaunchPad programme.
+    summary: I work on the Google Ads integration. I started as an intern in the LaunchPad programme.
   - id: software-project-3
     organisation: Software Project 3
     role: Scrum Master
@@ -100,7 +96,7 @@ experience:
     role: Software Developer
     start: 2024-05
     end: 2025-04
-    summary: Built mobile apps with React Native and TypeScript, with automated tests in Robot Framework and Jest.
+    summary: Built mobile apps used by hundreds of thousands of people in Finland, with React Native and TypeScript. Automated tests in Robot Framework and Jest.
   - id: aalto-course-assistant
     organisation: Aalto
     role: Course assistant
@@ -110,12 +106,14 @@ experience:
 
 education:
   - id: msc
-    degree: MSc
+    degree: MSc, Software Engineering
     institution: Aalto University
+    minor: Machine Learning, Data Science and Artificial Intelligence
     start: 2024-09
   - id: bsc
-    degree: BSc
+    degree: BSc, Computer Science
     institution: Aalto University
+    minor: Industrial Engineering and Management
     start: 2021-09
     end: 2024-12
 

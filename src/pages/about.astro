@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import photo from '../assets/photo.jpg';
+import photo from '../assets/photo.webp';
 import ContactLine from '../components/ContactLine.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DESCRIPTIONS, NOW } from '../lib/site/copy.ts';
@@ -60,7 +60,7 @@ const sections: { heading: string; marker: 'experience' | 'education'; rows: Dat
       <path></path>
     </svg>
     <section data-curl>
-      <h2 id="at-smartly">At Smartly</h2>
+      <h2 id="at-smartly">At Smartly.io</h2>
       {profile.atSmartly.split(/\n\s*\n/).map((paragraph) => (
         <p>{paragraph}</p>
       ))}
@@ -68,7 +68,7 @@ const sections: { heading: string; marker: 'experience' | 'education'; rows: Dat
 
     {sections.map((section) => (
       <section>
-        <h2>{section.heading}</h2>
+        <h2 id={section.marker}>{section.heading}</h2>
         <ul class="dated-list">
           {section.rows.map((row) => (
             <li data-curl data-testid={`${section.marker}-${row.id}`}>

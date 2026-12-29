@@ -173,6 +173,15 @@ describe('brand data schema', () => {
     expect(issuePaths(result)).toEqual(['profile.photo.src']);
   });
 
+  it('accepts a .webp photo, which can be transparent', () => {
+    const result = brandDataSchema.safeParse(
+      changed((data) => {
+        if (data.profile.photo) data.profile.photo.src = 'src/assets/photo.webp';
+      }),
+    );
+    expect(result.success).toBe(true);
+  });
+
   it('refuses a .png photo', () => {
     const result = brandDataSchema.safeParse(
       changed((data) => {

@@ -8,7 +8,7 @@ Built from brand data by bun run linkedin. Last marked published: never
 
 - Headline: new
 - About: new
-- Experience: Smartly: new
+- Experience: Smartly.io: new
 - Experience: Software Project 3: new
 - Experience: Bonwal Oy: new
 - Experience: Aalto: new
@@ -22,23 +22,19 @@ Built from brand data by bun run linkedin. Last marked published: never
 Software Engineer making AI agents earn their trust.
 ```
 
-### [ ] About   902 / 2,600 - new
+### [ ] About   641 / 2,600 - new
 
 ```
-I’m a Software Engineer, studying for my master’s at Aalto University.
+Agents can write code faster than anyone can read it. What interests me is how you know it’s right. So I build loops where agents have to prove their work, and I turn the rules that matter into checks.
 
-Agents can write code faster than anyone can read it. The part I care about is knowing when it’s right. So I build loops where agents have to prove their work, and I turn the rules that matter into checks.
+Teams run on trust too. As a Scrum Master, I’ve found that the hard part is letting go, so the team owns the work.
 
-Teams need trust too. As a Scrum Master, I’ve found the hard part is letting go, so that the team owns the work.
+I’m a Software Engineer at Smartly.io and a master’s student at Aalto University.
 
-My thesis is a case study of code review during AI tool adoption.
-
-Smartly is where I’m learning what high-quality software takes. It has to scale, stay easy to change, and make sense to the person using it. I work on projects with many developers, so part of the job is explaining a technical decision clearly. I’ve learned to think like the customer: what they need, and where they’ll get lost.
-
-I also work on how we work. I update my team’s ways of working, hold workshops about AI and share what I learn.
+AI is changing how software gets built, and a new tool only helps once the whole team knows how to use it. I’ve taken ownership of updating my team’s ways of working. I’ve held workshops for my team and one other, and I share what I learn.
 ```
 
-### [ ] Experience: Smartly   description 114 / 2,000 · title 17 / 100 - new
+### [ ] Experience: Smartly.io   description 88 / 2,000 · title 17 / 100 - new
 
 Title:
 
@@ -49,7 +45,7 @@ Software Engineer
 Company:
 
 ```
-Smartly
+Smartly.io
 ```
 
 Dates:
@@ -61,7 +57,7 @@ Dates:
 Description:
 
 ```
-Building advertising software in projects with many developers. I started as an intern in the LaunchPad programme.
+I work on the Google Ads integration. I started as an intern in the LaunchPad programme.
 ```
 
 ### [ ] Experience: Software Project 3   description 123 / 2,000 · title 12 / 100 - new
@@ -90,7 +86,7 @@ Description:
 Scrum Master for a student team. I teach Scrum, help the team communicate, and hand ownership to the people doing the work.
 ```
 
-### [ ] Experience: Bonwal Oy   description 101 / 2,000 · title 18 / 100 - new
+### [ ] Experience: Bonwal Oy   description 148 / 2,000 · title 18 / 100 - new
 
 Title:
 
@@ -113,7 +109,7 @@ Dates:
 Description:
 
 ```
-Built mobile apps with React Native and TypeScript, with automated tests in Robot Framework and Jest.
+Built mobile apps used by hundreds of thousands of people in Finland, with React Native and TypeScript. Automated tests in Robot Framework and Jest.
 ```
 
 ### [ ] Experience: Aalto   description 93 / 2,000 · title 16 / 100 - new
@@ -147,7 +143,7 @@ Helped students through Programming 2, a course in Scala, and ran English-langua
 1. Site
 
 ```
-TODO: site URL once the domain is chosen
+https://oskarikaipainen.dev
 ```
 
 ## By hand

@@ -52,6 +52,10 @@ describe('dated rows', () => {
         end: '2024-06',
       },
     ]);
+    const withMinor = brand.data.education.map((entry) => ({ ...entry, minor: 'Statistics' }));
+    expect(educationRows({ ...brand.data, education: withMinor })[0]?.summary).toBe(
+      'Minor: Statistics',
+    );
     expect(dateRange('2020-01', undefined)).toBe('2020-01 \u2013 now');
   });
 });
@@ -59,7 +63,7 @@ describe('dated rows', () => {
 describe('photoView', () => {
   it('gives the photo, or null when there is none', async () => {
     const { brand } = await fixtureSite();
-    expect(photoView(brand.data)).toEqual({ src: 'src/assets/photo.jpg', alt: 'A test person' });
+    expect(photoView(brand.data)).toEqual({ src: 'src/assets/photo.webp', alt: 'A test person' });
     const profile = { ...brand.data.profile };
     delete profile.photo;
     expect(photoView({ ...brand.data, profile })).toBeNull();

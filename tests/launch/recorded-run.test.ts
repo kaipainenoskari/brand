@@ -63,7 +63,7 @@ const READING = new Set([
   'access',
 ]);
 /** The photo is an asset of the repository, not of the data under check (TS-U9-8). */
-const PHOTO = 'src/assets/photo.jpg';
+const PHOTO = 'src/assets/photo.webp';
 
 /** What `run` did to files. */
 async function recorded(run: () => Promise<unknown>): Promise<Call[]> {

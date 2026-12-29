@@ -265,3 +265,13 @@ Oskari approved the texts of the guides and notes (message f04a8032):
 - **FR5.1:** launch needs two guides and two notes, not three. Oskari holds the thesis note until the paper is out in early 2027 (message 963fa65e). It is then called "Case study of code review during AI tool adoption". The launch check now asks for two notes.
 - **Loops guide:** its example is `construction/u3-receipts/functional-design#1`, the step Home tells, because it shows problems being found and fixed.
 - **FR5.4:** the worked step must end on a check that passed. It no longer needs a recorded approval, because no step in the record has a failed check, then a passed one, and then a recorded approval of the result. The two steps with a failed check and an approved result had fixes that were not checked again. The guide says in words, and the generated line shows, that Oskari did not approve this one. A step whose last fixes were not checked is still refused.
+
+### Note from Deployment Execution, texts and photo (2026-12-29)
+
+Oskari asked for these changes (messages b9367340 and 29d6a6cd):
+
+- "At Smartly.io" makes one point, about Oskari's own team. The company is written as Smartly.io everywhere.
+- The LinkedIn About text no longer mentions the thesis.
+- Education names the master's programme, Software Engineering, and the minor, Machine Learning, Data Science and Artificial Intelligence (message dc43e915). The bachelor's programme is Computer Science (message 5e0c3d73), with a minor in Industrial Engineering and Management (message 567da1ed).
+- The photo has no background. It is a WebP file, because a JPEG cannot be transparent, and the metadata check now covers WebP too.
+- The "Scaling to team" claim links to the experience list on About.

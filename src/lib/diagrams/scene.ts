@@ -163,7 +163,7 @@ export function sceneView(
   born: number,
 ): View {
   const narrow = isNarrow(screen);
-  const room = Math.min(1, (screen.width / screen.height) * (narrow ? 1 : 0.62));
+  const room = Math.min(1, (screen.width / screen.height) * (narrow ? 1 : 0.59));
   const whole = ((ring + (narrow ? 6 : 8)) / (0.3153 * room)) * (narrow ? 0.98 : 0.96);
   const close = ring * (narrow ? 2.95 : 2.6) + Math.max(0, width - 5) * 1.5;
   return {

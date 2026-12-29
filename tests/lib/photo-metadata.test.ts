@@ -162,6 +162,44 @@ describe('findPhotoMetadata', () => {
     expect(findPhotoMetadata(bytes)).toEqual([`COM comment segment at byte ${comAt}`]);
   });
 
+  const chunk = (name: string, payload: number[]): number[] => [
+    ...ascii(name),
+    payload.length,
+    0,
+    0,
+    0,
+    ...payload,
+    ...(payload.length % 2 === 1 ? [0] : []),
+  ];
+  const webp = (...chunks: number[][]): Uint8Array =>
+    Uint8Array.from([...ascii('RIFF'), 0, 0, 0, 0, ...ascii('WEBP'), ...chunks.flat()]);
+
+  it('passes a WebP that holds only the picture, transparency included', () => {
+    expect(
+      findPhotoMetadata(webp(chunk('VP8X', [0, 0]), chunk('ALPH', [1, 2, 3]), chunk('VP8 ', [4]))),
+    ).toEqual([]);
+  });
+
+  it('refuses EXIF, XMP and any other chunk in a WebP', () => {
+    const found = findPhotoMetadata(
+      webp(chunk('VP8 ', [1]), chunk('EXIF', [1, 2]), chunk('XMP ', [1, 2]), chunk('ICCP', [1, 2])),
+    );
+    expect(found).toEqual([
+      'WebP EXIF chunk at byte 22',
+      'WebP XMP chunk at byte 32',
+      'WebP ICCP chunk at byte 42',
+    ]);
+  });
+
+  it('refuses a cut-off or overlong WebP chunk', () => {
+    expect(findPhotoMetadata(webp(ascii('VP8 ')))).toEqual([
+      'truncated: WebP chunk at byte 12 has no length',
+    ]);
+    expect(findPhotoMetadata(webp([...ascii('VP8 '), 9, 0, 0, 0, 1]))).toEqual([
+      'overlong WebP chunk at byte 12: 9 bytes run past the end of the file',
+    ]);
+  });
+
   it('finds no metadata in the real photo named by brand.yaml (NFR6.3)', async () => {
     const { data } = await loadBrandData();
     const src = data.profile.photo?.src;
@@ -170,12 +208,12 @@ describe('findPhotoMetadata', () => {
     expect(problems, `${src ?? ''} carries metadata`).toEqual([]);
   });
 
-  it('finds no metadata in any JPEG under src/assets (review finding 4)', () => {
-    const jpegs = readdirSync('src/assets', { recursive: true, encoding: 'utf8' }).filter((name) =>
-      /\.jpe?g$/i.test(name),
+  it('finds no metadata in any photo under src/assets (review finding 4)', () => {
+    const photos = readdirSync('src/assets', { recursive: true, encoding: 'utf8' }).filter((name) =>
+      /\.(?:jpe?g|webp)$/i.test(name),
     );
-    expect(jpegs.length).toBeGreaterThan(0);
-    for (const name of jpegs) {
+    expect(photos.length).toBeGreaterThan(0);
+    for (const name of photos) {
       const path = join('src/assets', name);
       expect(
         findPhotoMetadata(new Uint8Array(readFileSync(path))),

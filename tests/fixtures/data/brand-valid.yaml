@@ -12,7 +12,7 @@ profile:
   atSmartly: 'TODO: write this'
   email: test.person(at)example.com
   photo:
-    src: src/assets/photo.jpg
+    src: src/assets/photo.webp
     alt: A test person
   links:
     github: https://github.com/test-person

@@ -1,9 +1,9 @@
 {
   "formatVersion": 2,
   "countingRuleVersion": 2,
-  "generatedAt": "2026-12-28T22:25:58.031Z",
-  "commit": "fcd497b7803d935479f15e6e90bb0cc67131e16e",
-  "recordsDigest": "0f9be81a8152226437978c00a26a8dfcbd44ca5784460fab469511578c9d4ce9",
+  "generatedAt": "2026-12-29T15:25:32.507Z",
+  "commit": "38bf8530684fb324914fb39aa34771249c98e163",
+  "recordsDigest": "94998d2175e0c25dd95b121754b968a3206d205aac04785a913e3af02f3dd2a4",
   "receipts": [
     {
       "key": "stages-done",
@@ -19,19 +19,19 @@
     },
     {
       "key": "review-findings",
-      "count": 364,
+      "count": 377,
       "unit": "findings",
       "sourcePath": "aidlc/spaces/default/intents/261213-personal-site"
     },
     {
       "key": "findings-settled",
-      "count": 56,
+      "count": 68,
       "unit": "settled",
       "sourcePath": "aidlc/spaces/default/intents/261213-personal-site"
     },
     {
       "key": "reviews",
-      "count": 88,
+      "count": 90,
       "unit": "reviews",
       "sourcePath": "aidlc/spaces/default/intents/261213-personal-site"
     }
@@ -2485,7 +2485,20 @@
         "construction/u6-diagrams/code-generation#1/r-08",
         "construction/u6-diagrams/code-generation#1/r-09",
         "construction/u6-diagrams/code-generation#1/r-10",
-        "construction/u6-diagrams/code-generation#1/r-11"
+        "construction/u6-diagrams/code-generation#1/r-11",
+        "construction/u6-diagrams/code-generation#1/r-12",
+        "construction/u6-diagrams/code-generation#1/r-13",
+        "construction/u6-diagrams/code-generation#1/r-14",
+        "construction/u6-diagrams/code-generation#1/r-15",
+        "construction/u6-diagrams/code-generation#1/r-16",
+        "construction/u6-diagrams/code-generation#1/r-17",
+        "construction/u6-diagrams/code-generation#1/r-18",
+        "construction/u6-diagrams/code-generation#1/r-19",
+        "construction/u6-diagrams/code-generation#1/r-20",
+        "construction/u6-diagrams/code-generation#1/r-21",
+        "construction/u6-diagrams/code-generation#1/r-22",
+        "construction/u6-diagrams/code-generation#1/r-23",
+        "construction/u6-diagrams/code-generation#1/r-24"
       ],
       "recordPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation"
     },
@@ -6018,7 +6031,7 @@
       "severity": "Major",
       "text": "The counter lines are meant to be stacked in one place, hidden until their beat, with only the last line left showing. As built, every li.k-counter has no hiding default: the markup has no opacity and diagrams.css has no .cn or .cn li rule that hides or overlays the lines. The counter keyframes only fade a line in and use backwards fill, so after its beat a line stays visible. At rest, under reduced motion or with the replay file missing, every counter line shows as plain text. The built Home page (dist/index.html) carries one Step: checked line per beat, 83 of them, in a visible muted list, and the legend's eight caption lines show beside its own notes. During the replay the lines pile up instead of replacing each other. No test catches this: component-css.test.ts does not look at .cn, and verify:built has no check on counter visibility.",
       "outcome": "settled",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-02",
@@ -6027,7 +6040,7 @@
       "severity": "Minor",
       "text": "The two shell writes (the python heredoc edit of src/lib/receipts/shown.ts, and the bash append to tests/verify/css.test.ts) are disclosed. Their content matches the plan. In shown.ts, lap resolves to { value: lap.findings, path: lap.reviewHref, folder: false } and loopLaps resolves to the step folder only when the step and its loop exist. Both are covered by cases in tests/site/shown.test.ts and tests/verify/css.test.ts, and shown.ts is at 100% line coverage. Only the way the writes were made broke the brief.",
       "outcome": "raised",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-03",
@@ -6036,7 +6049,7 @@
       "severity": "Minor",
       "text": "The check text.includes(name) runs over the raw stylesheet for every record name longer than 3 characters. It passes on today's export. Only the exact names in the fixed set (the five kinds and graph) are skipped, so a future step or agent name that is a substring of other fixed CSS text (for example live, pulse or replay) would fail verify:built with a false hit on every build.",
       "outcome": "settled",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-04",
@@ -6045,7 +6058,7 @@
       "severity": "Minor",
       "text": "The replay endpoint sits at 0% in Vitest and verify-built.ts at 75.9%. Neither is under a floor, so the 80% floor does not reach them. The plan accepts this, and the global floor holds at 97.99% (lines).",
       "outcome": "raised",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-05",
@@ -6054,7 +6067,7 @@
       "severity": "Minor",
       "text": "The row does not mention the repair's five new cases: counter frames hold only 0 and 1, only the counter kind is stepped, today's file stays under 7,680 bytes, and exactly one legend caption shows at each step of both plays. Someone following the instructions would not know these guard the contrast fix and the caption fix.",
       "outcome": "settled",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-06",
@@ -6062,8 +6075,8 @@
       "findingId": "R-06",
       "severity": "Critical",
       "text": "Home says \"Gold marks the places where Oskari looked at the result and approved it.\" Gold is every step whose exit is approved, and 8 of those 17 are plan approvals (code generation of u2 to u9). Each was recorded before that step's last check, so before the result existed (u6: approval 2026-12-28T19:06:48Z, last check 19:36:38Z; u7: 2026-12-20T01:29:32Z, last check 13:31:00Z). The Work list itself labels them \"approved by Oskari (plan)\". The design says gold marks only steps that ended with his recorded approval, and names showing what the record does not support as failure. In the other direction, two steps he did approve at a gate after their last check (refined mockups, domain design) have no gold, so the sentence and the figure caption \"gold marks where Oskari approved a step\" do not describe the drawing either.",
-      "outcome": "raised",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-07",
@@ -6071,8 +6084,8 @@
       "findingId": "R-07",
       "severity": "Major",
       "text": "A curl stays red when no later check passed, and the page calls every red curl \"never checked again\". In the record, refined mockups checks 3 and 4 were checked again (by checks 4 and 5, which also found problems). Their tooltip and screen reader text read \"Never checked again.\", and the Home line \"The red ones were never checked again\" and the caption are false for 2 of the 4 red curls. The Work list on the same page shows the later checks.",
-      "outcome": "raised",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-08",
@@ -6080,8 +6093,8 @@
       "findingId": "R-08",
       "severity": "Major",
       "text": "The class shown means both \"visible chapter\" and the number link from ShownCount. The selector therefore gives pointer-events: auto to the three total links in the closing chapter while that chapter has opacity 0. Measured on the served build: \"51 loops\", \"87 checks\" and \"17 approvals\" are invisible but are the hit target at 1024x768 (story start and 29%) and at 375x812 (29%, 42% and 56%, over the chapter area and the ring). A tap there leaves Home for the Work page with nothing on screen to explain it. The stand-in page test \"lets the mouse reach only the chapter that is shown\" checks only class names and cannot see this.",
-      "outcome": "raised",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-09",
@@ -6089,8 +6102,8 @@
       "findingId": "R-09",
       "severity": "Minor",
       "text": "The handler removes .on and the chapter styles but leaves the focusin listeners. After the graphics are lost, element.style.opacity is empty, so any focused chapter link calls goTo, and travel is 0: the page jumps to the top of the story and the focused link goes off screen. Measured after WEBGL_lose_context: scroll 1351 to 0, focused link at y 1713 in a 768 high window.",
-      "outcome": "raised",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-10",
@@ -6098,8 +6111,8 @@
       "findingId": "R-10",
       "severity": "Minor",
       "text": "Only painter.create is guarded. A throw from decodeURIComponent or from startPainter leaves .on set with no drawing loop, so every chapter after the opening has opacity 0 and the story text is unreadable. Reproduced by loading Home with the address ending #100%: class thread story on, no canvas, six chapters at opacity 0. startPainter throws the same way when createShader returns null.",
-      "outcome": "raised",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-11",
@@ -6107,8 +6120,125 @@
       "findingId": "R-11",
       "severity": "Minor",
       "text": "The built Work page reads \"32 steps steps moved on by themselves\": the count link already says \"steps\" and HONEST_LINE_AFTER_COUNT starts with it. This may predate the redesign.",
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-12",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-12",
+      "severity": "Critical",
+      "text": "Loop 36 of 51 (Diagrams, Code Generation) reads \"Fixed after the last check, and not checked again.\" The record says no such thing: its last check (pass 4, 11 findings, not passed) has fixSource: null in src/data/receipts.json, and 8 of that step's findings are still raised. The full record and the plain list show \"fix not recorded\" for that same pass, and the totals' \"29 findings fixed, not checked again\" leaves those 11 out (29 is Refined Mockups 16 plus Domain Design 13). The code summary also says two of that review's findings (R-02, R-04) were accepted, not fixed. The only check on this sentence uses the exit alone, so it passes.",
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-13",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-13",
+      "severity": "Major",
+      "text": "Checks not yet reached by the replay are dimmed to 0.55, and Pause freezes them there with no time limit. Measured in Chrome at 1440 by 900 on loop 36, paused: check headings 3.02:1 (18px, weight 600), reviewer lines 3.26:1 (15px). Both are under 4.5:1, and these are real text and links a visitor is reading. The same dimming applies throughout each replay. The design keeps the principles undimmed so that all text keeps its contrast.",
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-14",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-14",
+      "severity": "Minor",
+      "text": "If the graphics are lost during start-up, after the agents' strand drawing is created but before this listener is added, nothing puts the still picture back. Reproduced twice by forcing the loss in that window: the section stays .on.drawn, the ring is blank, and both the still picture and the plain list are hidden.",
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-15",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-15",
+      "severity": "Minor",
+      "text": "The only sentence that explains the picture (\"One agent writes, another looks for problems. ... whether I approved the result.\") is removed on a 390 by 667 phone, on 320 by 568, on landscape phones, and at 200% zoom of 1440 by 900 (720 by 450).",
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-16",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-16",
+      "severity": "Minor",
+      "text": "Work shows no key for the dots and marks. A passed check and a check with no later pass are both filled 7px dots that differ only by green or red. The rail button names give the number of checks but not their results.",
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-17",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-17",
+      "severity": "Minor",
+      "text": "For the scene, verify:built compares only the number of loops, checks and approved steps. Pass or fail, findings counts, outcome sentences and quotes could all be wrong and it would still pass. There is no real-record test of the scene's data either, which is how the Critical finding above got through.",
+      "outcome": "settled",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-18",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-18",
+      "severity": "Major",
+      "text": "At 320 px the menu reads \"GuidesWorkAbout\" as one word, on every page, Home and Work included. Measured link boxes: Guides 167 to 224, Work 216 to 261, About 253 to 304, so the neighbouring tap areas also overlap by 8 px. The design says only the footer's alignment changes on Home, and the measured checks did not catch this.",
       "outcome": "raised",
-      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-19",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-19",
+      "severity": "Minor",
+      "text": "On narrow screens the drawing is shown above the heading but comes after \"All guides\" in the page order. Tabbing goes down to \"All guides\" (y 369 at 390 wide) and then back up to the agent buttons (y 129). The sentence for the picked agent sits below the heading, date and caption: at y 591 on a 320x568 screen, and at y 760 on 720x450 (1440x900 at 200% zoom). Picking an agent there lights strands and shows no explanation on screen. At 720x450 the Loops guide's first screen is all drawing, with no title.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-20",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-20",
+      "severity": "Minor",
+      "text": "Printing a guide that has not been scrolled prints only the first 42% of the thread. \"Fix\", \"Passed\" and \"Oskari approves\" then label a very faint grey outline (seen with print media emulated in Chromium). The Guides page pictures use the same scroll rule.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-21",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-21",
+      "severity": "Minor",
+      "text": "The word \"Passed\" sits to the left of \"Fix\" (label centres about 403 and 455 px on the Guides page at 1280), so reading left to right gives write, problem found, passed, fix. At 320 px \"Passed\" stands between the two curls and is not clearly on either. The list order read aloud is correct.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-22",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-22",
+      "severity": "Minor",
+      "text": "Two points on the full record's graph. First, on phones, straight lines run through other knots: the orchestrator's lines cross the developer ball, and the lines down to \"rules\" and \"step outputs\" pass through \"state file\" and \"step diary\", which reads as if those were linked to each other. Second, the labels are 9.3 px at 320, 11.7 px at 390 and 9.9 px at 850, while the design says drawing labels on phones are at least 14 px. The table below the graph does carry the names and counts.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-23",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-23",
+      "severity": "Minor",
+      "text": "All four new page scripts are at 0% line coverage. No committed test covers the agent buttons, their pressed state, the shown sentence or the reduced-motion early return. The design's Checks section names a new test that text and drawings do not overlap at 1024, 1280 and 1440 px. The only committed one is for Work's ring; the three-browser checks the code summary counts are not in the repository, so they cannot be run again.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/r-24",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "R-24",
+      "severity": "Minor",
+      "text": "These still describe GENERAL_LOOP and general diagrams at guide, card and thumbnail sizes. The restyle removed GENERAL_LOOP and the guide and thumbnail sizes and replaced them with guide-drawing.ts and GuideDrawing.astro. Only the code summary and the requirements note record the change.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "findingRef": "construction/u8-linkedin-checklist/functional-design#1/r-01",
@@ -6726,135 +6856,135 @@
     {
       "stepKey": "construction/u6-diagrams/code-generation#1",
       "decisions": 143,
-      "findingsRaised": 328,
-      "findingsSettled": 50,
-      "reviews": 69
+      "findingsRaised": 341,
+      "findingsSettled": 62,
+      "reviews": 71
     },
     {
       "stepKey": "construction/u7-github-profile/functional-design#1",
       "decisions": 151,
-      "findingsRaised": 328,
-      "findingsSettled": 50,
-      "reviews": 71
+      "findingsRaised": 341,
+      "findingsSettled": 62,
+      "reviews": 73
     },
     {
       "stepKey": "construction/u7-github-profile/nfr-requirements#1",
       "decisions": 151,
-      "findingsRaised": 328,
-      "findingsSettled": 50,
-      "reviews": 72
+      "findingsRaised": 341,
+      "findingsSettled": 62,
+      "reviews": 74
     },
     {
       "stepKey": "construction/u7-github-profile/nfr-design#1",
       "decisions": 151,
-      "findingsRaised": 328,
-      "findingsSettled": 50,
-      "reviews": 73
+      "findingsRaised": 341,
+      "findingsSettled": 62,
+      "reviews": 75
     },
     {
       "stepKey": "construction/u7-github-profile/infrastructure-design#1",
       "decisions": 151,
-      "findingsRaised": 328,
-      "findingsSettled": 50,
-      "reviews": 74
+      "findingsRaised": 341,
+      "findingsSettled": 62,
+      "reviews": 76
     },
     {
       "stepKey": "construction/u7-github-profile/code-generation#1",
       "decisions": 151,
-      "findingsRaised": 328,
-      "findingsSettled": 50,
-      "reviews": 75
+      "findingsRaised": 341,
+      "findingsSettled": 62,
+      "reviews": 77
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/functional-design#1",
       "decisions": 159,
-      "findingsRaised": 334,
-      "findingsSettled": 50,
-      "reviews": 77
+      "findingsRaised": 347,
+      "findingsSettled": 62,
+      "reviews": 79
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/nfr-requirements#1",
       "decisions": 159,
-      "findingsRaised": 340,
-      "findingsSettled": 56,
-      "reviews": 79
+      "findingsRaised": 353,
+      "findingsSettled": 68,
+      "reviews": 81
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/nfr-design#1",
       "decisions": 159,
-      "findingsRaised": 340,
-      "findingsSettled": 56,
-      "reviews": 80
+      "findingsRaised": 353,
+      "findingsSettled": 68,
+      "reviews": 82
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/infrastructure-design#1",
       "decisions": 159,
-      "findingsRaised": 343,
-      "findingsSettled": 56,
-      "reviews": 81
+      "findingsRaised": 356,
+      "findingsSettled": 68,
+      "reviews": 83
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/code-generation#1",
       "decisions": 159,
-      "findingsRaised": 346,
-      "findingsSettled": 56,
-      "reviews": 82
+      "findingsRaised": 359,
+      "findingsSettled": 68,
+      "reviews": 84
     },
     {
       "stepKey": "construction/u9-consistency-check/functional-design#1",
       "decisions": 166,
-      "findingsRaised": 350,
-      "findingsSettled": 56,
-      "reviews": 84
+      "findingsRaised": 363,
+      "findingsSettled": 68,
+      "reviews": 86
     },
     {
       "stepKey": "construction/u9-consistency-check/nfr-requirements#1",
       "decisions": 166,
-      "findingsRaised": 359,
-      "findingsSettled": 56,
-      "reviews": 85
+      "findingsRaised": 372,
+      "findingsSettled": 68,
+      "reviews": 87
     },
     {
       "stepKey": "construction/u9-consistency-check/nfr-design#1",
       "decisions": 166,
-      "findingsRaised": 359,
-      "findingsSettled": 56,
-      "reviews": 86
+      "findingsRaised": 372,
+      "findingsSettled": 68,
+      "reviews": 88
     },
     {
       "stepKey": "construction/u9-consistency-check/infrastructure-design#1",
       "decisions": 166,
-      "findingsRaised": 359,
-      "findingsSettled": 56,
-      "reviews": 87
+      "findingsRaised": 372,
+      "findingsSettled": 68,
+      "reviews": 89
     },
     {
       "stepKey": "construction/u9-consistency-check/code-generation#1",
       "decisions": 166,
-      "findingsRaised": 364,
-      "findingsSettled": 56,
-      "reviews": 88
+      "findingsRaised": 377,
+      "findingsSettled": 68,
+      "reviews": 90
     },
     {
       "stepKey": "operation/deployment-pipeline#1",
       "decisions": 168,
-      "findingsRaised": 364,
-      "findingsSettled": 56,
-      "reviews": 88
+      "findingsRaised": 377,
+      "findingsSettled": 68,
+      "reviews": 90
     },
     {
       "stepKey": "operation/environment-provisioning#1",
       "decisions": 173,
-      "findingsRaised": 364,
-      "findingsSettled": 56,
-      "reviews": 88
+      "findingsRaised": 377,
+      "findingsSettled": 68,
+      "reviews": 90
     },
     {
       "stepKey": "operation/deployment-execution#1",
       "decisions": 178,
-      "findingsRaised": 364,
-      "findingsSettled": 56,
-      "reviews": 88
+      "findingsRaised": 377,
+      "findingsSettled": 68,
+      "reviews": 90
     }
   ],
   "loops": [
@@ -7095,7 +7225,7 @@
     },
     {
       "stepKey": "construction/u6-diagrams/code-generation#1",
-      "exit": "not-checked-again",
+      "exit": "approved",
       "approval": {
         "kind": "plan",
         "at": "2026-12-28T19:06:48Z",
@@ -8013,7 +8143,7 @@
         "kind": "review",
         "href": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-02.md"
       },
-      "at": "2026-12-21T18:24:17Z",
+      "at": null,
       "reviewHref": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-01.md"
     },
     {
@@ -8025,7 +8155,7 @@
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
-      "at": "2026-12-21T18:35:07Z",
+      "at": null,
       "reviewHref": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-02.md"
     },
     {
@@ -8037,7 +8167,7 @@
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "reworked",
       "fixSource": null,
-      "at": "2026-12-28T19:36:38Z",
+      "at": null,
       "reviewHref": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-03.md"
     },
     {
@@ -8048,9 +8178,39 @@
       "findings": 11,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "reworked",
-      "fixSource": null,
-      "at": "2026-12-28T22:09:59Z",
+      "fixSource": {
+        "kind": "review",
+        "href": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-05.md"
+      },
+      "at": null,
       "reviewHref": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+    },
+    {
+      "lapRef": "construction/u6-diagrams/code-generation#1/lap-5",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "lap": 5,
+      "verdict": "NOT-READY",
+      "findings": 17,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "fix",
+      "fixSource": {
+        "kind": "review",
+        "href": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+      },
+      "at": null,
+      "reviewHref": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-05.md"
+    },
+    {
+      "lapRef": "construction/u6-diagrams/code-generation#1/lap-6",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "lap": 6,
+      "verdict": "READY",
+      "findings": 24,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "fix",
+      "fixSource": null,
+      "at": null,
+      "reviewHref": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "lapRef": "construction/u7-github-profile/functional-design#1/lap-1",
@@ -9221,6 +9381,22 @@
       "agent": "aidlc-architecture-reviewer-agent",
       "kind": "review-pass",
       "recordHref": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-04.md"
+    },
+    {
+      "runRef": "construction/u6-diagrams/code-generation#1/reviewer-5",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-05.md"
+    },
+    {
+      "runRef": "construction/u6-diagrams/code-generation#1/reviewer-6",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
     },
     {
       "runRef": "construction/u6-diagrams/code-generation#1/developer-1",
@@ -12063,9 +12239,9 @@
   ],
   "loopTotals": {
     "loops": 51,
-    "checks": 88,
-    "checksFailed": 16,
-    "fixedCheckedAgain": 92,
+    "checks": 90,
+    "checksFailed": 17,
+    "fixedCheckedAgain": 120,
     "fixedNotCheckedAgain": 29,
     "approvedByOskari": 19,
     "resultsApproved": 11

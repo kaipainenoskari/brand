@@ -13,7 +13,7 @@ profile:
   atSmartly: Own practice and lessons.
   email: someone(at)example.test
   photo:
-    src: src/assets/photo.jpg
+    src: src/assets/photo.webp
     alt: A person, smiling
   links:
     github: https://github.com/example-person

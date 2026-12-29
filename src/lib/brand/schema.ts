@@ -15,7 +15,7 @@ export const KEBAB_CASE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const YEAR_MONTH = /^\d{4}-(?:0[1-9]|1[0-2])$/;
 /** The only stored email form: `name(at)domain` (TS-5). A plain `@` is refused. */
 export const PARENTHESIS_EMAIL = /^[^\s@()]+\(at\)[^\s@()]+\.[^\s@()]+$/;
-export const PHOTO_SRC = /^src\/assets\/[A-Za-z0-9._/-]+\.jpe?g$/;
+export const PHOTO_SRC = /^src\/assets\/[A-Za-z0-9._/-]+\.(?:jpe?g|webp)$/;
 /** An internal site path, optionally with a `#fragment` (R-09). */
 const INTERNAL_HREF = /^\/(?!\/)[A-Za-z0-9._~/-]*(?:#[A-Za-z0-9._-]+)?$/;
 
@@ -85,7 +85,7 @@ function uniqueIds(entries: readonly { id: string }[], ctx: z.RefinementCtx): vo
 export const photoSchema = z.strictObject({
   src: z
     .string()
-    .regex(PHOTO_SRC, 'must be a .jpg or .jpeg path under src/assets/')
+    .regex(PHOTO_SRC, 'must be a .jpg, .jpeg or .webp path under src/assets/')
     .refine((src) => !hasDotDotSegment(src), { message: 'must not contain a ".." segment' }),
   alt: nonEmpty,
 });
@@ -154,6 +154,7 @@ export const educationEntrySchema = z
     id: kebabId,
     degree: nonEmpty,
     institution: nonEmpty,
+    minor: nonEmpty.optional(),
     start: yearMonth,
     end: yearMonth.optional(),
   })

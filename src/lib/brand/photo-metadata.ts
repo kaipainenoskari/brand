@@ -51,7 +51,41 @@ function isStandalone(marker: number): boolean {
   return marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7);
 }
 
+/** The WebP chunks that hold only the picture. Anything else (EXIF, XMP, ICCP) is refused. */
+const WEBP_PICTURE_CHUNKS = new Set(['VP8X', 'VP8 ', 'VP8L', 'ALPH']);
+
+function webpMetadata(bytes: Uint8Array): string[] {
+  const found: string[] = [];
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let pos = 12;
+  while (pos < bytes.length) {
+    if (pos + 8 > bytes.length) {
+      found.push(`truncated: WebP chunk at byte ${pos} has no length`);
+      return found;
+    }
+    const name = String.fromCharCode(...bytes.subarray(pos, pos + 4));
+    const length = view.getUint32(pos + 4, true);
+    if (pos + 8 + length > bytes.length) {
+      found.push(
+        `overlong WebP chunk at byte ${pos}: ${length} bytes run past the end of the file`,
+      );
+      return found;
+    }
+    if (!WEBP_PICTURE_CHUNKS.has(name)) {
+      found.push(`WebP ${name.trim()} chunk at byte ${pos}`);
+    }
+    pos += 8 + length + (length % 2);
+  }
+  return found;
+}
+
 export function findPhotoMetadata(bytes: Uint8Array): string[] {
+  if (
+    startsWithAscii(bytes, 0, bytes.length, 'RIFF') &&
+    startsWithAscii(bytes, 8, bytes.length, 'WEBP')
+  ) {
+    return webpMetadata(bytes);
+  }
   if (bytes[0] !== 0xff || bytes[1] !== SOI) {
     return ['not a JPEG: the file does not start with the SOI marker FFD8'];
   }

@@ -48,7 +48,7 @@ export function educationRows(data: BrandData): DatedRow[] {
     id: entry.id,
     title: entry.degree,
     subtitle: entry.institution,
-    summary: null,
+    summary: entry.minor === undefined ? null : `Minor: ${entry.minor}`,
     dates: dateRange(entry.start, entry.end),
     start: entry.start,
     end: entry.end ?? null,
