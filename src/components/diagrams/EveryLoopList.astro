@@ -1,0 +1,66 @@
+---
+import { EVERY_LOOP_SUMMARY, FIX_NOT_RECORDED, PASS_WORDS } from '../../lib/site/copy.ts';
+import type { RingView } from '../../lib/site/views/diagrams.ts';
+import ShownCount from '../ShownCount.astro';
+
+/**
+ * Every loop as a list (u6 frontend-components "EveryLoopList"; BR3.5, R-09):
+ * one item per step with its checks, each linked to its review. It is the
+ * text version of the scene on Work, and stands on its own on the full record.
+ */
+interface Props {
+  rings: readonly RingView[];
+}
+
+const { rings } = Astro.props;
+const { separator } = PASS_WORDS;
+---
+
+<details class="every-loop">
+  <summary>{EVERY_LOOP_SUMMARY}</summary>
+  <ul>
+    {rings.map((ring) => (
+      <li>
+        <strong>{`${ring.part}: ${ring.stepName}`}</strong>
+        {ring.passes !== undefined && (
+          <>
+            {separator}
+            <ShownCount number={ring.passes} text={`${ring.passes.value} ${PASS_WORDS.passes}`} />
+          </>
+        )}
+        <ul>
+          {ring.laps.map((lap) => (
+            <li>
+              <a href={lap.reviewHref}>{`${PASS_WORDS.pass} ${lap.lap}`}</a>
+              {separator}
+              {lap.reviewer}
+              {lap.findings !== undefined && (
+                <>
+                  {separator}
+                  <ShownCount
+                    number={lap.findings}
+                    text={`${lap.findings.value} ${PASS_WORDS.findings}`}
+                  />
+                </>
+              )}
+              {separator}
+              {lap.verdict === 'READY' ? PASS_WORDS.ready : PASS_WORDS.notReady}
+              {lap.fix !== null && separator}
+              {lap.fix === 'not-recorded' && FIX_NOT_RECORDED}
+              {lap.fix !== null && lap.fix !== 'not-recorded' && (
+                <a href={lap.fix.href}>{PASS_WORDS.fix}</a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p>
+          {ring.decision.href === undefined ? (
+            ring.decision.text
+          ) : (
+            <a href={ring.decision.href}>{ring.decision.text}</a>
+          )}
+        </p>
+      </li>
+    ))}
+  </ul>
+</details>

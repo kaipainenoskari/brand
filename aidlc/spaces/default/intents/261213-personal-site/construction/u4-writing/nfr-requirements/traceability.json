@@ -1,0 +1,50 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u4-writing",
+  "upstream_ids": [
+    "NFR2",
+    "NFR6",
+    "NFR7",
+    "NFR8",
+    "NFR10",
+    "NFR11",
+    "NFR13"
+  ],
+  "coverage": [
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "NFR2.2"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "NFR6.6"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "NFR7.3, NFR7.4"
+    },
+    {
+      "id": "NFR8",
+      "status": "OK",
+      "target": "NFR8.5"
+    },
+    {
+      "id": "NFR10",
+      "status": "OK",
+      "target": "NFR10.11, NFR10.12"
+    },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "NFR11.4"
+    },
+    {
+      "id": "NFR13",
+      "status": "OK",
+      "target": "NFR13.1, NFR13.2"
+    }
+  ]
+}

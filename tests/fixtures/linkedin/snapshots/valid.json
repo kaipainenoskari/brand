@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "markedAt": "2027-01-15",
+  "fields": {
+    "about": "First paragraph, with a café – and a rocket 🚀.\n\nSecond paragraph.\n\nOwn practice and lessons.",
+    "experience/course-assistant/company": "Example University",
+    "experience/course-assistant/dates": "2022-01 – 2022-12",
+    "experience/course-assistant/description": "Helped students with their exercises.",
+    "experience/course-assistant/title": "Course assistant",
+    "experience/example-oy/company": "Example Oy",
+    "experience/example-oy/dates": "2023-01 – 2024-06",
+    "experience/example-oy/description": "Built web features.",
+    "experience/example-oy/title": "Junior Developer",
+    "experience/smartly/company": "Smartly",
+    "experience/smartly/dates": "2025-02 – present",
+    "experience/smartly/description": "Builds and reviews software with a team.",
+    "experience/smartly/title": "Software Engineer",
+    "experience/team-project/company": "Team Project 3",
+    "experience/team-project/dates": "2021-09 – 2021-12",
+    "experience/team-project/description": "Ran the team's sprints.",
+    "experience/team-project/title": "Scrum Master",
+    "featured": "https://example.test\nhttps://example.test/guides/code-review/\nhttps://example.test/guides/agent-graphs/",
+    "headline": "Software Engineer who takes ownership and builds trust."
+  }
+}

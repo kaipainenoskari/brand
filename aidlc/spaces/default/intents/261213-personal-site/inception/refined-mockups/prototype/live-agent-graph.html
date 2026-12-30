@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: the live agent graph</title>
+<style>
+  :root { --bg:#0B0D10; --text:#E8EAED; --muted:#8A9099; --line:#4a5563; --signal:#5CF2C4; --dev:#FFB86B; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 20px 48px; }
+  .proto { font: 12px ui-monospace, monospace; color: var(--muted); border:1px solid var(--line); display:inline-block; padding:2px 8px; border-radius:4px; }
+  h1 { font-size: clamp(26px, 4vw, 44px); line-height:1.1; margin: 18px 0 6px; font-weight: 700; letter-spacing:-0.02em; }
+  .sub { color: var(--muted); margin:0 0 18px; }
+  svg { width:100%; height:auto; display:block; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .edge { stroke: var(--line); stroke-width: 1; fill:none; }
+  .edge.on { stroke: rgba(92,242,196,.28); }
+  .node { fill: #12161c; stroke: #3a4350; stroke-width: 1.2; cursor: pointer; transition: fill .25s, stroke .25s; }
+  .node.lit { fill: var(--signal); stroke: var(--signal); filter: url(#glow); }
+  .node.dev.lit { fill: var(--dev); stroke: var(--dev); }
+  .node.hot { stroke:#fff; stroke-width:2.5; }
+  .orch { fill:#12161c; stroke: var(--signal); stroke-width:1.5; }
+  .ctx { fill:#12161c; stroke:#3a4350; }
+  .ctx.flash { stroke: var(--signal); }
+  .lbl { fill: var(--muted); font-size: 12px; }
+  .lbl.big { fill: var(--text); font-size: 14px; letter-spacing: .08em; }
+  .pulse { fill: #fff; filter: url(#glow); }
+  .bar { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top: 10px; }
+  .counter { font: 14px ui-monospace, monospace; color: var(--signal); min-height: 1.5em; flex: 1 1 360px; }
+  button { background:#12161c; color:var(--text); border:1px solid #3a4350; border-radius:6px; padding:6px 14px; font: 13px ui-monospace, monospace; cursor:pointer; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  input[type=range] { flex: 1 1 300px; accent-color: var(--signal); }
+  .totals { font: 13px ui-monospace, monospace; color: var(--muted); margin-top: 14px; }
+  .card { position: fixed; pointer-events: none; background:#0f1318; border:1px solid var(--signal); border-radius:8px; padding:10px 12px; font: 13px ui-monospace, monospace; max-width: 320px; opacity:0; transition: opacity .15s; }
+  .card b { color: var(--signal); font-weight: 600; }
+  details { margin-top: 22px; color: var(--muted); font-size: 14px; }
+  details li { margin: 2px 0; }
+  details a { color: var(--signal); }
+  .note { margin-top: 28px; color: var(--muted); font-size: 13px; max-width: 70ch; }
+  @media (prefers-reduced-motion: reduce) { .node { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="proto">PROTOTYPE · real runs from this build's record</span>
+  <h1>I build software with agent graphs and review loops.</h1>
+  <p class="sub">This is the real graph that built this site: one orchestrator, one node per subagent run, all working from shared saved context.</p>
+  <figure style="margin:0">
+    <svg id="g" viewBox="0 0 1200 600" aria-hidden="true">
+      <defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g id="edges"></g><g id="nodes"></g><g id="pulses"></g>
+    </svg>
+    <figcaption class="sr-only" style="position:absolute;left:-9999px">The agent graph that built this site.</figcaption>
+  </figure>
+  <div class="bar">
+    <button id="play" aria-label="Pause the replay">Pause</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Step through the build">
+    <div class="counter" id="counter">&nbsp;</div>
+  </div>
+  <div class="totals" id="totals"></div>
+  <div class="totals">Legend: <span style="color:var(--signal)">●</span> review pass · <span style="color:var(--dev)">◆</span> developer build · pulse down = the orchestrator directs a run · pulse up = the run reads the step outputs · pulse to the state file = the orchestrator records the result. Replayed in record order, not real time.</div>
+  <details><summary>Every run, as a list</summary><ol id="list"></ol></details>
+  <p class="note">Prototype notes: the reviewer runs are the review files in the record; the two developer runs are the U1 and U2 code summaries. Finding counts here are a rough count of each review's table; the real site uses the tested counting rule. The final build does the replay in CSS, so it also runs with scripts off. Hover or tap a node to see what it did.</p>
+</div>
+<div class="card" id="card"></div>
+<script>
+const runs = [{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"ideation","step":"Intent Capture","unit":null,"label":"Intent Capture · review pass 1","result":"3 findings","href":"ideation/intent-capture/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"ideation","step":"Rough Mockups","unit":null,"label":"Rough Mockups · review pass 1","result":"6 findings","href":"ideation/rough-mockups/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"ideation","step":"Rough Mockups","unit":null,"label":"Rough Mockups · review pass 2","result":"7 findings","href":"ideation/rough-mockups/reviews/review-02.md"},{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"inception","step":"Requirements Analysis","unit":null,"label":"Requirements Analysis · review pass 1","result":"7 findings","href":"inception/requirements-analysis/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"inception","step":"Requirements Analysis","unit":null,"label":"Requirements Analysis · review pass 2","result":"9 findings","href":"inception/requirements-analysis/reviews/review-02.md"},{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"inception","step":"Requirements Analysis","unit":null,"label":"Requirements Analysis · review pass 3","result":"7 findings","href":"inception/requirements-analysis/reviews/review-03.md"},{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"inception","step":"Refined Mockups","unit":null,"label":"Refined Mockups · review pass 1","result":"7 findings","href":"inception/refined-mockups/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"inception","step":"Refined Mockups","unit":null,"label":"Refined Mockups · review pass 2","result":"9 findings","href":"inception/refined-mockups/reviews/review-02.md"},{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"inception","step":"Refined Mockups","unit":null,"label":"Refined Mockups · review pass 3","result":"14 findings","href":"inception/refined-mockups/reviews/review-03.md"},{"role":"reviewer","agent":"aidlc-product-lead-agent","phase":"inception","step":"Refined Mockups","unit":null,"label":"Refined Mockups · review pass 4","result":"10 findings","href":"inception/refined-mockups/reviews/review-04.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"inception","step":"Domain Design","unit":null,"label":"Domain Design · review pass 1","result":"5 findings","href":"inception/domain-design/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"inception","step":"Domain Design","unit":null,"label":"Domain Design · review pass 2","result":"6 findings","href":"inception/domain-design/reviews/review-02.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"inception","step":"Units Generation","unit":null,"label":"Units Generation · review pass 1","result":"5 findings","href":"inception/units-generation/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"inception","step":"Units Generation","unit":null,"label":"Units Generation · review pass 2","result":"7 findings","href":"inception/units-generation/reviews/review-02.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"Functional Design","unit":"u1-skeleton","label":"U1 · Functional Design · review pass 1","result":"8 findings","href":"construction/u1-skeleton/functional-design/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"NFR Requirements","unit":"u1-skeleton","label":"U1 · NFR Requirements · review pass 1","result":"10 findings","href":"construction/u1-skeleton/nfr-requirements/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"NFR Design","unit":"u1-skeleton","label":"U1 · NFR Design · review pass 1","result":"8 findings","href":"construction/u1-skeleton/nfr-design/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"Infrastructure Design","unit":"u1-skeleton","label":"U1 · Infrastructure Design · review pass 1","result":"8 findings","href":"construction/u1-skeleton/infrastructure-design/reviews/review-01.md"},{"role":"developer","agent":"aidlc-developer-agent","phase":"construction","step":"Code Generation","unit":"u1-skeleton","label":"U1 · Code Generation · build","result":"code built from the approved plan","href":"construction/u1-skeleton/code-generation/code-summary.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"Code Generation","unit":"u1-skeleton","label":"U1 · Code Generation · review pass 1","result":"4 findings","href":"construction/u1-skeleton/code-generation/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"Functional Design","unit":"u2-brand-data","label":"U2 · Functional Design · review pass 1","result":"6 findings","href":"construction/u2-brand-data/functional-design/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"NFR Requirements","unit":"u2-brand-data","label":"U2 · NFR Requirements · review pass 1","result":"7 findings","href":"construction/u2-brand-data/nfr-requirements/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"NFR Design","unit":"u2-brand-data","label":"U2 · NFR Design · review pass 1","result":"9 findings","href":"construction/u2-brand-data/nfr-design/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"Infrastructure Design","unit":"u2-brand-data","label":"U2 · Infrastructure Design · review pass 1","result":"4 findings","href":"construction/u2-brand-data/infrastructure-design/reviews/review-01.md"},{"role":"developer","agent":"aidlc-developer-agent","phase":"construction","step":"Code Generation","unit":"u2-brand-data","label":"U2 · Code Generation · build","result":"code built from the approved plan","href":"construction/u2-brand-data/code-generation/code-summary.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"Code Generation","unit":"u2-brand-data","label":"U2 · Code Generation · review pass 1","result":"5 findings","href":"construction/u2-brand-data/code-generation/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"Functional Design","unit":"u3-receipts","label":"U3 · Functional Design · review pass 1","result":"11 findings","href":"construction/u3-receipts/functional-design/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"NFR Requirements","unit":"u3-receipts","label":"U3 · NFR Requirements · review pass 1","result":"9 findings","href":"construction/u3-receipts/nfr-requirements/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"NFR Design","unit":"u3-receipts","label":"U3 · NFR Design · review pass 1","result":"9 findings","href":"construction/u3-receipts/nfr-design/reviews/review-01.md"},{"role":"reviewer","agent":"aidlc-architecture-reviewer-agent","phase":"construction","step":"Infrastructure Design","unit":"u3-receipts","label":"U3 · Infrastructure Design · review pass 1","result":"5 findings","href":"construction/u3-receipts/infrastructure-design/reviews/review-01.md"}];
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('g'), E = document.getElementById('edges'), N = document.getElementById('nodes'), P = document.getElementById('pulses');
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); (p||svg).appendChild(e); return e; };
+const O = { x: 600, y: 70 };
+const ctxNames = ['state file', 'step diaries', 'rules', 'step outputs'];
+const ctx = ctxNames.map((n, i) => ({ n, x: 210 + i * 260, y: 520 }));
+// layout: one band, grouped by phase / unit, wrapping to two rows
+const groups = []; let last = null;
+runs.forEach((r, i) => { const k = r.unit || r.phase; if (k !== last) { groups.push({ k, items: [] }); last = k; } groups[groups.length - 1].items.push(i); });
+const gap = 26, slots = runs.length + (groups.length - 1) * 1.2, w = 1100, step = w / slots;
+let x = 50 + step / 2; const pos = [];
+groups.forEach((g, gi) => {
+  const x0 = x;
+  g.items.forEach((i, j) => { pos[i] = { x, y: 290 + (j % 2 ? 28 : 0) }; x += step; });
+  const name = g.k.startsWith('u') ? g.k.split('-')[0].toUpperCase() + ' ' + g.k.split('-').slice(1).join(' ') : g.k.toUpperCase();
+  el('text', { x: (x0 + x - step) / 2, y: 370, 'text-anchor': 'middle', class: 'lbl mono' }, N).textContent = name;
+  x += step * 1.2;
+});
+// edges
+const dEdge = [], cEdge = [];
+runs.forEach((r, i) => {
+  const p = pos[i];
+  dEdge[i] = el('path', { d: `M${O.x},${O.y + 22} C${O.x},${(O.y + p.y) / 2} ${p.x},${(O.y + p.y) / 2 - 20} ${p.x},${p.y - 9}`, class: 'edge' }, E);
+  const c = ctx[3];
+  cEdge[i] = el('path', { d: `M${c.x},${c.y - 16} C${c.x},${(c.y + p.y) / 2 + 30} ${p.x},${(c.y + p.y) / 2 + 30} ${p.x},${p.y + 9}`, class: 'edge' }, E);
+});
+const wEdge = ctx.map((c) => el('path', { d: `M${O.x},${O.y + 22} C${O.x - 560 * Math.sign(O.x - c.x || 1) * 0},${O.y + 260} ${c.x < O.x ? 20 : 1180},${c.y - 140} ${c.x},${c.y - 16}`, class: 'edge' }, E));
+// nodes
+el('rect', { x: O.x - 110, y: O.y - 22, width: 220, height: 44, rx: 22, class: 'orch' }, N);
+el('text', { x: O.x, y: O.y + 5, 'text-anchor': 'middle', class: 'lbl big mono' }, N).textContent = 'ORCHESTRATOR';
+el('text', { x: O.x, y: O.y - 32, 'text-anchor': 'middle', class: 'lbl mono' }, N).textContent = 'this session · directs every step';
+const ctxEls = ctx.map((c) => { const r = el('rect', { x: c.x - 95, y: c.y - 16, width: 190, height: 32, rx: 6, class: 'ctx' }, N); el('text', { x: c.x, y: c.y + 5, 'text-anchor': 'middle', class: 'lbl mono' }, N).textContent = c.n; return r; });
+el('text', { x: 600, y: 572, 'text-anchor': 'middle', class: 'lbl mono' }, N).textContent = 'SHARED SAVED CONTEXT';
+const nodeEls = runs.map((r, i) => {
+  const p = pos[i];
+  const e = r.role === 'developer'
+    ? el('rect', { x: p.x - 9, y: p.y - 9, width: 18, height: 18, transform: `rotate(45 ${p.x} ${p.y})`, class: 'node dev' }, N)
+    : el('circle', { cx: p.x, cy: p.y, r: 8, class: 'node' }, N);
+  e.addEventListener('mouseenter', (ev) => show(i, ev)); e.addEventListener('mousemove', move); e.addEventListener('mouseleave', hide);
+  e.addEventListener('click', (ev) => show(i, ev));
+  return e;
+});
+// list + totals
+const list = document.getElementById('list');
+runs.forEach((r) => { const li = document.createElement('li'); li.textContent = `${r.label} · ${r.agent.replace('aidlc-', '').replace('-agent', '')} · ${r.result} `; const a = document.createElement('a'); a.textContent = '(record)'; a.href = '../../../' + r.href; li.appendChild(a); list.appendChild(li); });
+const nRev = runs.filter((r) => r.role === 'reviewer').length, nDev = runs.length - nRev;
+const nF = runs.reduce((s, r) => s + (parseInt(r.result) || 0), 0);
+document.getElementById('totals').textContent = `${runs.length} subagent runs · ${nRev} review passes · ${nDev} developer builds · ~${nF} findings raised`;
+// card
+const card = document.getElementById('card');
+function show(i, ev) { const r = runs[i]; card.innerHTML = `<b>${r.label}</b><br>${r.agent.replace('aidlc-', '').replace('-agent', '')} · ${r.result}<br><span style="color:#8A9099">${r.href}</span>`; card.style.opacity = 1; move(ev); dEdge[i].classList.add('on'); cEdge[i].classList.add('on'); nodeEls[i].classList.add('hot'); card.dataset.i = i; }
+function move(ev) { card.style.left = Math.min(ev.clientX + 14, innerWidth - 340) + 'px'; card.style.top = ev.clientY + 14 + 'px'; }
+function hide() { card.style.opacity = 0; const i = card.dataset.i; if (i !== undefined && !(t >= start(i))) { dEdge[i].classList.remove('on'); cEdge[i].classList.remove('on'); } if (i !== undefined) nodeEls[i].classList.remove('hot'); }
+// timeline
+const STEP = Math.max(1.2, 20 / runs.length), T = runs.length * STEP, HOLD = 3, IDLE = 1;
+const start = (i) => IDLE + i * STEP;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t = reduce ? IDLE + T : 0, playing = !reduce, lastTs = null;
+const pulse1 = el('circle', { r: 4, class: 'pulse', opacity: 0 }, P), pulse2 = el('circle', { r: 4, class: 'pulse', opacity: 0 }, P), pulse3 = el('circle', { r: 3, class: 'pulse', opacity: 0 }, P);
+const at = (path, f) => path.getPointAtLength(path.getTotalLength() * f);
+function render() {
+  const counter = document.getElementById('counter');
+  let cur = -1;
+  runs.forEach((r, i) => { const on = t >= start(i) + STEP * 0.45; nodeEls[i].classList.toggle('lit', on); dEdge[i].classList.toggle('on', on); cEdge[i].classList.toggle('on', on); if (t >= start(i)) cur = i; });
+  [pulse1, pulse2, pulse3].forEach((p) => p.setAttribute('opacity', 0));
+  ctxEls.forEach((c) => c.classList.remove('flash'));
+  if (cur >= 0 && t < IDLE + T) {
+    const f = (t - start(cur)) / STEP;
+    if (f < 0.45) { const q = at(dEdge[cur], f / 0.45); pulse1.setAttribute('cx', q.x); pulse1.setAttribute('cy', q.y); pulse1.setAttribute('opacity', 1); }
+    else if (f < 0.8) { const q = at(cEdge[cur], 1 - (f - 0.45) / 0.35); pulse2.setAttribute('cx', q.x); pulse2.setAttribute('cy', q.y); pulse2.setAttribute('opacity', 1); ctxEls[3].classList.add('flash'); }
+    else { const q = at(wEdge[0], (f - 0.8) / 0.2); pulse3.setAttribute('cx', q.x); pulse3.setAttribute('cy', q.y); pulse3.setAttribute('opacity', 1); ctxEls[0].classList.add('flash'); }
+    const r = runs[cur];
+    counter.textContent = `> ${r.phase.toUpperCase()} · ${r.label} · ${r.result}`;
+  } else if (cur >= 0) counter.textContent = `> ${runs.length} runs replayed · the net that built this site`;
+  else counter.textContent = '> starting replay';
+  document.getElementById('scrub').value = Math.round((t / (IDLE + T)) * 1000);
+}
+function tick(ts) {
+  if (lastTs !== null && playing) { t += (ts - lastTs) / 1000; if (t > IDLE + T + HOLD) t = 0; }
+  lastTs = ts; render(); requestAnimationFrame(tick);
+}
+const btn = document.getElementById('play');
+btn.onclick = () => { playing = !playing; btn.textContent = playing ? 'Pause' : 'Play'; btn.setAttribute('aria-label', playing ? 'Pause the replay' : 'Play the replay'); };
+if (!playing) { btn.textContent = 'Play'; }
+document.getElementById('scrub').oninput = (e) => { t = (e.target.value / 1000) * (IDLE + T); playing = false; btn.textContent = 'Play'; };
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

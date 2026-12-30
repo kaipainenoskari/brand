@@ -1,0 +1,30 @@
+---
+import type { Source } from '../lib/writing/types.ts';
+
+/** A piece's sources; a source with no href is plain text. */
+interface Props {
+  sources: readonly Source[];
+}
+
+const { sources } = Astro.props;
+---
+
+{sources.length > 0 && (
+  <section class="sources">
+    <h2>Sources and credits</h2>
+    <ul>
+      {sources.map((source) => (
+        <li>
+          {source.href === undefined ? (
+            <span>{source.label}</span>
+          ) : (
+            <a class="url" href={source.href} data-testid="source-link">
+              {source.label}
+            </a>
+          )}
+          {source.note !== undefined && <span class="muted"> {source.note}</span>}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

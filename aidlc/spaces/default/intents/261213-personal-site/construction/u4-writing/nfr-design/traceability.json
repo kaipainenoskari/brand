@@ -1,0 +1,104 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-writing",
+  "upstream_ids": [
+    "NFR5.1",
+    "NFR5.10",
+    "NFR10.1",
+    "NFR10.9",
+    "NFR6.6",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR8.5",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR2.2",
+    "NFR10.12",
+    "NFR10.11",
+    "NFR11.4",
+    "NFR10.10",
+    "NFR11.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR5.1",
+      "status": "N/A",
+      "target": "skeleton requirement, unchanged by this Unit"
+    },
+    {
+      "id": "NFR5.10",
+      "status": "OK",
+      "target": "security-design.md#review-fixes-iteration-1-ready-2-major-5-minor"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "N/A",
+      "target": "skeleton requirement, unchanged by this Unit"
+    },
+    {
+      "id": "NFR10.9",
+      "status": "N/A",
+      "target": "skeleton requirement, unchanged by this Unit"
+    },
+    {
+      "id": "NFR6.6",
+      "status": "OK",
+      "target": "security-design.md#patterns"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "security-design.md#patterns"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "security-design.md#review-fixes-iteration-1-ready-2-major-5-minor"
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "security-design.md#review-fixes-iteration-1-ready-2-major-5-minor"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "security-design.md#patterns"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "OK",
+      "target": "security-design.md#patterns"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "security-design.md#patterns"
+    },
+    {
+      "id": "NFR10.12",
+      "status": "OK",
+      "target": "security-design.md#patterns"
+    },
+    {
+      "id": "NFR10.11",
+      "status": "OK",
+      "target": "security-design.md#patterns"
+    },
+    {
+      "id": "NFR11.4",
+      "status": "OK",
+      "target": "security-design.md#patterns"
+    },
+    {
+      "id": "NFR10.10",
+      "status": "N/A",
+      "target": "U3 ID, mentioned only as renumbered (now NFR10.12)"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "N/A",
+      "target": "U3 ID, mentioned only as renumbered (now NFR11.4)"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+profile:
+  name: !custom Test Person
+  identityLine: Builds things that work.
+claims:
+  - id: ownership
+    label: Ownership
+    receiptKeys: [stages-done]

@@ -1,0 +1,74 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u4-writing",
+  "upstream_ids": [
+    "NFR2.2",
+    "NFR6.6",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR8.5",
+    "NFR10.11",
+    "NFR10.12",
+    "NFR11.4",
+    "NFR13.1",
+    "NFR13.2",
+    "NFR5.10"
+  ],
+  "coverage": [
+    {
+      "id": "NFR2.2",
+      "status": "N/A",
+      "target": "no pipeline or hosting effect; enforced inside the build by the writing loader or by Oskari review"
+    },
+    {
+      "id": "NFR6.6",
+      "status": "N/A",
+      "target": "no pipeline or hosting effect; enforced inside the build by the writing loader or by Oskari review"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "N/A",
+      "target": "no pipeline or hosting effect; enforced inside the build by the writing loader or by Oskari review"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "N/A",
+      "target": "no pipeline or hosting effect; enforced inside the build by the writing loader or by Oskari review"
+    },
+    {
+      "id": "NFR8.5",
+      "status": "N/A",
+      "target": "no pipeline or hosting effect; enforced inside the build by the writing loader or by Oskari review"
+    },
+    {
+      "id": "NFR10.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md (same check in CI and Vercel)"
+    },
+    {
+      "id": "NFR10.12",
+      "status": "OK",
+      "target": "cicd-pipeline.md (writing:check step)"
+    },
+    {
+      "id": "NFR11.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md (rollback)"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "N/A",
+      "target": "no pipeline or hosting effect; enforced inside the build by the writing loader or by Oskari review"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "N/A",
+      "target": "no pipeline or hosting effect; enforced inside the build by the writing loader or by Oskari review"
+    },
+    {
+      "id": "NFR5.10",
+      "status": "OK",
+      "target": "cicd-pipeline.md (lint)"
+    }
+  ]
+}

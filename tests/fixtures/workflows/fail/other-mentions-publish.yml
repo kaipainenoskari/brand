@@ -1,0 +1,12 @@
+# Fails: a workflow other than profile.yml runs the publish command.
+name: check
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: bun run profile:publish

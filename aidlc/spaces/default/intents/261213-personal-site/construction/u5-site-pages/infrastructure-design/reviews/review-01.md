@@ -1,0 +1,28 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Date:** 2026-12-18
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261213-personal-site/construction/u5-site-pages/infrastructure-design/infrastructure-specification.md > Changes by file > `astro.config.ts` table, row `markdown.rehypePlugins` | The design sets `markdown.rehypePlugins: [rehypeCodeRegion]`. In the installed Astro 7.5.2 the default Markdown processor is Sätteri, not unified. `node_modules/astro/dist/core/config/validate.js` (`coerceLegacyMarkdownPlugins`) throws at config load when `markdown.rehypePlugins` is non-empty and `@astrojs/markdown-remark` is not installed. That package is not in `package.json` or `bun.lock`. If it were installed while the processor stayed Sätteri, Astro only warns that the plugins are ignored. Either way the code-block region plugin (A20) never runs, or the build fails. `markdown.syntaxHighlight: false` is fine on Sätteri. | Pick the plugin route explicitly and record it. Either (a) write the plugin as a Sätteri hast plugin and set `markdown.processor: satteri({ hastPlugins: [...] })`, or (b) add `@astrojs/markdown-remark` as an exact-pinned dependency and use `unified({ rehypePlugins: [...] })` as the processor. Update the `astro.config.ts` row, the `package.json` row and `logical-components.md` (`rehype-code-region.ts`, line 124) to match. Add a test that builds a fixture page with a fenced block and asserts `tabindex="0"`, `role="region"` and no `style` attribute. | New |
+| R-02 | Minor | aidlc/spaces/default/intents/261213-personal-site/construction/u5-site-pages/infrastructure-design/infrastructure-specification.md > Changes by file > `vercel.json` (new `/_astro/(.*)` block) | The cache block is correct in form. It sets only `Cache-Control`, the existing `/(.*)` block does not, so no header conflicts and order does not matter. The safety argument assumes every file in `/_astro/` is hashed, but nothing checks that. Vercel may also apply the header to a 404 for a missing `/_astro/` address. A browser could then cache that 404 for a year, and a later rollback would not fix it for that browser. | Add a `verify:built` check that every file under `dist/_astro/` has a hash in its name. At the preview, run `curl -I` on a non-existent `/_astro/x.css` and record whether the immutable header shows. If it does, accept the risk in the spec or narrow the source pattern. | New |
+| R-03 | Minor | aidlc/spaces/default/intents/261213-personal-site/construction/u5-site-pages/infrastructure-design/infrastructure-specification.md > Changes by file > `package.json` | `@fontsource-variable/source-sans-3` goes in `dependencies`, but only the byte-compare test reads it, because the built site uses the committed copy. The `5.3.2` pin is unverified: the package is not in `node_modules` or `bun.lock`. Committing the copy with its licence plus a byte-compare test is sensible, and better than a deep import that the package's `exports` map may block. | Move the package to `devDependencies`. Have Code Generation confirm the version exists and record the real pin. | New |
+| R-04 | Minor | aidlc/spaces/default/intents/261213-personal-site/construction/u5-site-pages/infrastructure-design/cicd-pipeline.md > Run time against the 3-minute limit, row "Fixture-build test" | `vitest.config.ts` sets no `testTimeout`, so Vitest's 5 s default would fail a 5 to 15 s child-process `astro build`. The spec does not say where the fixture site lives. If it sits in `tests/fixtures/`, `tsconfig.json` includes `tests` (with the strictest preset) and `eslint.config.ts` does not ignore `tests/fixtures`, so its `.astro` files would be type-checked and linted. `tests/.tmp/` is already ignored by git, eslint, tsc and prettier, so output there cannot clobber the real `dist/` or `.astro/`. Reading `config.root` is correct. | State a per-test timeout of at least 60 s for the fixture build. State the fixture root and add it to the tsconfig `exclude` and the eslint `ignores`. Pass the fixture `root`, `outDir` and `cacheDir` explicitly. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| Read of `node_modules/astro/dist/core/config/validate.js` and `schemas/base.js` (Astro 7.5.2) | `markdown.rehypePlugins` requires `@astrojs/markdown-remark`, which is not installed | Confirms the Major finding |
+| Read of `vercel.json`, `.github/workflows/check.yml`, `.gitignore`, `.prettierignore`, `package.json` | Header blocks do not overlap on keys. Actions and Vercel both run `bun install --frozen-lockfile` then `bun run check`. `tests/.tmp/` is ignored everywhere | Parity holds. Rollback matches team.md: Vercel first, then revert the commit. `dist/404.html` is served by Vercel for static output, and the CSP block applies to it. Estimated CI time of about 1.5 to 2.5 min is plausible against the 3 min target, with the 10 min timeout as backstop |
+| Whole-project run (`bun run check`) | Not run: read-only review, and the U5 code does not exist yet | Findings are from reading the spec against the real config files and the installed Astro source |
+
+### Summary
+
+The deployment and CI/CD design is sound and matches the existing pipeline: no new steps, Actions/Vercel parity, a safe cache block, and a rollback that matches team.md. The one real defect is the Markdown plugin route. It would throw or silently do nothing on Astro 7.5.2, so the code-block accessibility feature depends on fixing it. The verdict is READY with 1 Major and 3 Minor findings.

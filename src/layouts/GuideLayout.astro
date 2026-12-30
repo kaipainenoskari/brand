@@ -1,0 +1,51 @@
+---
+import BackLink from '../components/BackLink.astro';
+import DiagramSlot from '../components/DiagramSlot.astro';
+import InThisBuildBlock from '../components/InThisBuildBlock.astro';
+import SourcesList from '../components/SourcesList.astro';
+import type { AgentsView, WorkedStepView } from '../lib/site/types.ts';
+import { anchorVariant } from '../lib/site/views/home.ts';
+import type { Guide } from '../lib/writing/types.ts';
+import '../styles/reading.css';
+import BaseLayout from './BaseLayout.astro';
+
+/**
+ * A guide page (frontend-components "GuideLayout (amended)"; reading pages
+ * design): the title beside the guide's drawing, then one reading column with
+ * the rendered body, the generated block and the sources.
+ */
+interface Props {
+  guide: Guide;
+  title: string;
+  worked: WorkedStepView | null;
+  agents: Pick<AgentsView, 'agents' | 'context'> | null;
+}
+
+const { guide, title, worked, agents } = Astro.props;
+const variant = anchorVariant(guide.workAnchor);
+---
+
+<BaseLayout title={title} description={guide.gist} current="guides" noindex={guide.draft}>
+  <article class="piece">
+    <div class="open">
+      <div class="head">
+        <BackLink />
+        <h1 class="title">{guide.title}</h1>
+        <p class="meta">
+          <time datetime={guide.date}>{guide.date}</time>
+        </p>
+      </div>
+      <DiagramSlot name="guide-general" variant={variant} />
+    </div>
+    <div class="read">
+      <slot />
+      {worked !== null ? (
+        <InThisBuildBlock variant="loop" worked={worked} />
+      ) : (
+        agents !== null && <InThisBuildBlock variant="agent-graph" agents={agents} />
+      )}
+      <SourcesList sources={guide.sources ?? []} />
+      <BackLink />
+    </div>
+  </article>
+</BaseLayout>

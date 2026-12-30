@@ -1,0 +1,20 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u8-linkedin-checklist",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6", "NFR7", "NFR8", "NFR9", "NFR10", "NFR11", "NFR12", "NFR13"],
+  "coverage": [
+    { "id": "NFR1", "status": "N/A", "target": "u5-site-pages: U8 adds no page; the checklist is a Markdown file for Oskari, not a site page" },
+    { "id": "NFR2", "status": "N/A", "target": "u5-site-pages: U8 adds no page" },
+    { "id": "NFR3", "status": "N/A", "target": "u5-site-pages, u6-diagrams: the checklist has no motion" },
+    { "id": "NFR4", "status": "N/A", "target": "u5-site-pages: U8 adds no page; LinkedIn lays out its own profile" },
+    { "id": "NFR5", "status": "OK", "target": "NFR5.25, NFR5.26, NFR5.27" },
+    { "id": "NFR6", "status": "OK", "target": "NFR6.15, NFR6.16, NFR6.17" },
+    { "id": "NFR7", "status": "OK", "target": "NFR7.7" },
+    { "id": "NFR8", "status": "OK", "target": "NFR8.8" },
+    { "id": "NFR9", "status": "OK", "target": "NFR9.2" },
+    { "id": "NFR10", "status": "OK", "target": "NFR10.24, NFR10.25, NFR10.26, NFR10.27, NFR10.28, NFR10.29, NFR10.30, NFR10.31, NFR10.32" },
+    { "id": "NFR11", "status": "OK", "target": "NFR11.11, NFR11.12, NFR11.13, NFR11.14, NFR11.15, NFR11.16, NFR11.17, NFR11.18" },
+    { "id": "NFR12", "status": "N/A", "target": "u5-site-pages: the look of the site is checked in Refined Mockups; the checklist has no styling" },
+    { "id": "NFR13", "status": "OK", "target": "NFR13.5" }
+  ]
+}

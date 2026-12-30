@@ -1,0 +1,57 @@
+---
+import { LOOP_TABLE_CAPTION } from '../lib/site/copy.ts';
+import type { LoopRow } from '../lib/site/types.ts';
+import Approval from './Approval.astro';
+import ShownCount from './ShownCount.astro';
+
+/** One row per step in timeline order; the column says "findings", never "raised" (decision 9). */
+interface Props {
+  rows: readonly LoopRow[];
+}
+
+const { rows } = Astro.props;
+const columns = ['decisions', 'reviews', 'findings', 'settled'] as const;
+---
+
+{rows.length > 0 && (
+  <div class="table-wrap" role="region" tabindex="0" aria-label={LOOP_TABLE_CAPTION}>
+    <table>
+      <caption>{LOOP_TABLE_CAPTION}</caption>
+      <thead>
+        <tr>
+          <th scope="col">step</th>
+          {columns.map((column) => (
+            <th scope="col" class="num">
+              {column}
+            </th>
+          ))}
+          <th scope="col">approval</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <th scope="row" class="step-name">
+              {row.stepName}
+            </th>
+            {columns.map((column) => {
+              const number = row[column];
+              return (
+                <td class="num">
+                  {number === undefined ? (
+                    ''
+                  ) : (
+                    <ShownCount number={number} text={String(number.value)} />
+                  )}
+                </td>
+              );
+            })}
+            <td>
+              <Approval approval={row.approval} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}

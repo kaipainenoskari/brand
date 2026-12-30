@@ -1,0 +1,57 @@
+---
+import { layoutLoopChart } from '../../lib/diagrams/layout-loop-chart.ts';
+import { CHART_FIGCAPTION, CHART_KEY, labelCut } from '../../lib/site/copy.ts';
+import { getSiteData } from '../../lib/site/data.ts';
+import type { RunningTotalRow } from '../../lib/site/types.ts';
+import { loopChartModel, phaseBands } from '../../lib/site/views/diagrams.ts';
+import '../../styles/diagrams.css';
+import SvgParts from './SvgParts.astro';
+
+/**
+ * The loop chart (u6 frontend-components "LoopChart"; FR4.4, BR3.3): the
+ * three running series with their end labels and the phase bands; `compact`
+ * marks the worked step. U5's running-totals table is its text version.
+ */
+interface Props {
+  size: 'full' | 'compact';
+  running: readonly RunningTotalRow[];
+  row?: { stepKey: string } | undefined;
+  slotName: string;
+  page: string;
+}
+
+const { size, running, row, slotName, page } = Astro.props;
+const data = await getSiteData();
+const bands = phaseBands(
+  data,
+  running.map((point) => point.stepKey),
+);
+const model = loopChartModel(running, bands, row);
+const wide = layoutLoopChart(model, size, 'wide');
+const phone = layoutLoopChart(model, size, 'phone');
+wide.cuts.forEach((label) => console.warn(labelCut(page, label)));
+const box = (layout: { viewBox: readonly [number, number] }) => {
+  const [width, height] = layout.viewBox;
+  return { viewBox: `0 0 ${width} ${height}`, width, height };
+};
+---
+
+<figure class="dg" data-slot={slotName}>
+  <svg class="w" aria-hidden="true" {...box(wide)}>
+    <SvgParts parts={wide.parts} wide />
+  </svg>
+  <svg class="ph" aria-hidden="true" {...box(phone)}>
+    <SvgParts parts={phone.parts} />
+  </svg>
+  <figcaption>
+    {CHART_FIGCAPTION}
+    <span class="key">
+      {CHART_KEY.map(([kind, label]) => (
+        <span class={kind}>
+          <i></i>
+          {label}
+        </span>
+      ))}
+    </span>
+  </figcaption>
+</figure>

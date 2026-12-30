@@ -1,0 +1,16 @@
+---
+import type { ContactView } from '../lib/site/types.ts';
+import ContactLine from './ContactLine.astro';
+
+interface Props {
+  name: string;
+  contact: ContactView;
+}
+
+const { name, contact } = Astro.props;
+---
+
+<footer class="site-footer">
+  <p>{name}</p>
+  <ContactLine contact={contact} />
+</footer>

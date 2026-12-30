@@ -1,0 +1,1530 @@
+{
+  "formatVersion": 2,
+  "countingRuleVersion": 3,
+  "recordsDigest": "1add5db1f1a6bbb022e4523181ac173c74bec67cb20a56a847bc361ee18b0061",
+  "receipts": [
+    {
+      "key": "stages-done",
+      "count": 5,
+      "unit": "stages",
+      "sourcePath": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "key": "decisions",
+      "count": 7,
+      "unit": "decisions",
+      "sourcePath": "tests/fixtures/record"
+    },
+    {
+      "key": "review-findings",
+      "count": 12,
+      "unit": "findings",
+      "sourcePath": "tests/fixtures/record"
+    },
+    {
+      "key": "findings-settled",
+      "count": 5,
+      "unit": "settled",
+      "sourcePath": "tests/fixtures/record"
+    },
+    {
+      "key": "reviews",
+      "count": 15,
+      "unit": "reviews",
+      "sourcePath": "tests/fixtures/record"
+    }
+  ],
+  "timeline": [
+    {
+      "stepKey": "ideation/intent-capture#1",
+      "phase": "ideation",
+      "stage": "intent-capture",
+      "stageName": "Intent Capture",
+      "unit": null,
+      "attempt": 1,
+      "order": 0,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [
+        {
+          "question": "What is the goal",
+          "letters": [
+            "A"
+          ],
+          "choice": "Ship a site (recommended)",
+          "recommended": true,
+          "note": null,
+          "questionsPath": "tests/fixtures/record/ideation/intent-capture/intent-capture-questions.md"
+        },
+        {
+          "question": "Which channels",
+          "letters": [
+            "A",
+            "B",
+            "D"
+          ],
+          "choice": "GitHub; LinkedIn; Email",
+          "recommended": true,
+          "note": "Oskari said \"let's continue\" without picking, so the default was taken",
+          "questionsPath": "tests/fixtures/record/ideation/intent-capture/intent-capture-questions.md"
+        },
+        {
+          "question": "Contact address",
+          "letters": [
+            "X"
+          ],
+          "choice": "Write to someone(at)example.org instead",
+          "recommended": false,
+          "note": null,
+          "questionsPath": "tests/fixtures/record/ideation/intent-capture/intent-capture-questions.md"
+        },
+        {
+          "question": "A free-text question",
+          "letters": [],
+          "choice": "We keep it small.",
+          "recommended": false,
+          "note": null,
+          "questionsPath": "tests/fixtures/record/ideation/intent-capture/intent-capture-questions.md"
+        }
+      ],
+      "findingRefs": [
+        "ideation/intent-capture#1/1",
+        "ideation/intent-capture#1/2",
+        "ideation/intent-capture#1/3",
+        "ideation/intent-capture#1/4"
+      ],
+      "recordPath": "tests/fixtures/record/ideation/intent-capture"
+    },
+    {
+      "stepKey": "ideation/rough-mockups#1",
+      "phase": "ideation",
+      "stage": "rough-mockups",
+      "stageName": "Rough Mockups",
+      "unit": null,
+      "attempt": 1,
+      "order": 1,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [],
+      "findingRefs": [
+        "ideation/rough-mockups#1/f-1"
+      ],
+      "recordPath": "tests/fixtures/record/ideation/rough-mockups"
+    },
+    {
+      "stepKey": "inception/refined-mockups#1",
+      "phase": "inception",
+      "stage": "refined-mockups",
+      "stageName": "Refined Mockups",
+      "unit": null,
+      "attempt": 1,
+      "order": 2,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [],
+      "findingRefs": [
+        "inception/refined-mockups#1/n-1",
+        "inception/refined-mockups#1/n-2"
+      ],
+      "recordPath": "tests/fixtures/record/inception/refined-mockups"
+    },
+    {
+      "stepKey": "inception/domain-design#1",
+      "phase": "inception",
+      "stage": "domain-design",
+      "stageName": "Domain Design",
+      "unit": null,
+      "attempt": 1,
+      "order": 3,
+      "done": false,
+      "waiting": true,
+      "reopened": false,
+      "decisions": [
+        {
+          "question": "Which entities are kept",
+          "letters": [
+            "A",
+            "B",
+            "C"
+          ],
+          "choice": "Steps; Laps; Agents",
+          "recommended": false,
+          "note": "all three",
+          "questionsPath": "tests/fixtures/record/inception/domain-design/domain-design-questions.md"
+        }
+      ],
+      "findingRefs": [],
+      "recordPath": "tests/fixtures/record/inception/domain-design"
+    },
+    {
+      "stepKey": "inception/units-generation#1",
+      "phase": "inception",
+      "stage": "units-generation",
+      "stageName": "Units Generation",
+      "unit": null,
+      "attempt": 1,
+      "order": 4,
+      "done": false,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [
+        {
+          "question": "Which split",
+          "letters": [
+            "B"
+          ],
+          "choice": "Two units",
+          "recommended": false,
+          "note": null,
+          "questionsPath": "tests/fixtures/record/inception/units-generation/units-generation-questions.md"
+        }
+      ],
+      "findingRefs": [],
+      "recordPath": "tests/fixtures/record/inception/units-generation"
+    },
+    {
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "phase": "construction",
+      "stage": "functional-design",
+      "stageName": "Functional Design",
+      "unit": "u1-demo",
+      "attempt": 1,
+      "order": 5,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [],
+      "findingRefs": [
+        "construction/u1-demo/functional-design#1/r-01"
+      ],
+      "recordPath": "tests/fixtures/record/construction/u1-demo/functional-design"
+    },
+    {
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "phase": "construction",
+      "stage": "nfr-requirements",
+      "stageName": "NFR Requirements",
+      "unit": "u1-demo",
+      "attempt": 1,
+      "order": 6,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [],
+      "findingRefs": [
+        "construction/u1-demo/nfr-requirements#1/d-1"
+      ],
+      "recordPath": "tests/fixtures/record/construction/u1-demo/nfr-requirements"
+    },
+    {
+      "stepKey": "construction/u1-demo/nfr-design#1",
+      "phase": "construction",
+      "stage": "nfr-design",
+      "stageName": "NFR Design",
+      "unit": "u1-demo",
+      "attempt": 1,
+      "order": 7,
+      "done": false,
+      "waiting": false,
+      "reopened": true,
+      "decisions": [],
+      "findingRefs": [
+        "construction/u1-demo/nfr-design#1/r-01"
+      ],
+      "recordPath": "tests/fixtures/record/construction/u1-demo/nfr-design"
+    },
+    {
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "phase": "construction",
+      "stage": "code-generation",
+      "stageName": "Code Generation",
+      "unit": "u1-demo",
+      "attempt": 1,
+      "order": 8,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [],
+      "findingRefs": [
+        "construction/u1-demo/code-generation#1/1"
+      ],
+      "recordPath": "tests/fixtures/record/construction/u1-demo/code-generation"
+    },
+    {
+      "stepKey": "construction/u2-demo/functional-design#1",
+      "phase": "construction",
+      "stage": "functional-design",
+      "stageName": "Functional Design",
+      "unit": "u2-demo",
+      "attempt": 1,
+      "order": 9,
+      "done": false,
+      "waiting": true,
+      "reopened": false,
+      "decisions": [],
+      "findingRefs": [
+        "construction/u2-demo/functional-design#1/w-1"
+      ],
+      "recordPath": "tests/fixtures/record/construction/u2-demo/functional-design"
+    },
+    {
+      "stepKey": "construction/u2-demo/code-generation#1",
+      "phase": "construction",
+      "stage": "code-generation",
+      "stageName": "Code Generation",
+      "unit": "u2-demo",
+      "attempt": 1,
+      "order": 10,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [
+        {
+          "question": "Which runner",
+          "letters": [
+            "A"
+          ],
+          "choice": "Vitest",
+          "recommended": false,
+          "note": null,
+          "questionsPath": "tests/fixtures/record/construction/u2-demo/code-generation/code-generation-questions.md"
+        }
+      ],
+      "findingRefs": [],
+      "recordPath": "tests/fixtures/record/construction/u2-demo/code-generation"
+    }
+  ],
+  "findings": [
+    {
+      "findingRef": "ideation/intent-capture#1/1",
+      "stepKey": "ideation/intent-capture#1",
+      "findingId": "1",
+      "severity": "High",
+      "text": "The goal now has a measure.",
+      "outcome": "settled",
+      "reviewPath": "tests/fixtures/record/ideation/intent-capture/reviews/review-02.md"
+    },
+    {
+      "findingRef": "ideation/intent-capture#1/2",
+      "stepKey": "ideation/intent-capture#1",
+      "findingId": "2",
+      "severity": "Medium",
+      "text": "The path aidlc/spaces/default/x.md is local.",
+      "outcome": "raised",
+      "reviewPath": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md"
+    },
+    {
+      "findingRef": "ideation/intent-capture#1/3",
+      "stepKey": "ideation/intent-capture#1",
+      "findingId": "3",
+      "severity": "Low",
+      "text": "A pipe | inside the cell, with bold text and a link.",
+      "outcome": "raised",
+      "reviewPath": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md"
+    },
+    {
+      "findingRef": "ideation/intent-capture#1/4",
+      "stepKey": "ideation/intent-capture#1",
+      "findingId": "4",
+      "severity": "Low",
+      "text": "A new minor point.",
+      "outcome": "raised",
+      "reviewPath": "tests/fixtures/record/ideation/intent-capture/reviews/review-02.md"
+    },
+    {
+      "findingRef": "ideation/rough-mockups#1/f-1",
+      "stepKey": "ideation/rough-mockups#1",
+      "findingId": "f-1",
+      "severity": "Minor",
+      "text": "The menu label is now clear.",
+      "outcome": "raised",
+      "reviewPath": "tests/fixtures/record/ideation/rough-mockups/reviews/review-02.md"
+    },
+    {
+      "findingRef": "inception/refined-mockups#1/n-1",
+      "stepKey": "inception/refined-mockups#1",
+      "findingId": "N-1",
+      "severity": "Major",
+      "text": "The legend is missing.",
+      "outcome": "settled",
+      "reviewPath": "tests/fixtures/record/inception/refined-mockups/reviews/review-02.md"
+    },
+    {
+      "findingRef": "inception/refined-mockups#1/n-2",
+      "stepKey": "inception/refined-mockups#1",
+      "findingId": "N-2",
+      "severity": "Minor",
+      "text": "Contrast is low, see <local path>.",
+      "outcome": "raised",
+      "reviewPath": "tests/fixtures/record/inception/refined-mockups/reviews/review-02.md"
+    },
+    {
+      "findingRef": "construction/u1-demo/functional-design#1/r-01",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "findingId": "R-01",
+      "severity": "Minor",
+      "text": "The first pass point.",
+      "outcome": "settled",
+      "reviewPath": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u1-demo/nfr-requirements#1/d-1",
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "findingId": "d-1",
+      "severity": "Major",
+      "text": "The limit is now stated.",
+      "outcome": "settled",
+      "reviewPath": "tests/fixtures/record/construction/u1-demo/nfr-requirements/reviews/review-10.md"
+    },
+    {
+      "findingRef": "construction/u1-demo/nfr-design#1/r-01",
+      "stepKey": "construction/u1-demo/nfr-design#1",
+      "findingId": "R-01",
+      "severity": "Low",
+      "text": "An old point from before the jump.",
+      "outcome": "settled",
+      "reviewPath": "tests/fixtures/record/construction/u1-demo/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u1-demo/code-generation#1/1",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "findingId": "1",
+      "severity": "High",
+      "text": "The check is missing.",
+      "outcome": "raised",
+      "reviewPath": "tests/fixtures/record/construction/u1-demo/code-generation/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u2-demo/functional-design#1/w-1",
+      "stepKey": "construction/u2-demo/functional-design#1",
+      "findingId": "W-1",
+      "severity": "Low",
+      "text": "Something to look at later.",
+      "outcome": "raised",
+      "reviewPath": "tests/fixtures/record/construction/u2-demo/functional-design/reviews/review-01.md"
+    }
+  ],
+  "totals": [
+    {
+      "stepKey": "ideation/intent-capture#1",
+      "decisions": 4,
+      "findingsRaised": 4,
+      "findingsSettled": 1,
+      "reviews": 2
+    },
+    {
+      "stepKey": "ideation/rough-mockups#1",
+      "decisions": 4,
+      "findingsRaised": 5,
+      "findingsSettled": 1,
+      "reviews": 4
+    },
+    {
+      "stepKey": "inception/refined-mockups#1",
+      "decisions": 4,
+      "findingsRaised": 7,
+      "findingsSettled": 2,
+      "reviews": 6
+    },
+    {
+      "stepKey": "inception/domain-design#1",
+      "decisions": 5,
+      "findingsRaised": 7,
+      "findingsSettled": 2,
+      "reviews": 6
+    },
+    {
+      "stepKey": "inception/units-generation#1",
+      "decisions": 6,
+      "findingsRaised": 7,
+      "findingsSettled": 2,
+      "reviews": 6
+    },
+    {
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "decisions": 6,
+      "findingsRaised": 8,
+      "findingsSettled": 3,
+      "reviews": 8
+    },
+    {
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "decisions": 6,
+      "findingsRaised": 9,
+      "findingsSettled": 4,
+      "reviews": 10
+    },
+    {
+      "stepKey": "construction/u1-demo/nfr-design#1",
+      "decisions": 6,
+      "findingsRaised": 10,
+      "findingsSettled": 5,
+      "reviews": 11
+    },
+    {
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "decisions": 6,
+      "findingsRaised": 11,
+      "findingsSettled": 5,
+      "reviews": 13
+    },
+    {
+      "stepKey": "construction/u2-demo/functional-design#1",
+      "decisions": 6,
+      "findingsRaised": 12,
+      "findingsSettled": 5,
+      "reviews": 14
+    },
+    {
+      "stepKey": "construction/u2-demo/code-generation#1",
+      "decisions": 7,
+      "findingsRaised": 12,
+      "findingsSettled": 5,
+      "reviews": 15
+    }
+  ],
+  "loops": [
+    {
+      "stepKey": "ideation/intent-capture#1",
+      "exit": "approved",
+      "approval": {
+        "kind": "gate",
+        "at": "2026-12-14T09:15:00Z",
+        "href": "tests/fixtures/record/aidlc-state.md"
+      }
+    },
+    {
+      "stepKey": "ideation/rough-mockups#1",
+      "exit": "approved",
+      "approval": {
+        "kind": "gate",
+        "at": "2026-12-14T09:35:00Z",
+        "href": "tests/fixtures/record/aidlc-state.md"
+      }
+    },
+    {
+      "stepKey": "inception/refined-mockups#1",
+      "exit": "not-checked-again",
+      "approval": {
+        "kind": "gate",
+        "at": "2026-12-14T10:30:00Z",
+        "href": "tests/fixtures/record/aidlc-state.md"
+      }
+    },
+    {
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "exit": "approved",
+      "approval": {
+        "kind": "checkpoint",
+        "at": "2026-12-14T11:15:00Z",
+        "href": "tests/fixtures/record/aidlc-state.md"
+      }
+    },
+    {
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "exit": "approved",
+      "approval": {
+        "kind": "checkpoint",
+        "at": "2026-12-14T11:15:00Z",
+        "href": "tests/fixtures/record/aidlc-state.md"
+      }
+    },
+    {
+      "stepKey": "construction/u1-demo/nfr-design#1",
+      "exit": "reopened",
+      "approval": null
+    },
+    {
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "exit": "approved",
+      "approval": {
+        "kind": "plan",
+        "at": "2026-12-14T11:05:00Z",
+        "href": "tests/fixtures/record/construction/u1-demo/code-generation/code-generation-questions.md"
+      }
+    },
+    {
+      "stepKey": "construction/u2-demo/functional-design#1",
+      "exit": "waiting",
+      "approval": null
+    },
+    {
+      "stepKey": "construction/u2-demo/code-generation#1",
+      "exit": "no-gate",
+      "approval": null
+    }
+  ],
+  "laps": [
+    {
+      "lapRef": "ideation/intent-capture#1/lap-1",
+      "stepKey": "ideation/intent-capture#1",
+      "lap": 1,
+      "verdict": "NOT-READY",
+      "findings": 3,
+      "reviewer": "aidlc-product-lead-agent",
+      "cause": "first",
+      "fixSource": {
+        "kind": "review",
+        "href": "tests/fixtures/record/ideation/intent-capture/reviews/review-02.md"
+      },
+      "at": "2026-12-14T09:00:00Z",
+      "reviewHref": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md"
+    },
+    {
+      "lapRef": "ideation/intent-capture#1/lap-2",
+      "stepKey": "ideation/intent-capture#1",
+      "lap": 2,
+      "verdict": "READY",
+      "findings": 1,
+      "reviewer": "aidlc-product-lead-agent",
+      "cause": "fix",
+      "fixSource": null,
+      "at": "2026-12-14T09:10:00Z",
+      "reviewHref": "tests/fixtures/record/ideation/intent-capture/reviews/review-02.md"
+    },
+    {
+      "lapRef": "ideation/rough-mockups#1/lap-1",
+      "stepKey": "ideation/rough-mockups#1",
+      "lap": 1,
+      "verdict": "READY",
+      "findings": 1,
+      "reviewer": "aidlc-product-lead-agent",
+      "cause": "first",
+      "fixSource": null,
+      "at": "2026-12-14T09:20:00Z",
+      "reviewHref": "tests/fixtures/record/ideation/rough-mockups/reviews/review-01.md"
+    },
+    {
+      "lapRef": "ideation/rough-mockups#1/lap-2",
+      "stepKey": "ideation/rough-mockups#1",
+      "lap": 2,
+      "verdict": "READY",
+      "findings": 1,
+      "reviewer": "aidlc-product-lead-agent",
+      "cause": "oskari-changes",
+      "fixSource": null,
+      "at": "2026-12-14T09:30:00Z",
+      "reviewHref": "tests/fixtures/record/ideation/rough-mockups/reviews/review-02.md"
+    },
+    {
+      "lapRef": "inception/refined-mockups#1/lap-1",
+      "stepKey": "inception/refined-mockups#1",
+      "lap": 1,
+      "verdict": "READY",
+      "findings": 0,
+      "reviewer": "aidlc-product-lead-agent",
+      "cause": "first",
+      "fixSource": null,
+      "at": "2026-12-14T09:40:00Z",
+      "reviewHref": "tests/fixtures/record/inception/refined-mockups/reviews/review-01.md"
+    },
+    {
+      "lapRef": "inception/refined-mockups#1/lap-2",
+      "stepKey": "inception/refined-mockups#1",
+      "lap": 2,
+      "verdict": "NOT-READY",
+      "findings": 1,
+      "reviewer": "aidlc-product-lead-agent",
+      "cause": "reworked",
+      "fixSource": {
+        "kind": "diary",
+        "href": "tests/fixtures/record/inception/refined-mockups/memory.md"
+      },
+      "at": "2026-12-14T09:50:00Z",
+      "reviewHref": "tests/fixtures/record/inception/refined-mockups/reviews/review-02.md"
+    },
+    {
+      "lapRef": "construction/u1-demo/functional-design#1/lap-1",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "lap": 1,
+      "verdict": "READY",
+      "findings": 0,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "first",
+      "fixSource": null,
+      "at": "2026-12-14T10:05:00Z",
+      "reviewHref": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-01.md"
+    },
+    {
+      "lapRef": "construction/u1-demo/functional-design#1/lap-2",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "lap": 2,
+      "verdict": "READY",
+      "findings": 0,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "revisited",
+      "fixSource": null,
+      "at": "2026-12-14T10:35:00Z",
+      "reviewHref": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-02.md"
+    },
+    {
+      "lapRef": "construction/u1-demo/nfr-requirements#1/lap-1",
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "lap": 1,
+      "verdict": "NOT-READY",
+      "findings": 1,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "first",
+      "fixSource": {
+        "kind": "review",
+        "href": "tests/fixtures/record/construction/u1-demo/nfr-requirements/reviews/review-10.md"
+      },
+      "at": null,
+      "reviewHref": "tests/fixtures/record/construction/u1-demo/nfr-requirements/reviews/review-9.md"
+    },
+    {
+      "lapRef": "construction/u1-demo/nfr-requirements#1/lap-2",
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "lap": 2,
+      "verdict": "READY",
+      "findings": 0,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "fix",
+      "fixSource": null,
+      "at": null,
+      "reviewHref": "tests/fixtures/record/construction/u1-demo/nfr-requirements/reviews/review-10.md"
+    },
+    {
+      "lapRef": "construction/u1-demo/nfr-design#1/lap-1",
+      "stepKey": "construction/u1-demo/nfr-design#1",
+      "lap": 1,
+      "verdict": "READY",
+      "findings": 0,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "first",
+      "fixSource": null,
+      "at": "2026-12-14T10:12:00Z",
+      "reviewHref": "tests/fixtures/record/construction/u1-demo/nfr-design/reviews/review-01.md"
+    },
+    {
+      "lapRef": "construction/u1-demo/code-generation#1/lap-1",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "lap": 1,
+      "verdict": "NOT-READY",
+      "findings": 1,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "first",
+      "fixSource": {
+        "kind": "review",
+        "href": "tests/fixtures/record/construction/u1-demo/code-generation/reviews/review-02.md"
+      },
+      "at": "2026-12-14T10:55:00Z",
+      "reviewHref": "tests/fixtures/record/construction/u1-demo/code-generation/reviews/review-01.md"
+    },
+    {
+      "lapRef": "construction/u1-demo/code-generation#1/lap-2",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "lap": 2,
+      "verdict": "READY",
+      "findings": 0,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "oskari-changes",
+      "fixSource": null,
+      "at": "2026-12-14T11:10:00Z",
+      "reviewHref": "tests/fixtures/record/construction/u1-demo/code-generation/reviews/review-02.md"
+    },
+    {
+      "lapRef": "construction/u2-demo/functional-design#1/lap-1",
+      "stepKey": "construction/u2-demo/functional-design#1",
+      "lap": 1,
+      "verdict": "READY",
+      "findings": 1,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "first",
+      "fixSource": null,
+      "at": "2026-12-14T11:22:00Z",
+      "reviewHref": "tests/fixtures/record/construction/u2-demo/functional-design/reviews/review-01.md"
+    },
+    {
+      "lapRef": "construction/u2-demo/code-generation#1/lap-1",
+      "stepKey": "construction/u2-demo/code-generation#1",
+      "lap": 1,
+      "verdict": "READY",
+      "findings": 0,
+      "reviewer": "aidlc-architecture-reviewer-agent",
+      "cause": "first",
+      "fixSource": null,
+      "at": "2026-12-14T11:30:00Z",
+      "reviewHref": "tests/fixtures/record/construction/u2-demo/code-generation/reviews/review-01.md"
+    }
+  ],
+  "agents": [
+    {
+      "runRef": "ideation/intent-capture#1/lead-1",
+      "stepKey": "ideation/intent-capture#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "ideation/intent-capture#1/reviewer-1",
+      "stepKey": "ideation/intent-capture#1",
+      "role": "reviewer",
+      "agent": "aidlc-product-lead-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md"
+    },
+    {
+      "runRef": "ideation/intent-capture#1/reviewer-2",
+      "stepKey": "ideation/intent-capture#1",
+      "role": "reviewer",
+      "agent": "aidlc-product-lead-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/ideation/intent-capture/reviews/review-02.md"
+    },
+    {
+      "runRef": "ideation/rough-mockups#1/lead-1",
+      "stepKey": "ideation/rough-mockups#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "ideation/rough-mockups#1/reviewer-1",
+      "stepKey": "ideation/rough-mockups#1",
+      "role": "reviewer",
+      "agent": "aidlc-product-lead-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/ideation/rough-mockups/reviews/review-01.md"
+    },
+    {
+      "runRef": "ideation/rough-mockups#1/reviewer-2",
+      "stepKey": "ideation/rough-mockups#1",
+      "role": "reviewer",
+      "agent": "aidlc-product-lead-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/ideation/rough-mockups/reviews/review-02.md"
+    },
+    {
+      "runRef": "inception/refined-mockups#1/lead-1",
+      "stepKey": "inception/refined-mockups#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "inception/refined-mockups#1/reviewer-1",
+      "stepKey": "inception/refined-mockups#1",
+      "role": "reviewer",
+      "agent": "aidlc-product-lead-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/inception/refined-mockups/reviews/review-01.md"
+    },
+    {
+      "runRef": "inception/refined-mockups#1/reviewer-2",
+      "stepKey": "inception/refined-mockups#1",
+      "role": "reviewer",
+      "agent": "aidlc-product-lead-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/inception/refined-mockups/reviews/review-02.md"
+    },
+    {
+      "runRef": "inception/domain-design#1/lead-1",
+      "stepKey": "inception/domain-design#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "inception/units-generation#1/lead-1",
+      "stepKey": "inception/units-generation#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "construction/u1-demo/functional-design#1/lead-1",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "construction/u1-demo/functional-design#1/reviewer-1",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-01.md"
+    },
+    {
+      "runRef": "construction/u1-demo/functional-design#1/reviewer-2",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-02.md"
+    },
+    {
+      "runRef": "construction/u1-demo/nfr-requirements#1/lead-1",
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "construction/u1-demo/nfr-requirements#1/reviewer-1",
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/nfr-requirements/reviews/review-9.md"
+    },
+    {
+      "runRef": "construction/u1-demo/nfr-requirements#1/reviewer-2",
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/nfr-requirements/reviews/review-10.md"
+    },
+    {
+      "runRef": "construction/u1-demo/nfr-design#1/lead-1",
+      "stepKey": "construction/u1-demo/nfr-design#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "construction/u1-demo/nfr-design#1/reviewer-1",
+      "stepKey": "construction/u1-demo/nfr-design#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/nfr-design/reviews/review-01.md"
+    },
+    {
+      "runRef": "construction/u1-demo/code-generation#1/lead-1",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "construction/u1-demo/code-generation#1/reviewer-1",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/code-generation/reviews/review-01.md"
+    },
+    {
+      "runRef": "construction/u1-demo/code-generation#1/reviewer-2",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/code-generation/reviews/review-02.md"
+    },
+    {
+      "runRef": "construction/u1-demo/code-generation#1/developer-1",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "role": "developer",
+      "agent": "aidlc-developer-agent",
+      "kind": "code-build",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/code-generation/code-summary.md"
+    },
+    {
+      "runRef": "construction/u2-demo/functional-design#1/lead-1",
+      "stepKey": "construction/u2-demo/functional-design#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "construction/u2-demo/functional-design#1/reviewer-1",
+      "stepKey": "construction/u2-demo/functional-design#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/construction/u2-demo/functional-design/reviews/review-01.md"
+    },
+    {
+      "runRef": "construction/u2-demo/code-generation#1/lead-1",
+      "stepKey": "construction/u2-demo/code-generation#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "runRef": "construction/u2-demo/code-generation#1/reviewer-1",
+      "stepKey": "construction/u2-demo/code-generation#1",
+      "role": "reviewer",
+      "agent": "aidlc-architecture-reviewer-agent",
+      "kind": "review-pass",
+      "recordHref": "tests/fixtures/record/construction/u2-demo/code-generation/reviews/review-01.md"
+    }
+  ],
+  "context": [
+    {
+      "contextKey": "ideation/intent-capture#1/state file/1",
+      "stepKey": "ideation/intent-capture#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "ideation/intent-capture#1/rules/1",
+      "stepKey": "ideation/intent-capture#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "ideation/rough-mockups#1/state file/1",
+      "stepKey": "ideation/rough-mockups#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "ideation/rough-mockups#1/rules/1",
+      "stepKey": "ideation/rough-mockups#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "ideation/rough-mockups#1/step outputs/1",
+      "stepKey": "ideation/rough-mockups#1",
+      "label": "step outputs",
+      "recordHref": "tests/fixtures/record/ideation/intent-capture"
+    },
+    {
+      "contextKey": "inception/refined-mockups#1/state file/1",
+      "stepKey": "inception/refined-mockups#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "inception/refined-mockups#1/step diary/1",
+      "stepKey": "inception/refined-mockups#1",
+      "label": "step diary",
+      "recordHref": "tests/fixtures/record/inception/refined-mockups/memory.md"
+    },
+    {
+      "contextKey": "inception/refined-mockups#1/rules/1",
+      "stepKey": "inception/refined-mockups#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "inception/domain-design#1/state file/1",
+      "stepKey": "inception/domain-design#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "inception/domain-design#1/rules/1",
+      "stepKey": "inception/domain-design#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "inception/units-generation#1/state file/1",
+      "stepKey": "inception/units-generation#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "inception/units-generation#1/rules/1",
+      "stepKey": "inception/units-generation#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "construction/u1-demo/functional-design#1/state file/1",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "construction/u1-demo/functional-design#1/rules/1",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "construction/u1-demo/functional-design#1/step outputs/1",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "label": "step outputs",
+      "recordHref": "tests/fixtures/record/inception/refined-mockups"
+    },
+    {
+      "contextKey": "construction/u1-demo/functional-design#1/step outputs/2",
+      "stepKey": "construction/u1-demo/functional-design#1",
+      "label": "step outputs",
+      "recordHref": "tests/fixtures/record/inception/units-generation"
+    },
+    {
+      "contextKey": "construction/u1-demo/nfr-requirements#1/state file/1",
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "construction/u1-demo/nfr-requirements#1/rules/1",
+      "stepKey": "construction/u1-demo/nfr-requirements#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "construction/u1-demo/nfr-design#1/state file/1",
+      "stepKey": "construction/u1-demo/nfr-design#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "construction/u1-demo/nfr-design#1/rules/1",
+      "stepKey": "construction/u1-demo/nfr-design#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "construction/u1-demo/code-generation#1/state file/1",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "construction/u1-demo/code-generation#1/rules/1",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "construction/u1-demo/code-generation#1/step outputs/1",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "label": "step outputs",
+      "recordHref": "tests/fixtures/record/ideation/intent-capture"
+    },
+    {
+      "contextKey": "construction/u1-demo/code-generation#1/step outputs/2",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "label": "step outputs",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/functional-design"
+    },
+    {
+      "contextKey": "construction/u1-demo/code-generation#1/step outputs/3",
+      "stepKey": "construction/u1-demo/code-generation#1",
+      "label": "step outputs",
+      "recordHref": "tests/fixtures/record/construction/u1-demo/nfr-design"
+    },
+    {
+      "contextKey": "construction/u2-demo/functional-design#1/state file/1",
+      "stepKey": "construction/u2-demo/functional-design#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "construction/u2-demo/functional-design#1/rules/1",
+      "stepKey": "construction/u2-demo/functional-design#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    },
+    {
+      "contextKey": "construction/u2-demo/code-generation#1/state file/1",
+      "stepKey": "construction/u2-demo/code-generation#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    },
+    {
+      "contextKey": "construction/u2-demo/code-generation#1/rules/1",
+      "stepKey": "construction/u2-demo/code-generation#1",
+      "label": "rules",
+      "recordHref": "tests/fixtures/memory/team.md"
+    }
+  ],
+  "loopTotals": {
+    "loops": 9,
+    "checks": 15,
+    "checksFailed": 4,
+    "fixedCheckedAgain": 5,
+    "fixedNotCheckedAgain": 1,
+    "approvedByOskari": 6,
+    "resultsApproved": 5
+  },
+  "events": [
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T09:00:00Z",
+      "stage": "intent-capture",
+      "unit": null,
+      "stages": [
+        "intent-capture"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T09:10:00Z",
+      "stage": "intent-capture",
+      "unit": null,
+      "stages": [
+        "intent-capture"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "gate-approved",
+      "at": "2026-12-14T09:15:00Z",
+      "stage": "intent-capture",
+      "unit": null,
+      "stages": [
+        "intent-capture"
+      ],
+      "byOskari": true
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T09:20:00Z",
+      "stage": "rough-mockups",
+      "unit": null,
+      "stages": [
+        "rough-mockups"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "gate-rejected",
+      "at": "2026-12-14T09:25:00Z",
+      "stage": "rough-mockups",
+      "unit": null,
+      "stages": [
+        "rough-mockups"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T09:30:00Z",
+      "stage": "rough-mockups",
+      "unit": null,
+      "stages": [
+        "rough-mockups"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "gate-approved",
+      "at": "2026-12-14T09:35:00Z",
+      "stage": "rough-mockups",
+      "unit": null,
+      "stages": [
+        "rough-mockups"
+      ],
+      "byOskari": true
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T09:40:00Z",
+      "stage": "refined-mockups",
+      "unit": null,
+      "stages": [
+        "refined-mockups"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T09:50:00Z",
+      "stage": "refined-mockups",
+      "unit": null,
+      "stages": [
+        "refined-mockups"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-started",
+      "at": "2026-12-14T10:00:00Z",
+      "stage": "functional-design",
+      "unit": "u1-demo",
+      "stages": [
+        "functional-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T10:05:00Z",
+      "stage": "functional-design",
+      "unit": "u1-demo",
+      "stages": [
+        "functional-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-completed",
+      "at": "2026-12-14T10:06:00Z",
+      "stage": "functional-design",
+      "unit": "u1-demo",
+      "stages": [
+        "functional-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-started",
+      "at": "2026-12-14T10:10:00Z",
+      "stage": "nfr-design",
+      "unit": "u1-demo",
+      "stages": [
+        "nfr-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T10:12:00Z",
+      "stage": "nfr-design",
+      "unit": "u1-demo",
+      "stages": [
+        "nfr-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-completed",
+      "at": "2026-12-14T10:13:00Z",
+      "stage": "nfr-design",
+      "unit": "u1-demo",
+      "stages": [
+        "nfr-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "gate-approved",
+      "at": "2026-12-14T10:14:00Z",
+      "stage": "nfr-design",
+      "unit": "u1-demo",
+      "stages": [
+        "nfr-design"
+      ],
+      "byOskari": true
+    },
+    {
+      "type": "stage-jumped",
+      "at": "2026-12-14T10:20:00Z",
+      "stage": "functional-design",
+      "unit": null,
+      "stages": [
+        "functional-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "gate-approved",
+      "at": "2026-12-14T10:30:00Z",
+      "stage": "refined-mockups",
+      "unit": null,
+      "stages": [
+        "refined-mockups"
+      ],
+      "byOskari": true
+    },
+    {
+      "type": "unit-started",
+      "at": "2026-12-14T10:30:00Z",
+      "stage": "functional-design",
+      "unit": "u1-demo",
+      "stages": [
+        "functional-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T10:35:00Z",
+      "stage": "functional-design",
+      "unit": "u1-demo",
+      "stages": [
+        "functional-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-completed",
+      "at": "2026-12-14T10:36:00Z",
+      "stage": "functional-design",
+      "unit": "u1-demo",
+      "stages": [
+        "functional-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-started",
+      "at": "2026-12-14T10:40:00Z",
+      "stage": "nfr-requirements",
+      "unit": "u1-demo",
+      "stages": [
+        "nfr-requirements"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T10:45:00Z",
+      "stage": "nfr-requirements",
+      "unit": "u1-demo",
+      "stages": [
+        "nfr-requirements"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-completed",
+      "at": "2026-12-14T10:46:00Z",
+      "stage": "nfr-requirements",
+      "unit": "u1-demo",
+      "stages": [
+        "nfr-requirements"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-started",
+      "at": "2026-12-14T10:50:00Z",
+      "stage": "code-generation",
+      "unit": "u1-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T10:55:00Z",
+      "stage": "code-generation",
+      "unit": "u1-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "plan-changes",
+      "at": "2026-12-14T11:00:00Z",
+      "stage": "code-generation",
+      "unit": "u1-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": true
+    },
+    {
+      "type": "plan-approved",
+      "at": "2026-12-14T11:05:00Z",
+      "stage": "code-generation",
+      "unit": "u1-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": true
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T11:10:00Z",
+      "stage": "code-generation",
+      "unit": "u1-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-completed",
+      "at": "2026-12-14T11:12:00Z",
+      "stage": "code-generation",
+      "unit": "u1-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "gate-approved",
+      "at": "2026-12-14T11:15:00Z",
+      "stage": "code-generation",
+      "unit": "u1-demo",
+      "stages": [
+        "functional-design",
+        "nfr-requirements"
+      ],
+      "byOskari": true
+    },
+    {
+      "type": "unit-started",
+      "at": "2026-12-14T11:20:00Z",
+      "stage": "functional-design",
+      "unit": "u2-demo",
+      "stages": [
+        "functional-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T11:22:00Z",
+      "stage": "functional-design",
+      "unit": "u2-demo",
+      "stages": [
+        "functional-design"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "review-completed",
+      "at": "2026-12-14T11:30:00Z",
+      "stage": "code-generation",
+      "unit": "u2-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-started",
+      "at": "2026-12-14T11:31:00Z",
+      "stage": "code-generation",
+      "unit": "u2-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "unit-completed",
+      "at": "2026-12-14T11:31:00Z",
+      "stage": "code-generation",
+      "unit": "u2-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": false
+    },
+    {
+      "type": "gate-approved",
+      "at": "2026-12-14T11:32:00Z",
+      "stage": "code-generation",
+      "unit": "u2-demo",
+      "stages": [
+        "code-generation"
+      ],
+      "byOskari": false
+    }
+  ]
+}

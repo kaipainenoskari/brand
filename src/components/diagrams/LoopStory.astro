@@ -1,0 +1,118 @@
+---
+import {
+  ABOUT_LINK,
+  HOME_HERO_FALLBACK,
+  HOME_HERO_LINK,
+  SKIP_STORY,
+  THREAD_WORDS,
+} from '../../lib/site/copy.ts';
+import { getSiteData } from '../../lib/site/data.ts';
+import { loadHomeStory } from '../../lib/site/home-story.ts';
+import { storyView, threadPayload, threadSteps } from '../../lib/site/views/thread.ts';
+import ShownCount from '../ShownCount.astro';
+import ThreadSection from './ThreadSection.astro';
+import ThreadStill from './ThreadStill.astro';
+
+/**
+ * Home's opening (home loop story design, "What the visitor gets"): the
+ * identity line, one real loop step by step, then the whole build. Its words
+ * are src/data/home-story.yaml and its counts come from the record.
+ */
+interface Props {
+  title: string;
+  page: string;
+}
+
+const { title, page } = Astro.props;
+const data = await getSiteData();
+const steps = threadSteps(data);
+const words = await loadHomeStory();
+const view = steps.length === 0 ? undefined : storyView(data, words, page);
+const open = steps.some((step) => {
+  const last = step.checks.map((check) => check.passed).lastIndexOf(true);
+  return step.checks.some((check, at) => !check.passed && at > last);
+});
+---
+
+{view === undefined ? (
+  <div class="hero wrap">
+    <h1>{title}</h1>
+    <p>
+      {HOME_HERO_FALLBACK}{' '}
+      <a href="/work/" data-testid="hero-loop-link">
+        {HOME_HERO_LINK}
+      </a>
+    </p>
+  </div>
+) : (
+  <>
+    <a class="skip-link" href="#after-story">
+      {SKIP_STORY}
+    </a>
+    <ThreadSection
+      slotName="home-hero"
+      label={title}
+      payload={threadPayload(steps, { focus: view.focus, tags: words.tags })}
+    >
+      <div class="stage">
+        <ThreadStill steps={steps} />
+        <div class="chapter opening" data-chapter="opening">
+          <h1>{title}</h1>
+          <p>
+            {view.lines.opening.me}{' '}
+            <a href="/about/" data-testid="hero-about-link">
+              {ABOUT_LINK}
+            </a>
+          </p>
+          <p>{view.lines.opening.text}</p>
+        </div>
+        <div class="chapter" data-chapter="write">
+          <h2>{view.lines.write.heading}</h2>
+          <p>{view.lines.write.text}</p>
+        </div>
+        <div class="chapter" data-chapter="found">
+          <h2>{view.lines.found.heading}</h2>
+          <p>{view.lines.found.text}</p>
+          <p>{view.lines.found.why}</p>
+          <p>
+            <a href={view.reviews[0]}>{THREAD_WORDS.review}</a>
+          </p>
+        </div>
+        <div class="chapter" data-chapter="again">
+          <h2>{view.lines.again.heading}</h2>
+          <p>{view.lines.again.text}</p>
+          <p>
+            <a href={view.reviews[1]}>{THREAD_WORDS.review}</a>
+          </p>
+        </div>
+        <div class="chapter" data-chapter="passed">
+          <h2>{view.lines.passed.heading}</h2>
+          <p>{view.lines.passed.text}</p>
+          <p>
+            <a href={view.reviews[2]}>{THREAD_WORDS.review}</a>
+          </p>
+        </div>
+        <div class="chapter" data-chapter="onward">
+          <h2>{view.lines.onward.heading}</h2>
+          <p>{view.lines.onward.text}</p>
+        </div>
+        <div class="chapter whole" data-chapter="whole">
+          <h2>
+            <ShownCount number={view.totals.loops} />. <ShownCount number={view.totals.checks} />.{' '}
+            <ShownCount number={view.totals.approvals} />.
+          </h2>
+          <p>
+            {view.lines.whole.text}
+            {open && ` ${view.lines.whole.open}`}
+          </p>
+          <p>
+            <a href="/work/" data-testid="hero-loop-link">
+              {HOME_HERO_LINK}
+            </a>
+          </p>
+        </div>
+      </div>
+    </ThreadSection>
+    <div id="after-story" tabindex="-1" />
+  </>
+)}

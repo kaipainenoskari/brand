@@ -1,0 +1,254 @@
+{
+  "stage": "nfr-design",
+  "unit": "u8-linkedin-checklist",
+  "upstream_ids": [
+    "NFR5.1",
+    "NFR5.9",
+    "NFR10.1",
+    "NFR10.4",
+    "NFR10.13",
+    "NFR5.11",
+    "NFR5.24",
+    "NFR10.17",
+    "NFR10.23",
+    "NFR6.14",
+    "NFR7.6",
+    "NFR8.7",
+    "NFR9.1",
+    "NFR11.10",
+    "NFR6.15",
+    "NFR6.16",
+    "NFR6.17",
+    "NFR5.25",
+    "NFR5.26",
+    "NFR5.27",
+    "NFR7.7",
+    "NFR8.8",
+    "NFR13.5",
+    "NFR9.2",
+    "NFR10.27",
+    "NFR10.24",
+    "NFR10.25",
+    "NFR10.26",
+    "NFR11.11",
+    "NFR11.12",
+    "NFR11.13",
+    "NFR11.14",
+    "NFR11.15",
+    "NFR11.16",
+    "NFR11.17",
+    "NFR11.18",
+    "NFR10.28",
+    "NFR10.29",
+    "NFR10.30",
+    "NFR10.31",
+    "NFR10.32"
+  ],
+  "coverage": [
+    {
+      "id": "NFR5.1",
+      "status": "N/A",
+      "target": "u1-skeleton: owned there; U8's commands need no secret, so check.yml stays secret-free (security-design.md#no-network-and-no-secrets)"
+    },
+    {
+      "id": "NFR5.9",
+      "status": "N/A",
+      "target": "u1-skeleton: owned there; U8's committed out/linkedin files are scanned for the email and are built only from public brand data (security-design.md#privacy)"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "N/A",
+      "target": "u1-skeleton: owned there; U8 keeps it through the NFR10.27 timings (security-design.md#performance)"
+    },
+    {
+      "id": "NFR10.4",
+      "status": "N/A",
+      "target": "u1-skeleton: owned there; U8 adds linkedin:check to the same one check command (security-design.md#staleness-and-the-check-command)"
+    },
+    {
+      "id": "NFR10.13",
+      "status": "N/A",
+      "target": "u5-site-pages: owned there; U8 keeps bun run check under 3 minutes in check.yml (security-design.md#performance)"
+    },
+    {
+      "id": "NFR5.11",
+      "status": "N/A",
+      "target": "u7-github-profile: the token's scope is U7's; U8 holds no token (security-design.md#no-network-and-no-secrets)"
+    },
+    {
+      "id": "NFR5.24",
+      "status": "N/A",
+      "target": "u7-github-profile: checking GitHub's answers is U7's; U8 receives no network answer"
+    },
+    {
+      "id": "NFR10.17",
+      "status": "N/A",
+      "target": "u7-github-profile: owned there; U8's own budget is NFR10.27 (security-design.md#performance)"
+    },
+    {
+      "id": "NFR10.23",
+      "status": "N/A",
+      "target": "u7-github-profile: the hand runs against real GitHub are U7's; U8 has no network"
+    },
+    {
+      "id": "NFR6.14",
+      "status": "N/A",
+      "target": "u7-github-profile: owned there; U8's equivalent is NFR6.17 (security-design.md#privacy)"
+    },
+    {
+      "id": "NFR7.6",
+      "status": "N/A",
+      "target": "u7-github-profile: U7's copy.ts review; U8's is NFR7.7 (security-design.md#content-sources)"
+    },
+    {
+      "id": "NFR8.7",
+      "status": "N/A",
+      "target": "u7-github-profile: owned there; U8's equivalent is NFR8.8 (security-design.md#content-sources)"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "N/A",
+      "target": "u7-github-profile: the publish job's time limits; U8 runs no workflow of its own (NFR9.2, security-design.md#performance)"
+    },
+    {
+      "id": "NFR11.10",
+      "status": "N/A",
+      "target": "u7-github-profile: GitHub README compare; U8's compare is isStale with CRLF normalised (security-design.md#determinism-and-line-endings)"
+    },
+    {
+      "id": "NFR6.15",
+      "status": "OK",
+      "target": "security-design.md#privacy: fields.ts never reads profile.email; sentinel-email fixture scan and committed-file scan in tests/linkedin/privacy.test.ts"
+    },
+    {
+      "id": "NFR6.16",
+      "status": "OK",
+      "target": "security-design.md#privacy: the contact line is fixed text in copy.ts MANUAL_ITEMS; By hand golden; hotmail and (at) source scan in tests/linkedin/source-scan.test.ts"
+    },
+    {
+      "id": "NFR6.17",
+      "status": "OK",
+      "target": "security-design.md#privacy: no image or HTML output path; URLs only from siteBase and pieceHref; same-origin URL test in tests/linkedin/render.test.ts"
+    },
+    {
+      "id": "NFR5.25",
+      "status": "OK",
+      "target": "security-design.md#no-network-and-no-secrets, logical-components.md#changes-to-eslintconfigts: allow-list import fences and pure-library global bans; throwing fetch kept; tests/linkedin/lint.test.ts"
+    },
+    {
+      "id": "NFR5.26",
+      "status": "OK",
+      "target": "security-design.md#no-network-and-no-secrets: process.env and import.meta.env syntax bans in scripts/linkedin; source scan; empty-environment run in tests/linkedin/env.test.ts"
+    },
+    {
+      "id": "NFR5.27",
+      "status": "OK",
+      "target": "security-design.md#no-network-and-no-secrets, logical-components.md#lint-test: neither U8 folder may import GitHub, site or receipts code; helpers from src/lib/text"
+    },
+    {
+      "id": "NFR7.7",
+      "status": "OK",
+      "target": "security-design.md#content-sources: copy.ts and limits.ts are the only homes of fixed text, on the U9 review list; tests/linkedin/copy.test.ts"
+    },
+    {
+      "id": "NFR8.8",
+      "status": "OK",
+      "target": "security-design.md#content-sources: loaders injected as a SourceLoaders port; recorded paths stay in src/data, src/content and out/linkedin*; tests/linkedin/sources.test.ts"
+    },
+    {
+      "id": "NFR13.5",
+      "status": "OK",
+      "target": "security-design.md#content-sources: lengths from measure(), limits from LIMITS, dates from brand data or the snapshot; tests/linkedin/limits.test.ts and render.test.ts"
+    },
+    {
+      "id": "NFR9.2",
+      "status": "OK",
+      "target": "security-design.md#performance: no service, account, API or token; only linkedin:check inside the existing check.yml run"
+    },
+    {
+      "id": "NFR10.27",
+      "status": "OK",
+      "target": "security-design.md#performance: render() under 1,000 ms test on the real files; three command timings and the check.yml run time at Build and Test"
+    },
+    {
+      "id": "NFR10.24",
+      "status": "OK",
+      "target": "security-design.md#determinism-and-line-endings: no Date, locale or Intl in the pure code; two fake system times give identical bytes; no CR or BOM; locale source scan"
+    },
+    {
+      "id": "NFR10.25",
+      "status": "OK",
+      "target": "security-design.md#determinism-and-line-endings: normaliseNewlines in isStale for the check and mark published; CRLF fixtures built in tests, never committed"
+    },
+    {
+      "id": "NFR10.26",
+      "status": "OK",
+      "target": "security-design.md#staleness-and-the-check-command, logical-components.md#package-scripts: linkedin:check right after profile:check; tests/linkedin/config.test.ts and render-script.test.ts"
+    },
+    {
+      "id": "NFR11.11",
+      "status": "OK",
+      "target": "security-design.md#mark-published: steps 1 to 4 never write; one refusal test per problem kind with the in-memory port recording no write; brand-today.yaml 19-problem fixture"
+    },
+    {
+      "id": "NFR11.12",
+      "status": "OK",
+      "target": "security-design.md#mark-published: snapshot written before the checklist; failing first and second writes, then linkedin:check exits 1"
+    },
+    {
+      "id": "NFR11.13",
+      "status": "OK",
+      "target": "security-design.md#mark-published: nothing-changed branch writes no snapshot and the checklist only when isStale; two-clock test records no second write"
+    },
+    {
+      "id": "NFR11.14",
+      "status": "OK",
+      "target": "security-design.md#reading-and-validation: three-way read, seven ordered checks, stop before render; tests/linkedin/snapshot.test.ts and broken-snapshot.test.ts"
+    },
+    {
+      "id": "NFR11.15",
+      "status": "OK",
+      "target": "security-design.md#writing-stable-bytes: snapshotJson with fixed key order and sorted field keys; golden, insertion-order, non-ASCII and lone-surrogate tests"
+    },
+    {
+      "id": "NFR11.16",
+      "status": "OK",
+      "target": "security-design.md#writing-stable-bytes: the new snapshot holds exactly the rendered keys; removed entries listed until mark published"
+    },
+    {
+      "id": "NFR11.17",
+      "status": "OK",
+      "target": "security-design.md#writing-stable-bytes: SNAPSHOT_VERSION constant; version-1-only reader now; converter and check rule designed for the next format"
+    },
+    {
+      "id": "NFR11.18",
+      "status": "OK",
+      "target": "security-design.md#durable-writes: diskFiles writes out/.<name>.tmp then renames, removes it on failure, reports EPERM or EBUSY with the code; .gitignore unchanged; tests/linkedin/disk-files.test.ts"
+    },
+    {
+      "id": "NFR10.28",
+      "status": "OK",
+      "target": "logical-components.md#placement-rules: src/lib/linkedin and src/lib/text pure by lint; entry scripts export main(args, deps) run only under import.meta.main"
+    },
+    {
+      "id": "NFR10.29",
+      "status": "OK",
+      "target": "security-design.md#mark-published: localDate(clock()) from local date fields; 23:30 and 00:30 clock tests; one new Date( in defaultDeps"
+    },
+    {
+      "id": "NFR10.30",
+      "status": "OK",
+      "target": "logical-components.md#vitest-configuration: three 80% line thresholds next to the U7 entries; tests/linkedin/config.test.ts"
+    },
+    {
+      "id": "NFR10.31",
+      "status": "OK",
+      "target": "logical-components.md#test-plan: harness always passes the in-memory port; disk tests only under tests/.tmp; test-file scan in source-scan.test.ts; offline run at Build and Test"
+    },
+    {
+      "id": "NFR10.32",
+      "status": "OK",
+      "target": "logical-components.md#moving-the-shared-helpers: three helpers move to src/lib/text/markdown.ts and are re-exported; only their test cases move; profile:check passes"
+    }
+  ]
+}

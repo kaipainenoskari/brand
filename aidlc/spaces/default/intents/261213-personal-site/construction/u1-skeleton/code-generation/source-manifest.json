@@ -1,0 +1,21 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-skeleton",
+  "version": 1,
+  "writes": [
+    { "path": ".gitignore" },
+    { "path": "package.json" },
+    { "path": "bun.lock" },
+    { "path": "tsconfig.json" },
+    { "path": "astro.config.ts" },
+    { "path": "eslint.config.ts" },
+    { "path": ".prettierrc.json" },
+    { "path": ".prettierignore" },
+    { "path": "vitest.config.ts" },
+    { "path": "vercel.json" },
+    { "path": ".github/workflows/check.yml" },
+    { "path": "src/" },
+    { "path": "scripts/" },
+    { "path": "tests/" }
+  ]
+}

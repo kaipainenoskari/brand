@@ -1,0 +1,78 @@
+---
+import WorkScene from '../components/diagrams/WorkScene.astro';
+import RichText from '../components/RichText.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { DESCRIPTIONS, SCENE_TEXT } from '../lib/site/copy.ts';
+import { getSiteData } from '../lib/site/data.ts';
+import { loadResearch } from '../lib/site/research.ts';
+import { beginPage } from '../lib/site/shown.ts';
+import { WORK_PAGE } from '../lib/site/views/scene.ts';
+import '../styles/full.css';
+import '../styles/loose.css';
+import '../styles/scene.css';
+
+// The Work page (work scene design): the build to explore, then how Oskari
+// thinks about agents. The lists are on the full record page.
+const data = await getSiteData();
+beginPage(WORK_PAGE);
+const name = data.brand.data.profile.name;
+const research = await loadResearch();
+const { questions, learning } = research;
+---
+
+<BaseLayout title={`Work · ${name}`} description={DESCRIPTIONS.work} current="work" full>
+  <WorkScene page={WORK_PAGE} />
+  <div class="research">
+    <h2>{research.heading}</h2>
+    <p class="lead">{research.intro}</p>
+    <div class="loose" data-loose>
+      <svg aria-hidden="true">
+        <path></path>
+        <g></g>
+      </svg>
+      <ol>
+        {research.topics.map((topic) => (
+          <li data-curl>
+            <h3>{topic.title}</h3>
+            {topic.text.map((text) => (
+              <p>
+                <RichText text={text} />
+              </p>
+            ))}
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <h2 class="small">{questions.heading}</h2>
+    <p>{questions.lead}</p>
+    <ul class="asks">
+      {questions.items.map((item) => (
+        <li>
+          {item.question}
+          {item.note !== undefined && <span>{item.note}</span>}
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="small">{learning.heading}</h2>
+    <ul class="others">
+      {learning.items.map((item) => (
+        <li>
+          <a href={item.href}>{item.name}</a>
+          <span>{item.about}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="to-record">
+      <div>
+        <h2 class="small">{SCENE_TEXT.recordHeading}</h2>
+        <p>{SCENE_TEXT.recordText}</p>
+      </div>
+      <a href="/record/" data-testid="full-record-link">
+        {SCENE_TEXT.recordLink}
+      </a>
+    </div>
+  </div>
+</BaseLayout>

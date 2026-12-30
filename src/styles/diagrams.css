@@ -1,0 +1,110 @@
+/*
+ * U6 diagrams (logical-components "Styles"; TS-U6-6, NFR1.10, NFR2.7, NFR2.8,
+ * NFR12.2; review fixes R-03 and R-06). Every rule sits under .dg, and
+ * nothing here moves. The thread has its own file, thread.css. At most 3 KB
+ * after comments and whitespace are removed.
+ */
+.dg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.dg .ph {
+  display: none;
+}
+@media (max-width: 40em) {
+  .dg .w {
+    display: none;
+  }
+  .dg .ph {
+    display: block;
+  }
+}
+.dg {
+  margin: var(--space-4) 0;
+  color: var(--text);
+}
+.dg text {
+  fill: currentColor;
+  font-family: var(--font-mono);
+}
+.dg .on {
+  color: var(--accent);
+}
+.dg .au {
+  color: var(--series-1);
+}
+.dg .gy,
+.dg .ln,
+.dg .tr {
+  color: var(--line);
+}
+.dg .ar,
+.dg .ex {
+  stroke-width: 3;
+}
+.dg .pr {
+  color: var(--cr-review);
+}
+.dg .fx {
+  color: var(--cr-signal);
+}
+.dg .au {
+  color: var(--cr-human);
+}
+.dg .nd {
+  fill: var(--surface);
+  stroke: currentColor;
+}
+.dg .lb {
+  color: var(--muted);
+}
+.dg .sr {
+  stroke-width: 2;
+}
+.dg .decisions {
+  color: var(--series-1);
+}
+.dg .raised {
+  color: var(--series-2);
+}
+.dg .key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  color: var(--muted);
+}
+.dg .key span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+}
+.dg .key i {
+  width: 1.5rem;
+  border-top: 3px solid var(--series-1);
+}
+.dg .key .raised i {
+  border-top: 3px dashed var(--series-2);
+}
+.dg .kn {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+/* A line that passes behind a name stops short of it. */
+.dg .kn ~ text {
+  font-family: var(--font-text);
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 6;
+}
+.dg .dc {
+  fill: var(--bg);
+}
+.dg .bd0 {
+  fill: var(--band);
+}
+.dg .bd1 {
+  fill: none;
+}

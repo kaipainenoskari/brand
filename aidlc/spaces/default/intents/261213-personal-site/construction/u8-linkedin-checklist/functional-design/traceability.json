@@ -1,0 +1,55 @@
+{
+  "stage": "functional-design",
+  "unit": "u8-linkedin-checklist",
+  "upstream_ids": [
+    "FR1.2",
+    "FR8.1",
+    "FR8.2",
+    "FR8.3",
+    "FR8.4"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.2",
+      "status": "OK",
+      "target": "BR1.2, BR1.5, BR1.7, BR7.3"
+    },
+    {
+      "id": "FR8.1",
+      "status": "OK",
+      "target": "BR1.1, BR1.2, BR1.3, BR1.4, BR1.6, BR1.7, BR2.1, BR2.2, BR2.3, BR6.1, BR7.1, BR7.2, BR7.3, BR7.4, BR7.5"
+    },
+    {
+      "id": "FR8.2",
+      "status": "OK",
+      "target": "BR2.4, BR5.2"
+    },
+    {
+      "id": "FR8.3",
+      "status": "OK",
+      "target": "BR1.5, BR4.1, BR4.2, BR4.3, BR4.5, BR6.2"
+    },
+    {
+      "id": "FR8.4",
+      "status": "OK",
+      "target": "BR3.1, BR3.2, BR3.3, BR4.4, BR5.1, BR5.2, BR5.3, BR5.4, BR6.1"
+    }
+  ],
+  "reverse": [
+    {
+      "id": "BR3.4",
+      "status": "N/A",
+      "target": "NFR11 (data readability); NFR11 is not on this Unit's story-map rows, so it has no upstream row here"
+    },
+    {
+      "id": "BR3.5",
+      "status": "N/A",
+      "target": "NFR11 (data readability); NFR11 is not on this Unit's story-map rows, so it has no upstream row here"
+    },
+    {
+      "id": "BR6.3",
+      "status": "N/A",
+      "target": "FR6.3 and NFR6 (email only in the parenthesis form, no location); owned by U2 and U5 on the story map, kept here so this Unit's outputs never break them"
+    }
+  ]
+}

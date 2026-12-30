@@ -1,0 +1,326 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u6-diagrams",
+  "upstream_ids": [
+    "NFR1.7",
+    "NFR1.13",
+    "NFR2.9",
+    "NFR3.2",
+    "NFR10.33",
+    "NFR3.3",
+    "NFR3.5",
+    "NFR2.8",
+    "NFR1.9",
+    "NFR1.10",
+    "NFR1.3",
+    "NFR1.11",
+    "NFR1.12",
+    "NFR1.6",
+    "NFR1.8",
+    "NFR1.1",
+    "NFR10.13",
+    "NFR10.1",
+    "NFR10.15",
+    "NFR3.1",
+    "NFR4.1",
+    "NFR3.4",
+    "NFR6.18",
+    "NFR6.19",
+    "NFR10.34",
+    "NFR10.35",
+    "NFR5.28",
+    "NFR13.6",
+    "NFR13.7",
+    "NFR8.9",
+    "NFR11.19",
+    "NFR7.8",
+    "NFR2.6",
+    "NFR2.10",
+    "NFR4.3",
+    "NFR12.2",
+    "NFR10.36",
+    "NFR10.37",
+    "NFR8.2",
+    "NFR8.4",
+    "NFR5.1",
+    "NFR5.9",
+    "NFR2.7",
+    "NFR2.3",
+    "NFR2.5",
+    "NFR10.4",
+    "NFR6.7",
+    "NFR6.9",
+    "NFR6.10",
+    "NFR8.6",
+    "NFR10.14",
+    "NFR10.16",
+    "NFR13.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.7",
+      "status": "OK",
+      "target": "monitoring-design.md#slis-and-slos (Lighthouse mobile at least 90 on Home, Work and both guides, on the U6 preview)"
+    },
+    {
+      "id": "NFR1.13",
+      "status": "OK",
+      "target": "cicd-pipeline.md#order-and-what-u6-adds (diagram-elements in verify:built, budgets.test.ts cap case); monitoring-design.md#metrics-and-kpis"
+    },
+    {
+      "id": "NFR2.9",
+      "status": "OK",
+      "target": "monitoring-design.md#slis-and-slos (Lighthouse accessibility at least 95, named audits)"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "monitoring-design.md#browser-checks-chrome-safari-firefox (plays once after 0.8 s, at most 60.8 s); replay.test.ts in cicd-pipeline.md"
+    },
+    {
+      "id": "NFR10.33",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-against-the-3-minute-limit; monitoring-design.md#slis-and-slos (median of 3 local builds, at most 5 s added)"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "infrastructure-specification.md#how-the-host-serves-stylesloops-replaycss (lit default needs no replay file); monitoring-design.md#browser-checks-chrome-safari-firefox (reduced motion)"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "cicd-pipeline.md#failure-modes (narrowed css-motion in verify:built, fails closed)"
+    },
+    {
+      "id": "NFR2.8",
+      "status": "OK",
+      "target": "monitoring-design.md#browser-checks-chrome-safari-firefox (controls absent under reduced motion); diagram-controls in cicd-pipeline.md"
+    },
+    {
+      "id": "NFR1.9",
+      "status": "OK",
+      "target": "infrastructure-specification.md#build-outputs-u6-adds (dist/styles/loops-replay.css, 7,680 B); monitoring-design.md#metrics-and-kpis (6,656 B warning); replay-size in cicd-pipeline.md"
+    },
+    {
+      "id": "NFR1.10",
+      "status": "OK",
+      "target": "infrastructure-specification.md#build-outputs-u6-adds (diagrams.css bundled under /_astro/, 3,072 B); replay-link and css-size in cicd-pipeline.md"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "cicd-pipeline.md#order-and-what-u6-adds (U5 html-size, css-size, page-total in verify:built over the pages with diagrams)"
+    },
+    {
+      "id": "NFR1.11",
+      "status": "OK",
+      "target": "monitoring-design.md#metrics-and-kpis (work-size notify at 57,344 B gzip); cicd-pipeline.md#failure-modes"
+    },
+    {
+      "id": "NFR1.12",
+      "status": "OK",
+      "target": "cicd-pipeline.md#failure-modes (replay-css keyframes check); monitoring-design.md#deliberately-not-monitored"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "infrastructure-specification.md#build-outputs-u6-adds (no .js output; no-js unchanged)"
+    },
+    {
+      "id": "NFR1.8",
+      "status": "OK",
+      "target": "monitoring-design.md#slis-and-slos (CLS at most 0.1 in Lighthouse runs); monitoring-design.md#browser-checks-chrome-safari-firefox (no flash on cold load)"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "monitoring-design.md#slis-and-slos (Lighthouse runs include the diagrams)"
+    },
+    {
+      "id": "NFR10.13",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-against-the-3-minute-limit (build under 60 s)"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-against-the-3-minute-limit (check under 3 min, 10-min timeout unchanged)"
+    },
+    {
+      "id": "NFR10.15",
+      "status": "OK",
+      "target": "cicd-pipeline.md#order-and-what-u6-adds (every problem listed as <page>: <check>: <message> before exit 1)"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md#failure-modes (css-motion refuses motion outside the replay block)"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "monitoring-design.md#slis-and-slos (375 px and 1280 px width check on Home, Work and both guides)"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "monitoring-design.md#browser-checks-chrome-safari-firefox (Pause, Replay restart, legend twice in three browsers)"
+    },
+    {
+      "id": "NFR6.18",
+      "status": "OK",
+      "target": "infrastructure-specification.md#how-the-host-serves-stylesloops-replaycss (same-origin file, CSP header applies, vercel.json unchanged)"
+    },
+    {
+      "id": "NFR6.19",
+      "status": "OK",
+      "target": "cicd-pipeline.md#order-and-what-u6-adds (privacy-css in verify:built)"
+    },
+    {
+      "id": "NFR10.34",
+      "status": "OK",
+      "target": "infrastructure-specification.md#configuration-files (CSP unchanged, no inline style needed); raw.ts SVG fixtures in cicd-pipeline.md"
+    },
+    {
+      "id": "NFR10.35",
+      "status": "N/A",
+      "target": "no hosting effect; enforced inside the test step and verify:built, which Actions and Vercel both run (cicd-pipeline.md#order-and-what-u6-adds): lint block D2 and the replay-css text scan"
+    },
+    {
+      "id": "NFR5.28",
+      "status": "OK",
+      "target": "cicd-pipeline.md#secrets (no secret, no process.env, block D1); cicd-pipeline.md#parity-between-github-actions-and-vercel (no network)"
+    },
+    {
+      "id": "NFR13.6",
+      "status": "OK",
+      "target": "monitoring-design.md#metrics-and-kpis (untraceable-number warnings in every build log)"
+    },
+    {
+      "id": "NFR13.7",
+      "status": "N/A",
+      "target": "no hosting effect; enforced inside the test step and verify:built, which Actions and Vercel both run (cicd-pipeline.md#order-and-what-u6-adds): loop-model and real-data tests"
+    },
+    {
+      "id": "NFR8.9",
+      "status": "OK",
+      "target": "monitoring-design.md#release-smoke-check (item 7: an Every loop link opens its review file)"
+    },
+    {
+      "id": "NFR11.19",
+      "status": "OK",
+      "target": "cicd-pipeline.md#rollback (additive shown.ts change, export not rewritten)"
+    },
+    {
+      "id": "NFR7.8",
+      "status": "N/A",
+      "target": "content review by hand at U9; no pipeline or hosting effect"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "N/A",
+      "target": "no hosting effect; enforced inside the test step and verify:built, which Actions and Vercel both run (cicd-pipeline.md#order-and-what-u6-adds): diagram-shape"
+    },
+    {
+      "id": "NFR2.10",
+      "status": "OK",
+      "target": "monitoring-design.md#slis-and-slos (by-hand A-items on the U6 preview, both modes)"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "monitoring-design.md#slis-and-slos (width check); layout tests in cicd-pipeline.md"
+    },
+    {
+      "id": "NFR12.2",
+      "status": "N/A",
+      "target": "no hosting effect; enforced inside the test step and verify:built, which Actions and Vercel both run (cicd-pipeline.md#order-and-what-u6-adds): svg-ref and css-look"
+    },
+    {
+      "id": "NFR10.36",
+      "status": "OK",
+      "target": "cicd-pipeline.md#order-and-what-u6-adds (src/lib/diagrams/** 80% threshold in the test step)"
+    },
+    {
+      "id": "NFR10.37",
+      "status": "OK",
+      "target": "cicd-pipeline.md#decision-no-new-pipeline-step-u6s-checks-ride-the-existing-ones (built-page checks in verify:built, fixture-tested in Vitest)"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md#rollback (export read only, never rewritten)"
+    },
+    {
+      "id": "NFR8.4",
+      "status": "N/A",
+      "target": "identifier fields stay slugs in the export; no hosting or pipeline effect"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md#secrets (no secret added)"
+    },
+    {
+      "id": "NFR5.9",
+      "status": "OK",
+      "target": "infrastructure-specification.md#deployment (diagrams read only the committed public export)"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "N/A",
+      "target": "no hosting effect; enforced inside the test step and verify:built, which Actions and Vercel both run (cicd-pipeline.md#order-and-what-u6-adds): contrast.test.ts --cr-* pairs"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "cicd-pipeline.md#order-and-what-u6-adds (U5 automatic A-items in verify:built on the pages with diagrams)"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "monitoring-design.md#slis-and-slos (by-hand items repeated on the U6 preview)"
+    },
+    {
+      "id": "NFR10.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md#order-and-what-u6-adds (80% floor kept in the test step)"
+    },
+    {
+      "id": "NFR6.7",
+      "status": "OK",
+      "target": "infrastructure-specification.md#how-the-host-serves-stylesloops-replaycss (replay file served from the site itself; CSP unchanged)"
+    },
+    {
+      "id": "NFR6.9",
+      "status": "N/A",
+      "target": "no hosting effect; enforced inside the test step and verify:built, which Actions and Vercel both run (cicd-pipeline.md#order-and-what-u6-adds): U5 email scans and privacy-css"
+    },
+    {
+      "id": "NFR6.10",
+      "status": "N/A",
+      "target": "U6 adds no external anchor; no hosting or pipeline effect"
+    },
+    {
+      "id": "NFR8.6",
+      "status": "OK",
+      "target": "cicd-pipeline.md#parity-between-github-actions-and-vercel (U5 tracked-link rule unchanged, the only .git-dependent check)"
+    },
+    {
+      "id": "NFR10.14",
+      "status": "OK",
+      "target": "cicd-pipeline.md#order-and-what-u6-adds (views and checks under existing 80% thresholds)"
+    },
+    {
+      "id": "NFR10.16",
+      "status": "OK",
+      "target": "infrastructure-specification.md#configuration-files (inlineStylesheets never, CSP unchanged)"
+    },
+    {
+      "id": "NFR13.3",
+      "status": "OK",
+      "target": "cicd-pipeline.md#order-and-what-u6-adds (shown-list in verify:built with all slots filled)"
+    }
+  ]
+}

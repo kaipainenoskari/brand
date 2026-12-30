@@ -1,0 +1,579 @@
+/*
+ * The Work page (work scene design): the build to explore, and how Oskari
+ * thinks about agents. `.on` is set by the script. Without it the still
+ * picture and the plain list stand in. Nothing here moves by itself.
+ */
+.scene {
+  position: relative;
+}
+.scene .stage {
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+  min-height: 36rem;
+}
+.scene .drawing,
+.scene .agents {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene .drawing {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.scene .still svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene.on .plain,
+.scene [hidden] {
+  display: none;
+}
+.scene .plain {
+  padding-top: var(--space-4);
+}
+
+/* The agents' names, and the name of the curl under the mouse. */
+.agents {
+  overflow: hidden;
+  pointer-events: none;
+}
+.agents span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  text-shadow:
+    0 0 5px var(--bg),
+    0 0 5px var(--bg),
+    0 0 10px var(--bg);
+}
+.agents .is-oskari {
+  color: var(--cr-human);
+}
+.scene .tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* The words beside the ring. */
+.scene .intro,
+.scene .panel {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  width: min(22rem, 27vw);
+}
+.scene .intro {
+  top: 50%;
+  transform: translateY(-58%);
+  pointer-events: none;
+}
+.scene h1,
+.scene h2,
+.research h2,
+.research h3 {
+  max-width: none;
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+.scene h1 {
+  font-size: clamp(2.3rem, 3.9vw, 3.7rem);
+}
+.intro p {
+  margin: 1.2rem 0 0;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+.scene button {
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.scene button:hover {
+  border-color: var(--accent);
+}
+.scene button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.scene .start {
+  margin-top: 1.6rem;
+  pointer-events: auto;
+}
+.scene:not(.on) .start {
+  visibility: hidden;
+}
+.scene:not(.on) .pick,
+.scene.on .listed {
+  display: none;
+}
+
+/* One loop. */
+.scene .panel {
+  top: 5.4rem;
+  bottom: 10.2rem;
+  overflow: auto;
+  padding-right: 1rem;
+  background: var(--bg);
+  box-shadow: 0 0 50px 40px var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.panel p {
+  margin: 0.35rem 0 0;
+}
+.panel .where {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.where span::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  margin-right: 0.9rem;
+  vertical-align: middle;
+  background: var(--line);
+}
+.panel h2 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.9rem, 2.9vw, 2.8rem);
+}
+.panel h2:focus {
+  outline: 0;
+}
+.panel .line,
+.panel .writer {
+  margin-top: 0.8rem;
+  color: var(--muted);
+}
+.panel ol {
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.panel li {
+  position: relative;
+  padding: 0 0 1.3rem 1.9rem;
+}
+.panel li::before {
+  content: '';
+  position: absolute;
+  top: 0.38rem;
+  left: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2.5px solid var(--cr-signal);
+  border-radius: 50%;
+}
+.panel li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.55rem;
+  bottom: -0.1rem;
+  left: 0.42rem;
+  width: 1px;
+  background: var(--line);
+}
+.panel h3 {
+  margin: 0;
+  color: var(--cr-signal);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.panel .ahead::before {
+  border-color: var(--rule);
+}
+.panel .bad h3 {
+  color: var(--cr-review);
+}
+.panel .bad:not(.ahead)::before {
+  border-color: var(--cr-review);
+}
+.panel li p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.panel li .why {
+  margin: 0.35rem 0 0;
+  color: inherit;
+  font-size: inherit;
+}
+.panel li a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+.panel .out {
+  padding-left: 1.9rem;
+}
+.panel .gold {
+  color: var(--cr-human);
+  font-weight: 600;
+}
+.panel .moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+  padding: 0.3rem 0.3rem 0.5rem;
+}
+
+/* The rail: one button for every loop, one dot for every check. */
+.scene .bar {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1.5rem;
+  padding: 0.4rem 1.5rem 0.6rem;
+  background: var(--bg);
+  box-shadow: 0 0 16px 14px var(--bg);
+}
+.scene .rail {
+  position: relative;
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  gap: 0.45rem;
+  width: 100%;
+  overflow-x: auto;
+  padding: 5px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+}
+.scene .key {
+  display: flex;
+  flex-wrap: wrap;
+  order: 1;
+  flex: 1;
+  gap: 0 1.1rem;
+  max-width: none;
+  margin: 0;
+  padding-left: 0.6rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.key span {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 0.4rem;
+}
+.group > span {
+  display: block;
+  padding-left: 0.35rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+.group > div {
+  display: flex;
+  align-items: flex-end;
+}
+.scene .rail button {
+  display: flex;
+  flex: none;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 3px;
+  width: 24px;
+  height: 56px;
+  padding: 0 0 9px;
+  border: 0;
+  border-bottom: 2px solid var(--rule);
+  border-radius: 0;
+}
+.scene .rail button:hover {
+  background: #161a20;
+}
+.scene .rail .now {
+  border-color: var(--text);
+}
+.scene .rail [aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #1a2027;
+}
+.bar i {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cr-signal);
+}
+.bar .fixed {
+  border: 2px solid var(--cr-signal);
+  background: none;
+}
+.bar .open {
+  border-radius: 0;
+  transform: rotate(45deg);
+  background: var(--cr-review);
+}
+.bar .gold {
+  width: 9px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--cr-human);
+}
+/* A narrower screen has just enough room for every loop. */
+@media (min-width: 901px) and (max-width: 1360px) {
+  .scene .bar {
+    padding-inline: 0.75rem;
+  }
+  .scene .rail {
+    gap: 2px;
+  }
+}
+.scene .pause {
+  order: 2;
+  min-width: 5rem;
+  background: var(--bg);
+}
+.scene .now-step {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 10.2rem;
+  z-index: 2;
+  margin: 0;
+  background: var(--bg);
+  box-shadow: 0 0 6px 6px var(--bg);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.picked .now-step {
+  visibility: hidden;
+}
+
+/* How Oskari thinks about agents. */
+.research {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 7rem clamp(1.25rem, 5vw, 4.5rem) 3rem;
+}
+.research p {
+  max-width: 36rem;
+  margin: 0.7rem 0 0;
+}
+.research > h2 {
+  max-width: 17ch;
+  font-size: clamp(2.1rem, 3.9vw, 3.6rem);
+}
+.research .small {
+  max-width: none;
+  font-size: 1.6rem;
+}
+.research > p,
+.to-record p {
+  max-width: 34rem;
+  color: var(--muted);
+}
+.research > .lead {
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
+}
+.research ol,
+.research ul {
+  display: grid;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.loose ol {
+  gap: 6.5rem;
+}
+.research h3 {
+  max-width: 24ch;
+  font-size: clamp(1.6rem, 2.7vw, 2.5rem);
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.research .asks {
+  gap: 1.5rem;
+  margin: 1.6rem 0 4.5rem;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.asks span {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.research .others {
+  margin: 1.4rem 0 5rem;
+}
+.others li {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  align-items: center;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--rule);
+}
+.others span {
+  color: var(--muted);
+}
+.others a,
+.to-record a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 600;
+}
+.to-record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding: 2.6rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* The words go below the picture; src/lib/diagrams/scene.ts has the same width. */
+@media (max-width: 900px) {
+  .scene {
+    --stage: max(100vh, 36rem);
+    --picture: 47vh;
+  }
+  @supports (height: 1svh) {
+    .scene {
+      --stage: max(100svh, 36rem);
+      --picture: 47svh;
+    }
+  }
+  .scene .stage {
+    height: var(--stage);
+  }
+  .scene .drawing,
+  .scene .agents {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    height: var(--picture);
+  }
+  /* The ring stands right of the middle in the still picture: here it is centred and larger. */
+  .scene .still svg {
+    left: calc(50% - var(--picture) * 1.135);
+    width: calc(var(--picture) * 1.76);
+    max-width: none;
+    height: calc(var(--picture) * 1.1);
+  }
+  .scene .intro,
+  .scene .panel {
+    top: var(--picture);
+    right: 0;
+    left: 0;
+    width: auto;
+    padding: 0 1.25rem;
+  }
+  .scene .intro {
+    transform: none;
+  }
+  .scene h1 {
+    font-size: 2.05rem;
+  }
+  .intro p {
+    margin-top: 0.7rem;
+    font-size: 1.0625rem;
+  }
+  .scene .start {
+    margin-top: 0.9rem;
+  }
+  .scene .panel {
+    bottom: 8rem;
+    box-shadow: none;
+  }
+  .scene .bar {
+    padding: 0 0 0.4rem;
+    box-shadow: none;
+  }
+  .scene .rail {
+    justify-content: flex-start;
+    padding: 5px 1.25rem;
+  }
+  .scene .rail button {
+    width: 28px;
+  }
+  .scene .pause {
+    position: absolute;
+    bottom: calc(var(--stage) - var(--picture));
+    left: 0;
+    min-width: 0;
+    padding: 0 0.6rem 0 1.25rem;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .scene .key {
+    gap: 0 0.7rem;
+    padding: 0 1.25rem;
+    font-size: 0.75rem;
+  }
+  .scene .now-step {
+    display: none;
+  }
+  .agents span {
+    font-size: 0.8125rem;
+  }
+  .research {
+    padding-top: 4.5rem;
+  }
+  .loose ol {
+    gap: 3.2rem;
+  }
+  .others li {
+    grid-template-columns: 1fr;
+    padding-bottom: 0.7rem;
+  }
+}
+@media (max-width: 900px) and (max-height: 700px) {
+  .scene {
+    --stage: 47rem;
+    --picture: 19rem;
+  }
+  .scene h1 {
+    font-size: 1.8rem;
+  }
+}

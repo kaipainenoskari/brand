@@ -1,0 +1,242 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u7-github-profile",
+  "upstream_ids": [
+    "NFR5.11",
+    "NFR5.24",
+    "NFR6.11",
+    "NFR6.14",
+    "NFR7.6",
+    "NFR8.7",
+    "NFR9.1",
+    "NFR10.17",
+    "NFR10.23",
+    "NFR11.6",
+    "NFR11.10",
+    "NFR10.18",
+    "NFR10.19",
+    "NFR10.21",
+    "NFR5.12",
+    "NFR5.13",
+    "NFR5.2",
+    "NFR5.15",
+    "NFR5.14",
+    "NFR5.16",
+    "NFR5.18",
+    "NFR5.19",
+    "NFR5.20",
+    "NFR5.21",
+    "NFR5.22",
+    "NFR5.23",
+    "NFR11.8",
+    "NFR11.9",
+    "NFR11.7",
+    "NFR6.12",
+    "NFR6.13",
+    "NFR13.4",
+    "NFR5.17",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR5.1",
+    "NFR5.4",
+    "NFR10.20",
+    "NFR10.22"
+  ],
+  "coverage": [
+    {
+      "id": "NFR5.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md#setting-up-github-by-hand (token table, 90-day expiry); #token-rotation; #runs-against-real-github-in-build-and-test (runs 3 to 5)"
+    },
+    {
+      "id": "NFR5.24",
+      "status": "N/A",
+      "target": "Zod answer schemas in scripts/github/api.ts; no infrastructure resource"
+    },
+    {
+      "id": "NFR6.11",
+      "status": "N/A",
+      "target": "render rule BR1.7 in src/lib/github; no infrastructure resource"
+    },
+    {
+      "id": "NFR6.14",
+      "status": "N/A",
+      "target": "render rule; no infrastructure resource"
+    },
+    {
+      "id": "NFR7.6",
+      "status": "N/A",
+      "target": "pre-launch content review list (U9); no infrastructure resource"
+    },
+    {
+      "id": "NFR8.7",
+      "status": "N/A",
+      "target": "import lint in eslint.config.ts, run inside bun run check; no infrastructure resource"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-and-cost (free minutes on a public repository, no schedule, 15/5-minute limits recorded at Build and Test)"
+    },
+    {
+      "id": "NFR10.17",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-push-workflow-and-vercel (profile:check under 5 s; check.yml under 3 minutes, 10-minute timeout kept)"
+    },
+    {
+      "id": "NFR10.23",
+      "status": "Deferred",
+      "target": "cicd-pipeline.md#runs-against-real-github-in-build-and-test (six runs designed; Oskari chose A, message 47140562: run 1 and a BR3.3-refused start from main run at U7 Build and Test; runs 2 to 6 are a U9 launch checklist item done at the first publish)"
+    },
+    {
+      "id": "NFR11.6",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-push-workflow-and-vercel (profile:check in every check; out/github in .prettierignore)"
+    },
+    {
+      "id": "NFR11.10",
+      "status": "N/A",
+      "target": "byte compare in src/lib/github/compare.ts; no infrastructure resource"
+    },
+    {
+      "id": "NFR10.18",
+      "status": "N/A",
+      "target": "purity lint for src/lib/github, run inside bun run check; no infrastructure resource"
+    },
+    {
+      "id": "NFR10.19",
+      "status": "N/A",
+      "target": "Vitest setupFiles throwing fetch; no infrastructure resource"
+    },
+    {
+      "id": "NFR10.21",
+      "status": "OK",
+      "target": "cicd-pipeline.md#decision-no-cache-in-the-job-that-holds-the-token-the-bun-setup-included (workflow test gains the no-cache rule); #the-push-workflow-and-vercel (test reads check.yml too)"
+    },
+    {
+      "id": "NFR5.12",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (environment: profile); cicd-pipeline.md#setting-up-github-by-hand (Environment branch rule main, created before the first run); #runs-against-real-github-in-build-and-test (run 1)"
+    },
+    {
+      "id": "NFR5.13",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (PROFILE_TOKEN only in the publish step env); cicd-pipeline.md#secrets"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md#secrets (.env unused; token never on the computer)"
+    },
+    {
+      "id": "NFR5.15",
+      "status": "OK",
+      "target": "cicd-pipeline.md#secrets (no secret on Oskari's computer, in check.yml or Vercel); #token-rotation (token never saved locally)"
+    },
+    {
+      "id": "NFR5.14",
+      "status": "N/A",
+      "target": "code-level control in scripts/github/api.ts and publish.ts (security-design.md); the pipeline adds only the summary file as the one written file: cicd-pipeline.md#the-profile-workflow-file (job summary)"
+    },
+    {
+      "id": "NFR5.16",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (workflow_dispatch only, contents: read, concurrency profile, job 15 min, step 5 min)"
+    },
+    {
+      "id": "NFR5.18",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (persist-credentials false, frozen install, guard reads GITHUB_REF, no expression in run, publish last)"
+    },
+    {
+      "id": "NFR5.19",
+      "status": "N/A",
+      "target": "adapter request rule in scripts/github/api.ts (security-design.md \"The adapter's requests\"); no infrastructure resource"
+    },
+    {
+      "id": "NFR5.20",
+      "status": "N/A",
+      "target": "request headers set in scripts/github/api.ts; no infrastructure resource"
+    },
+    {
+      "id": "NFR5.21",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (30-second calls bounded by the 5-minute step and 15-minute job); cicd-pipeline.md#run-time-and-cost"
+    },
+    {
+      "id": "NFR5.22",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (concurrency cancel-in-progress false, no workflow-level retry); cicd-pipeline.md#rollback-and-stopping (rerun by hand)"
+    },
+    {
+      "id": "NFR5.23",
+      "status": "N/A",
+      "target": "error shaping in scripts/github/api.ts; no infrastructure resource"
+    },
+    {
+      "id": "NFR11.8",
+      "status": "N/A",
+      "target": "blob sha guard in the README write (BR5.2); no infrastructure resource"
+    },
+    {
+      "id": "NFR11.9",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (job summary holds the report lines); cicd-pipeline.md#rollback-and-stopping (partial failure and outcome unknown)"
+    },
+    {
+      "id": "NFR11.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (concurrency queues a second run); cicd-pipeline.md#rollback-and-stopping (rerun is safe)"
+    },
+    {
+      "id": "NFR6.12",
+      "status": "N/A",
+      "target": "commit author set in the README write (BR5.2); no infrastructure resource"
+    },
+    {
+      "id": "NFR6.13",
+      "status": "N/A",
+      "target": "profile update body (BR2.2); no infrastructure resource"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "N/A",
+      "target": "render rule BR1.4; no infrastructure resource"
+    },
+    {
+      "id": "NFR5.17",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (same SHAs as check.yml, package-manager-cache false); cicd-pipeline.md#decision-no-cache-in-the-job-that-holds-the-token-the-bun-setup-included (no-cache true)"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (bun install --frozen-lockfile)"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "N/A",
+      "target": "Dependabot alerts and secret scanning are repository settings already on (U1); no change in this Unit"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md#secrets (no secret committed; token pasted straight into the Environment)"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-profile-workflow-file (actions pinned to the full SHAs of check.yml with version comments)"
+    },
+    {
+      "id": "NFR10.20",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-push-workflow-and-vercel (80% folder floors run in bun run test in check.yml, on Vercel and in profile.yml)"
+    },
+    {
+      "id": "NFR10.22",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-push-workflow-and-vercel (profile:check after writing:check in check; Vercel build fails on stale out/github)"
+    }
+  ]
+}

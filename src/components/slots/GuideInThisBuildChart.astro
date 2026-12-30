@@ -1,0 +1,19 @@
+---
+import type { LoopRow, RunningTotalRow } from '../../lib/site/types.ts';
+import LoopChart from '../diagrams/LoopChart.astro';
+
+/** The guide-in-this-build-chart slot: the compact loop chart, marking the worked step (FR4.4). */
+interface Props {
+  data: { running: readonly RunningTotalRow[]; row: LoopRow | undefined };
+}
+
+const { data } = Astro.props;
+---
+
+<LoopChart
+  size="compact"
+  running={data.running}
+  row={data.row}
+  slotName="guide-in-this-build-chart"
+  page={Astro.url.pathname}
+/>

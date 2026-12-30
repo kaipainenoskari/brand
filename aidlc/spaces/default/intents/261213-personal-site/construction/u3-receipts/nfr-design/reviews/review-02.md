@@ -1,0 +1,28 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Date:** 2026-12-17
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261213-personal-site/construction/u3-receipts/nfr-design/logical-components.md > Components table (Timeline builder) and Revision 2 data flow | The extended digest (R-38a) hashes `agents`, `context` and each lap's `fixSource`. Those are built per timeline step, and the step list comes from `scripts/receipts/timeline.ts`, which is listed as "command" only. The text says the build "recomputes the extended digest from disk with the same readers", but the build and U9 cannot import `scripts/` (Node, no `Bun.*`). Neither the revision 2 flow nor the diagram shows the timeline builder or its inputs (the state file's Stage Progress and the review file listing). R-31a also needs `unit-started` and `unit-completed` events to decide whether a Construction step is done, and `timeline.ts` has no such input in this design | Move the step-list part of the timeline (steps, step keys, folders, done state) into a pure module under `src/lib/receipts/`, with the fact readers and the build's staleness check calling it. Add it to the Components table and to both revision 2 data-flow versions. Say which module takes the events for R-31a | New |
+| R-02 | Major | aidlc/spaces/default/intents/261213-personal-site/construction/u3-receipts/nfr-design/security-design.md > Revision 2 patterns table, Slugs and Proof by link rows | NFR8.3 asks that `agents` and `context` hold only repo-relative paths that exist at build time. The revision 2 design only says "strict objects" for it. The surviving v1 "Proof by link" row covers receipts, steps, decisions and findings only. It does not cover agent, context, lap or event hrefs. Nothing says these hrefs go through `link.ts` (no `..`, no absolute or backslash paths), and nothing adds them to the `verify:built` existence check | Add a pattern for NFR8.3: the schema pattern-checks every agents, context and lap-link href as a repo-relative path, and `verify:built` (or a build-time check) confirms it exists. Name the component that owns it and who fails when a path is missing (U3 or U9) | New |
+| R-03 | Minor | aidlc/spaces/default/intents/261213-personal-site/construction/u3-receipts/nfr-design/logical-components.md > Revision 2 mermaid diagram vs text version | The mermaid syntax is valid, and its nodes match the Revision 2 components. But the text says the digest covers laps' `fixSource`, and `DG` has no edge from the lap reader or the loop functions. The diagram has no timeline node (see the first Major). The v1 diagram above it is not marked replaced, though it still shows "timeline and loop" and the old digest | Add the missing edges to `DG`. Mark the v1 data-flow diagram as superseded by the revision 2 one | New |
+| R-04 | Minor | aidlc/spaces/default/intents/261213-personal-site/construction/u3-receipts/nfr-design/security-design.md > "One digest set", "Review fixes (iteration 1) > Digest" and "Precise contracts" | Superseded v1 statements remain without a marker and now contradict revision 2. They say `digest(files)` is pure and the fixture hash test, with no facts input. They say `RecordFormatError` is raised "only" by a broken table or an unreadable file, but revision 2 also raises it for audit events, slugs and review verdicts. They say "v2 schema" and the version message mentions only the format line, while revision 2 adds `countingRuleVersion: 2` | Mark these lines superseded by revision 2 contracts 1 to 4 and by the revision 2 failure table. Say the loader's one-line message covers `countingRuleVersion` as well as `formatVersion` | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261213-personal-site/construction/u3-receipts/nfr-design/logical-components.md > Revision 2 components table vs functional-design/functional-spec.md "What changes in existing code" | The functional spec places the readers at `scripts/receipts/events.ts`, `laps.ts` and `agents.ts`. The design places them at `src/lib/receipts/facts/` (as TS-10 does). The design never says it overrides the functional file table. A developer reading both could build in the wrong place | State that the `facts/` paths from TS-10 replace the functional spec's file table | New |
+| R-06 | Minor | aidlc/spaces/default/intents/261213-personal-site/construction/u3-receipts/nfr-design/security-design.md > Loud on format drift row and Coverage, revision 2 | C-06.2 requires real-record assertions that every non-null `approval` points to a `byOskari` event and that no U2 step has a `checkpoint` approval. The design lists only "at least one `byOskari` gate approval". Contract 3's `totalsSeries` is not the name used in `logical-components.md` (`totals.ts`, R-36) | List the C-06.2 real-record assertions in the design. Use one function name for the totals series | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+|---|---|---|
+| none listed for this stage | not run | Cross-references checked by hand against rules.md R-26 to R-38a, security-requirements.md revision 2 and TS-10 |
+
+### Summary
+
+Every revision 2 NFR has a pattern or component, except NFR8.3's path and existence check, which is thin. The two Majors are fixable without redesign: the timeline step list must be reachable from the build for the extended digest to be recomputed, and the hrefs in agents and context need an explicit validation pattern. The count is 2 Major and 4 Minor, which meets the READY rule, but both Majors should be fixed before code generation.

@@ -1,0 +1,28 @@
+---
+import type { ThreadPayload } from '../../lib/site/views/thread.ts';
+import '../../styles/diagrams.css';
+import '../../styles/thread.css';
+
+/**
+ * Home's thread (home loop story design): the section, its data for the
+ * script, and the script. Everything inside reads as an ordinary page until
+ * the script takes over.
+ */
+interface Props {
+  payload: ThreadPayload;
+  slotName: string;
+  label: string;
+}
+
+const { payload, slotName, label } = Astro.props;
+---
+
+<section
+  class="thread story"
+  aria-label={label}
+  data-slot={slotName}
+  data-thread={JSON.stringify(payload)}
+>
+  <slot />
+</section>
+<script src="../../scripts/thread.ts"></script>

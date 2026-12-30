@@ -1,0 +1,23 @@
+---
+import type { GuideListView } from '../lib/site/types.ts';
+import DiagramSlot from './DiagramSlot.astro';
+
+/** One guide on the Guides page: its title and gist beside its drawing. */
+interface Props {
+  guide: GuideListView['guides'][number];
+}
+
+const { guide } = Astro.props;
+---
+
+<article class="guide-row">
+  <div>
+    <h2>
+      <a class="title" href={guide.href} data-testid="guide-link">
+        {guide.title}
+      </a>
+    </h2>
+    <p class="gist">{guide.gist}</p>
+  </div>
+  <DiagramSlot name="guide-card-thumbnail" variant={guide.variant} />
+</article>

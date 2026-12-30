@@ -1,0 +1,34 @@
+---
+import type { Part } from '../../lib/diagrams/types.ts';
+
+/**
+ * Draws laid-out parts as SVG elements (u6 Step 13): a dynamic tag with its
+ * attribute record, its classes and its text, escaped by Astro. Only the
+ * wide SVG carries the `data-*` attributes.
+ */
+interface Props {
+  parts: readonly Part[];
+  wide?: boolean;
+}
+
+const { parts, wide = false } = Astro.props;
+
+function attributes(part: Part): Record<string, string | number> {
+  return {
+    ...part.attrs,
+    ...(part.classes.length === 0 ? {} : { class: part.classes.join(' ') }),
+    ...(wide && part.num !== undefined
+      ? { 'data-key': part.num.key, 'data-value': part.num.value }
+      : {}),
+  };
+}
+
+const drawn = parts.map((part) => ({ part, Tag: part.tag, attrs: attributes(part) }));
+---
+
+{drawn.map(({ part, Tag, attrs }) => (
+  <Tag {...attrs}>
+    {part.text}
+    {part.children !== undefined && <Astro.self parts={part.children} wide={wide} />}
+  </Tag>
+))}

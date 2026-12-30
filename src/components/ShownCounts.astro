@@ -1,0 +1,24 @@
+---
+import type { ShownNumber } from '../lib/receipts/proof.ts';
+import ShownCount from './ShownCount.astro';
+
+/** ShownCounts joined by " · " (BR5.1); nothing at all when there are none. */
+interface Props {
+  numbers: readonly (ShownNumber | undefined)[];
+  class?: string;
+}
+
+const { numbers, class: className } = Astro.props;
+const present = numbers.filter((number): number is ShownNumber => number !== undefined);
+---
+
+{present.length > 0 && (
+  <span class:list={['counts', className]}>
+    {present.map((number, index) => (
+      <>
+        {index > 0 && <span aria-hidden="true">·</span>}
+        <ShownCount number={number} />
+      </>
+    ))}
+  </span>
+)}

@@ -1,0 +1,99 @@
+# A copy of src/data/brand.yaml as of U8 Code Generation, with the photo removed,
+# the fixture email, and the identity line replaced by a neutral draft, so the
+# 19-problem tests do not break when the real drafts are filled in (u8 plan,
+# Resolved contradiction 4). Every draft path and 1900-01 date is kept.
+profile:
+  handle: kaipainenoskari
+  name: Oskari Kaipainen
+  identityLine: 'TODO: identity line'
+  currentRole: 'TODO: current role'
+  nowLine: 'TODO: the "now" line for the GitHub README'
+  shortBio: 'TODO: short bio, at most 160 characters'
+  longBio: 'TODO: long bio, plain text, blank lines between paragraphs'
+  atSmartly: 'TODO: At Smartly, own practice and lessons only (C-04)'
+  email: someone(at)example.test
+  links:
+    github: https://github.com/kaipainenoskari
+    linkedin: 'TODO: LinkedIn profile URL'
+    site: 'TODO: site URL once the domain is chosen'
+
+claims:
+  - id: ownership
+    label: Ownership
+    statement: 'TODO: claim statement'
+    summary: 'TODO: claim summary, up to two sentences'
+    receiptKeys: [stages-done, decisions, review-findings]
+    link:
+      text: See the record
+      href: /work#timeline
+  - id: trust
+    label: Trust
+    statement: 'TODO: claim statement'
+    summary: 'TODO: claim summary, up to two sentences'
+    receiptKeys: [review-findings]
+    link:
+      text: See the record
+      href: /work#findings
+  - id: applied-ai
+    label: Applied AI
+    statement: 'TODO: claim statement'
+    summary: 'TODO: claim summary, up to two sentences'
+    receiptKeys: []
+    link:
+      text: See the notes
+      href: /guides#notes
+  - id: scaling-to-team
+    label: Scaling to team
+    statement: 'TODO: claim statement'
+    summary: 'TODO: claim summary, up to two sentences'
+    receiptKeys: []
+    link:
+      text: See 'At Smartly'
+      href: /about#at-smartly
+
+experience:
+  - id: smartly
+    organisation: Smartly
+    role: 'TODO: role title'
+    start: 1900-01
+    summary: 'TODO: dates; one-line summary, own practice only (C-04)'
+  - id: bonwal-oy
+    organisation: Bonwal Oy
+    role: 'TODO: role title'
+    start: 1900-01
+    end: 1900-01
+    summary: 'TODO: dates; one-line summary'
+  - id: aalto-course-assistant
+    organisation: Aalto
+    role: Course assistant
+    start: 1900-01
+    end: 1900-01
+    summary: 'TODO: dates; one-line summary'
+  - id: software-project-3
+    organisation: Software Project 3
+    role: Scrum Master
+    start: 1900-01
+    end: 1900-01
+    summary: 'TODO: dates; one-line summary of the Scrum Master role, no client detail (C-03)'
+
+education:
+  - id: msc
+    degree: MSc
+    institution: 'TODO: dates; institution'
+    start: 1900-01
+    end: 1900-01
+  - id: bsc
+    degree: BSc
+    institution: 'TODO: dates; institution'
+    start: 1900-01
+    end: 1900-01
+
+projects:
+  - id: chess-prep
+    name: Chess Prep
+    oneLine: 'TODO: one-line description'
+    url: 'TODO: project URL'
+  - id: lichess-move-db
+    name: lichess-move-db
+    oneLine: 'TODO: one-line description'
+    url: 'TODO: project URL'

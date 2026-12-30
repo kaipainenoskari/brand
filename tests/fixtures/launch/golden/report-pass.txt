@@ -1,0 +1,50 @@
+
+Launch check
+PASS   1. Identity line and current role match
+  BY HAND  Confirm on LinkedIn: the headline is the identity line, and the current position's title is 'Software Engineer'
+PASS   2. Experience and education entries match
+        note: README: not in the README, by design (it mirrors Home)
+  BY HAND  Confirm on LinkedIn: each experience section matches out/linkedin.md, and education matches the About page
+PASS   3. Every claim links to its proof
+  BY HAND  Confirm on LinkedIn: About makes no claim the site does not back, and Featured links to the site
+PASS   4. Site, GitHub profile and LinkedIn link to each other
+  BY HAND  Confirm on LinkedIn: contact info lists the site 'https://example.test/' and GitHub 'https://github.com/example-person'
+PASS   5. No untraceable number, enough receipts
+PASS   6. Guides and Work link both ways; guides stand alone
+        note: worked steps: proved by bun run check
+PASS   7. Nothing left in draft
+PASS   8. Receipts are current
+
+By hand (these never fail the check)
+LinkedIn
+  [ ] Headline matches out/linkedin.md
+  [ ] About matches out/linkedin.md
+  [ ] Experience: Example Oy matches out/linkedin.md
+  [ ] Experience: First Oy matches out/linkedin.md
+  [ ] Featured matches out/linkedin.md
+  [ ] Photo
+  [ ] Banner
+  [ ] GitHub pinned repositories
+  [ ] Contact info: email in LinkedIn's own field, never in About
+  [ ] LinkedIn links to the site and to GitHub.
+Before announcing
+  [ ] Publish the GitHub profile (profile workflow, from main) after the last content change, and check the live profile shows out/github/README.md.
+  [ ] Do GitHub publish runs 2 to 6 (NFR10.23): real token; read-only Contents token (must stop at the push check; note a 3xx answer if one comes); token without Profile write (must stop at the probe); a start from another branch (must not reach publish).
+  [ ] Paste out/linkedin.md into LinkedIn, run bun run linkedin:published, commit both files and push with check.yml green.
+  [ ] Confirm the four limits and how an emoji is counted in LinkedIn's profile editor, and update the notes in src/lib/linkedin/limits.ts.
+Content review
+  Read each for C-01 to C-04, C-06, NFR7 and NFR13: no unpublished thesis detail, the talk source credited, no client identity, no Smartly internal names, numbers or customers, every claim about this build backed by the record, no vendor product named as "the" way.
+  [ ] Read src/data/brand.yaml: the job title is "Software Engineer", and profile.currentRole is a bare title equal to the ongoing entry's role and the README Now block.
+  [ ] Read the guides and notes in src/content/guides and src/content/notes.
+  [ ] Read src/data/home-story.yaml, and rewrite the scroll story in your own words.
+  [ ] Read src/data/step-lines.yaml, and replace its placeholder wording.
+  [ ] Read the headings and labels in src/pages/, src/components/ and src/layouts/, and the fixed text in src/lib/site/copy.ts.
+  [ ] Read src/lib/diagrams/general.ts (the general diagrams' words).
+  [ ] Read src/lib/github/copy.ts.
+  [ ] Read src/lib/linkedin/copy.ts and src/lib/linkedin/limits.ts.
+Housekeeping
+  No leftover temporary files in out/
+  [ ] Decide on robots.txt (open since U5), or leave it to the Operation phase.
+  [ ] Tag the launch commit by hand and push the tag.
+
+Launch check: 8 of 8 automatic items pass; 24 by-hand items to confirm. Ready once the by-hand items are done.

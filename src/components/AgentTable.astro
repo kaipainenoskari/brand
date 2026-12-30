@@ -1,0 +1,70 @@
+---
+import { AGENT_TABLE_CAPTION, RECORD_LINK } from '../lib/site/copy.ts';
+import type { AgentsView } from '../lib/site/types.ts';
+import ShownCount from './ShownCount.astro';
+
+/** The agent graph's text version (FR2.8): agents, shared context, then the lines. */
+interface Props {
+  view: AgentsView;
+}
+
+const { view } = Astro.props;
+---
+
+<div class="table-wrap" role="region" tabindex="0" aria-label={AGENT_TABLE_CAPTION}>
+  <table>
+    <caption>{AGENT_TABLE_CAPTION}</caption>
+    <thead>
+      <tr>
+        <th scope="col">role</th>
+        <th scope="col">agent</th>
+        <th scope="col">worked</th>
+        <th scope="col">record</th>
+      </tr>
+    </thead>
+    <tbody>
+      {view.agents.map((agent) => (
+        <tr>
+          <td>{agent.role}</td>
+          <th scope="row" class="step-name">
+            {agent.name}
+          </th>
+          <td>
+            <ShownCount number={agent.runs} />
+          </td>
+          <td>
+            <a href={agent.href} data-testid="agent-record-link">
+              {RECORD_LINK}
+            </a>
+          </td>
+        </tr>
+      ))}
+      {view.context.map((context) => (
+        <tr>
+          <td>context</td>
+          <th scope="row">{context.label}</th>
+          <td>
+            <ShownCount number={context.files} />
+          </td>
+          <td>
+            <a href={context.href} data-testid="context-record-link">
+              {RECORD_LINK}
+            </a>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+{view.lines.length > 0 && (
+  <ul class="lines-list">
+    {view.lines.map((line) => (
+      <li>
+        {line.from} {line.verb} {line.to},{' '}
+        <a href={line.href} data-testid="agent-line-link">
+          {RECORD_LINK}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}

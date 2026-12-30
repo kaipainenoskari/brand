@@ -1,0 +1,40 @@
+/*
+ * The loose thread that runs beside a list and curls at each `data-curl`
+ * (work scene and reading pages designs). src/lib/diagrams/loose.ts has the
+ * same widths.
+ */
+.loose {
+  position: relative;
+  margin-top: 3.5rem;
+  padding: 0 0 6rem 16rem;
+}
+.loose svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 210px;
+  height: 100%;
+  overflow: visible;
+}
+.loose path {
+  fill: none;
+  stroke: var(--cr-signal);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.loose svg > path {
+  stroke: var(--rule);
+  stroke-width: 1.5;
+}
+@media (max-width: 900px) {
+  .loose {
+    padding-left: 3.2rem;
+  }
+  .loose svg {
+    width: 36px;
+  }
+  .loose path {
+    stroke-width: 2;
+  }
+}

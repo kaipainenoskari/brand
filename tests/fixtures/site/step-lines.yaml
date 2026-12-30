@@ -1,0 +1,14 @@
+# Step lines for the site fixture export (tests/fixtures/site/receipts.json).
+story:
+  - The first story paragraph.
+  - The second story paragraph.
+
+units:
+  u1-demo: Demo piece
+
+lines:
+  ideation/intent-capture#1: Settled who the site is for.
+  ideation/rough-mockups#1: Sketched the pages.
+  inception/requirements-analysis#1: Wrote the requirements.
+  construction/u1-demo/functional-design#1: 'TODO: a line for this step'
+  ideation/unknown-stage#1: A line for a step that is not in the export.

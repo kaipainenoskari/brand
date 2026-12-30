@@ -59,6 +59,8 @@
 <!-- Example: - NEVER throw exceptions across service layer boundaries (affirmed 2026-05-17) -->
 
 
+- NEVER commit the GitHub token or any other secret; keep secrets in repository or host secrets. (affirmed 2026-12-13)
+
 ## Mandated
 
 <!-- Populated by practices-discovery affirmation gate. -->

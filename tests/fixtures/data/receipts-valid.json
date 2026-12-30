@@ -1,0 +1,124 @@
+{
+  "formatVersion": 2,
+  "countingRuleVersion": 3,
+  "generatedAt": "2026-12-15T10:00:00.000Z",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "recordsDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "receipts": [
+    {
+      "key": "stages-done",
+      "count": 7,
+      "unit": "stages",
+      "sourcePath": "tests/fixtures/records/stage-progress.md"
+    },
+    {
+      "key": "decisions",
+      "count": 1,
+      "unit": "decisions",
+      "sourcePath": "tests/fixtures/record"
+    },
+    {
+      "key": "reviews",
+      "count": 1,
+      "unit": "reviews",
+      "sourcePath": "tests/fixtures/record"
+    }
+  ],
+  "timeline": [
+    {
+      "stepKey": "ideation/intent-capture#1",
+      "phase": "ideation",
+      "stage": "intent-capture",
+      "stageName": "Intent Capture",
+      "unit": null,
+      "attempt": 1,
+      "order": 0,
+      "done": true,
+      "waiting": false,
+      "reopened": false,
+      "decisions": [
+        {
+          "question": "What is the goal",
+          "letters": ["A"],
+          "choice": "Ship a site",
+          "recommended": true,
+          "note": null,
+          "questionsPath": "tests/fixtures/record/ideation/intent-capture/intent-capture-questions.md"
+        }
+      ],
+      "findingRefs": [],
+      "recordPath": "tests/fixtures/record/ideation/intent-capture"
+    }
+  ],
+  "findings": [],
+  "totals": [
+    {
+      "stepKey": "ideation/intent-capture#1",
+      "decisions": 1,
+      "findingsRaised": 0,
+      "findingsSettled": 0,
+      "reviews": 1
+    }
+  ],
+  "loops": [
+    {
+      "stepKey": "ideation/intent-capture#1",
+      "exit": "approved",
+      "approval": {
+        "kind": "gate",
+        "at": "2026-12-14T09:15:00Z",
+        "href": "tests/fixtures/record/aidlc-state.md"
+      }
+    }
+  ],
+  "laps": [
+    {
+      "lapRef": "ideation/intent-capture#1/lap-1",
+      "stepKey": "ideation/intent-capture#1",
+      "lap": 1,
+      "verdict": "READY",
+      "findings": 0,
+      "reviewer": "aidlc-product-lead-agent",
+      "cause": "first",
+      "fixSource": null,
+      "at": "2026-12-14T09:10:00Z",
+      "reviewHref": "tests/fixtures/record/ideation/intent-capture/reviews/review-02.md"
+    }
+  ],
+  "agents": [
+    {
+      "runRef": "ideation/intent-capture#1/lead-1",
+      "stepKey": "ideation/intent-capture#1",
+      "role": "lead",
+      "agent": "orchestrator",
+      "kind": "stage-lead",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    }
+  ],
+  "context": [
+    {
+      "contextKey": "ideation/intent-capture#1/state file/1",
+      "stepKey": "ideation/intent-capture#1",
+      "label": "state file",
+      "recordHref": "tests/fixtures/record/aidlc-state.md"
+    }
+  ],
+  "loopTotals": {
+    "loops": 1,
+    "checks": 1,
+    "checksFailed": 0,
+    "fixedCheckedAgain": 0,
+    "fixedNotCheckedAgain": 0,
+    "approvedByOskari": 1, "resultsApproved": 1
+  },
+  "events": [
+    {
+      "type": "gate-approved",
+      "at": "2026-12-14T09:15:00Z",
+      "stage": "intent-capture",
+      "unit": null,
+      "stages": ["intent-capture"],
+      "byOskari": true
+    }
+  ]
+}

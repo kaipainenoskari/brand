@@ -1,0 +1,114 @@
+# The Work page's hand-written words (u5 BR4.1, decision 11).
+#
+# Every line here is a placeholder for Oskari to rewrite before launch: it is
+# on the U9 content review list (NFR7.5), beside the brand data and
+# src/lib/site/copy.ts.
+#
+# Rules, checked on every build:
+# - story: the paragraphs under "How this site was built", one line each.
+# - units: the name of each Construction piece, by its unit slug.
+# - lines: one line per step key in src/data/receipts.json, at most 100
+#   characters. A step without a line shows its counts instead, and the build
+#   warns. A line that starts with "TODO:" counts as missing.
+# - problems: for each check that found problems, one of them in plain words, by
+#   its step key and check number. Written from the review, never copied. The
+#   build warns when one is missing.
+# - No counts: numbers on the page always come from the record.
+# - No framework words: write for a reader who has never heard of them.
+
+story:
+  - I planned and built this site with agents, in small steps. An agent wrote a draft, and for most steps a reviewer agent read it and listed the problems. I approved results along the way, and let some steps move on by themselves.
+  - Everything was written down as it happened, including the parts that went wrong. The counts on this page come from that record, and each one links to the file it came from.
+  - This is the long version. The agent graph and the loops show how the work was shared and checked, and the timeline shows what was decided at each step.
+
+units:
+  u1-skeleton: Skeleton
+  u2-brand-data: Brand data
+  u3-receipts: Receipts
+  u4-writing: Writing
+  u5-site-pages: Pages
+  u6-diagrams: Diagrams
+  u7-github-profile: GitHub
+  u8-linkedin-checklist: LinkedIn
+  u9-consistency-check: Consistency
+
+lines:
+  ideation/intent-capture#1: Settled who the site is for, and what it has to prove to them.
+  ideation/market-research#1: Looked at how other engineers show their work, and what they leave out.
+  ideation/feasibility#1: Checked that a simple site and a written record could carry the idea.
+  ideation/scope-definition#1: Cut the idea down to a few pages, the profiles and one final check.
+  ideation/rough-mockups#1: Sketched the pages. Every claim got a link to its proof.
+  ideation/approval-handoff#1: Agreed on the idea, then moved on to the detailed plan.
+  inception/practices-discovery#1: Agreed how the work gets tested, reviewed and released.
+  inception/requirements-analysis#1: Wrote down what the site must do. It became a site that teaches how it was made.
+  inception/refined-mockups#1: Settled the layout, the type, the colours and the picture of the loops.
+  inception/domain-design#1: Split the site into parts, each with one clear job.
+  inception/units-generation#1: Cut the work into pieces that can each be built and checked alone.
+  inception/delivery-planning#1: Put the pieces in order, starting with the smallest thing that works.
+  construction/u1-skeleton/functional-design#1: Designed the smallest page that shows one real number.
+  construction/u1-skeleton/nfr-requirements#1: Set the rules for speed and privacy, and one command that checks everything.
+  construction/u1-skeleton/nfr-design#1: Chose how each rule is checked before anything goes live.
+  construction/u1-skeleton/infrastructure-design#1: Set up the hosting, the security settings and a check on every change.
+  construction/u1-skeleton/code-generation#1: 'Built the first page: one number, and a link to where it comes from.'
+  construction/u2-brand-data/functional-design#1: Designed one file for every public fact about me, so the pages can’t disagree.
+  construction/u2-brand-data/nfr-requirements#1: Set the privacy rules for my email and photo.
+  construction/u2-brand-data/nfr-design#1: Chose how that file is checked every time the site is built.
+  construction/u2-brand-data/infrastructure-design#1: Confirmed the file needs no new hosting and no secrets.
+  construction/u2-brand-data/code-generation#1: Built the part that reads the file, and complains about unfinished text.
+  construction/u3-receipts/functional-design#1: Worked out how to count steps, decisions and problems. Harder than it sounds.
+  construction/u3-receipts/nfr-requirements#1: Set rules so every number can be traced back to its file.
+  construction/u3-receipts/nfr-design#1: Chose how the counts are checked and kept readable.
+  construction/u3-receipts/infrastructure-design#1: 'Kept the counting outside the site: one command, run by hand.'
+  construction/u3-receipts/code-generation#1: Built the counter, and the file of numbers that the site reads.
+  construction/u4-writing/functional-design#1: Decided how a guide keeps the general idea apart from this site’s own story.
+  construction/u4-writing/nfr-requirements#1: Set rules that keep unfinished or unsafe text off the site.
+  construction/u4-writing/nfr-design#1: Chose how every guide and note is checked before anyone sees it.
+  construction/u4-writing/infrastructure-design#1: Added the text checks to the one command that checks everything.
+  construction/u4-writing/code-generation#1: Built the part that shows the guides and notes, with drafts to fill in.
+  construction/u5-site-pages/functional-design#1: Designed the pages, and how each number links to its proof.
+  construction/u5-site-pages/nfr-requirements#1: Set limits for page size, accessibility and links.
+  construction/u5-site-pages/nfr-design#1: Chose how each finished page is measured against those limits.
+  construction/u5-site-pages/infrastructure-design#1: Confirmed the pages need nothing new to run.
+  construction/u5-site-pages/code-generation#1: Built every page, and a check that reads the finished site.
+  construction/u6-diagrams/functional-design#1: Designed the drawings of the agents and their loops.
+  construction/u6-diagrams/nfr-requirements#1: Set rules for size and motion, and for readers who can’t see the drawings.
+  construction/u6-diagrams/nfr-design#1: Chose how the drawings stay true to what really happened.
+  construction/u6-diagrams/infrastructure-design#1: Confirmed the drawings need no extra tools.
+  construction/u6-diagrams/code-generation#1: Built the drawings, then rebuilt the loops as one long thread.
+  construction/u7-github-profile/functional-design#1: Designed my GitHub profile page, and the order it gets published in.
+  construction/u7-github-profile/nfr-requirements#1: Set the rules that keep the publishing key safe.
+  construction/u7-github-profile/nfr-design#1: Chose how a publish stops before it can change the wrong thing.
+  construction/u7-github-profile/infrastructure-design#1: Planned one publishing job that only a human can start.
+  construction/u7-github-profile/code-generation#1: Built the profile page, and the job that publishes it.
+  construction/u8-linkedin-checklist/functional-design#1: Matched each LinkedIn field to the facts on this site, and to its length limit.
+  construction/u8-linkedin-checklist/nfr-requirements#1: Set rules so an outdated checklist gets noticed.
+  construction/u8-linkedin-checklist/nfr-design#1: Chose how the checklist is updated without losing the old one.
+  construction/u8-linkedin-checklist/infrastructure-design#1: Kept it on one computer, with nothing sent anywhere.
+  construction/u8-linkedin-checklist/code-generation#1: Built a checklist for LinkedIn. The copying and pasting is still on me.
+  construction/u9-consistency-check/functional-design#1: Designed one last check that the site and the profiles tell the same story.
+  construction/u9-consistency-check/nfr-requirements#1: Set rules so the check reads everything and changes nothing.
+  construction/u9-consistency-check/nfr-design#1: Chose how the check lists what a human still has to confirm.
+  construction/u9-consistency-check/infrastructure-design#1: Confirmed it runs by hand, with nothing new to host.
+  construction/u9-consistency-check/code-generation#1: Built the launch check, and the to-do list it leaves for me.
+  operation/deployment-pipeline#1: Planned how the first release goes out, and how to undo it.
+  operation/environment-provisioning#1: Set up the domain and the hosting.
+  operation/deployment-execution#1: Redesigned how the site opens, and prepared the first release.
+
+problems:
+  inception/refined-mockups#1/lap-3: The Work page used the framework’s own words without explaining them. Visitors would have needed a dictionary.
+  inception/refined-mockups#1/lap-4: The animation changed its text about every half second. Nobody reads that fast.
+  inception/refined-mockups#1/lap-5: The page counted problems as fixed even when no one had checked the fix.
+  inception/domain-design#1/lap-3: One part had a new name, but much of the design still used the old one.
+  construction/u3-receipts/functional-design#1/lap-1: “Unresolved” problems would have been counted as solved, because the word has “resolved” in it.
+  construction/u3-receipts/functional-design#1/lap-2: Some of my approvals would have vanished from the count, because a failed check came first in the rules.
+  construction/u3-receipts/nfr-requirements#1/lap-2: New rules were added, but the old ones were left in. The two didn’t agree.
+  construction/u3-receipts/infrastructure-design#1/lap-1: The plan said the code style rules needed no change. They would have blocked the code it was planning.
+  construction/u6-diagrams/functional-design#1/lap-1: The design was built on animations that the site’s own checks refuse.
+  construction/u6-diagrams/nfr-design#1/lap-1: Home would have reported showing a lot of numbers that weren’t on the page.
+  construction/u6-diagrams/code-generation#1/lap-1: The text was meant to show one line at a time. It showed all of them at once.
+  construction/u6-diagrams/code-generation#1/lap-4: Gold was meant to mark results a human had approved. Some of it marked plans, before there was any result.
+  construction/u6-diagrams/code-generation#1/lap-5: The page said a step was fixed after its last check. Nothing in the record says so.
+  construction/u7-github-profile/functional-design#1/lap-1: A new job title was supposed to update my GitHub profile. In this design, it wouldn’t have.
+  construction/u8-linkedin-checklist/functional-design#1/lap-1: The plan said the GitHub part could stay as it was. Its own checks would have failed.
+  construction/u8-linkedin-checklist/nfr-requirements#1/lap-1: The rules told an agent to edit one of my own files without asking me. It didn’t even need to.
+  construction/u9-consistency-check/functional-design#1/lap-1: The last check couldn’t see when a number was missing from a page. That was part of its job.

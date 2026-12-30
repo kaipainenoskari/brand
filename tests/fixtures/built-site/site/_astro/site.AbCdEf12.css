@@ -1,0 +1,4 @@
+/* A fixture stylesheet: no animation, no gradient. */
+@font-face{font-family:"Source Sans 3";src:url(/_astro/font.AbCdEf12.woff2) format("woff2");font-display:swap}
+:root{--bg:#ffffff;--text:#1a1a1a}
+.site-header a,.site-footer a{min-width:44px;min-height:44px;display:inline-flex}

@@ -1,0 +1,12 @@
+---
+import { textParts } from '../lib/site/research.ts';
+
+/** A sentence from research.yaml with its links. */
+interface Props {
+  text: string;
+}
+
+const parts = textParts(Astro.props.text);
+---
+
+{parts.map((part) => (part.href === undefined ? part.text : <a href={part.href}>{part.text}</a>))}

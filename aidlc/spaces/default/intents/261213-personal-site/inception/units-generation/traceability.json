@@ -1,0 +1,362 @@
+{
+  "stage": "units-generation",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR2.1",
+    "FR2.2",
+    "FR2.3",
+    "FR2.4",
+    "FR2.5",
+    "FR2.6",
+    "FR3.1",
+    "FR3.2",
+    "FR3.3",
+    "FR3.4",
+    "FR4.1",
+    "FR4.2",
+    "FR5.1",
+    "FR5.2",
+    "FR5.3",
+    "FR6.1",
+    "FR6.2",
+    "FR6.3",
+    "FR6.4",
+    "FR7.1",
+    "FR7.2",
+    "FR7.3",
+    "FR7.4",
+    "FR8.1",
+    "FR8.2",
+    "FR8.3",
+    "FR8.4",
+    "FR9.1",
+    "FR9.2",
+    "FR10.1",
+    "FR10.2",
+    "FR10.3",
+    "FR2.7",
+    "FR2.8",
+    "FR3.5",
+    "FR4.3",
+    "FR4.4",
+    "FR4.5",
+    "FR4.6",
+    "FR5.4",
+    "FR5.5",
+    "NFR13"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "OK",
+      "target": "u2-brand-data",
+      "also": [
+        "u1-skeleton"
+      ]
+    },
+    {
+      "id": "FR1.2",
+      "status": "OK",
+      "target": "u8-linkedin-checklist",
+      "also": [
+        "u2-brand-data",
+        "u5-site-pages",
+        "u7-github-profile"
+      ]
+    },
+    {
+      "id": "FR2.1",
+      "status": "OK",
+      "target": "u3-receipts",
+      "also": [
+        "u1-skeleton"
+      ]
+    },
+    {
+      "id": "FR2.2",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u1-skeleton",
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR2.3",
+      "status": "OK",
+      "target": "u6-diagrams",
+      "also": [
+        "u3-receipts",
+        "u5-site-pages"
+      ]
+    },
+    {
+      "id": "FR2.4",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR2.5",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR2.6",
+      "status": "OK",
+      "target": "u3-receipts"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u1-skeleton"
+      ]
+    },
+    {
+      "id": "FR3.2",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u2-brand-data"
+      ]
+    },
+    {
+      "id": "FR3.3",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u4-writing"
+      ]
+    },
+    {
+      "id": "FR3.4",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR4.2",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u2-brand-data"
+      ]
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u4-writing"
+      ]
+    },
+    {
+      "id": "FR5.2",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u4-writing"
+      ]
+    },
+    {
+      "id": "FR5.3",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u4-writing"
+      ]
+    },
+    {
+      "id": "FR6.1",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u2-brand-data"
+      ]
+    },
+    {
+      "id": "FR6.2",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u2-brand-data"
+      ]
+    },
+    {
+      "id": "FR6.3",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u2-brand-data"
+      ]
+    },
+    {
+      "id": "FR6.4",
+      "status": "OK",
+      "target": "u5-site-pages",
+      "also": [
+        "u2-brand-data"
+      ]
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "u7-github-profile"
+    },
+    {
+      "id": "FR7.2",
+      "status": "OK",
+      "target": "u7-github-profile"
+    },
+    {
+      "id": "FR7.3",
+      "status": "OK",
+      "target": "u7-github-profile"
+    },
+    {
+      "id": "FR7.4",
+      "status": "OK",
+      "target": "u7-github-profile"
+    },
+    {
+      "id": "FR8.1",
+      "status": "OK",
+      "target": "u8-linkedin-checklist"
+    },
+    {
+      "id": "FR8.2",
+      "status": "OK",
+      "target": "u8-linkedin-checklist"
+    },
+    {
+      "id": "FR8.3",
+      "status": "OK",
+      "target": "u8-linkedin-checklist"
+    },
+    {
+      "id": "FR8.4",
+      "status": "OK",
+      "target": "u8-linkedin-checklist"
+    },
+    {
+      "id": "FR9.1",
+      "status": "OK",
+      "target": "u9-consistency-check"
+    },
+    {
+      "id": "FR9.2",
+      "status": "OK",
+      "target": "u9-consistency-check"
+    },
+    {
+      "id": "FR10.1",
+      "status": "OK",
+      "target": "u5-site-pages"
+    },
+    {
+      "id": "FR10.2",
+      "status": "OK",
+      "target": "u5-site-pages"
+    },
+    {
+      "id": "FR10.3",
+      "status": "OK",
+      "target": "u5-site-pages"
+    },
+    {
+      "id": "FR2.7",
+      "status": "OK",
+      "target": "u6-diagrams",
+      "also": [
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR2.8",
+      "status": "OK",
+      "target": "u6-diagrams",
+      "also": [
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR3.5",
+      "status": "OK",
+      "target": "u6-diagrams"
+    },
+    {
+      "id": "FR4.3",
+      "status": "OK",
+      "target": "u6-diagrams",
+      "also": [
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR4.4",
+      "status": "OK",
+      "target": "u6-diagrams",
+      "also": [
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR4.5",
+      "status": "OK",
+      "target": "u6-diagrams"
+    },
+    {
+      "id": "FR4.6",
+      "status": "OK",
+      "target": "u6-diagrams",
+      "also": [
+        "u3-receipts"
+      ]
+    },
+    {
+      "id": "FR5.4",
+      "status": "OK",
+      "target": "u9-consistency-check",
+      "also": [
+        "u4-writing",
+        "u5-site-pages"
+      ]
+    },
+    {
+      "id": "FR5.5",
+      "status": "OK",
+      "target": "u9-consistency-check",
+      "also": [
+        "u5-site-pages"
+      ]
+    },
+    {
+      "id": "NFR13",
+      "status": "OK",
+      "target": "u9-consistency-check",
+      "also": [
+        "u4-writing"
+      ]
+    }
+  ],
+  "revision": 2,
+  "origin": "Domain Design revision 2 and Q5 A (Oskari, 2026-12-16, message 421234e8)"
+}

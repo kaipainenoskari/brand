@@ -1,0 +1,47 @@
+# The words of the scroll story on Home. Oskari's to edit.
+#
+# Every line here is a draft to rewrite before launch: it is on the content
+# review list, beside step-lines.yaml and src/lib/site/copy.ts.
+#
+# Rules, checked on every build:
+# - step: a step in src/data/receipts.json with exactly three checks: the first
+#   two found problems and the third passed. The build stops if it changes.
+# - No typed counts. {first} and {second} become the number of findings in the
+#   first and second check, taken from the record.
+# - proof: not shown. Words copied exactly from the finding of the first check
+#   that `text` retells in plain words, so the example stays true to the record.
+# - open: shown only while some checks that found problems have no later check that passed.
+
+step: construction/u3-receipts/functional-design#1
+
+opening:
+  me: At Smartly.io I build advertising software for some of the world’s biggest brands.
+  text: Scroll to follow one piece of work through its checks.
+write:
+  heading: An agent writes. Another one checks.
+  text: This happened while this site was being built. The job was to decide how the site counts its own numbers. How hard can counting be?
+found:
+  heading: The check found {first} problems.
+  text: 'The draft would have counted “unresolved” problems as solved, because the word has “resolved” in it.'
+  why: Even powerful models make silly mistakes. Without a check, this one could be on the page now, looking very official.
+  proof: The settled rule gives wrong counts on the real files. (a) The test "Status contains resolved, any case" also matches "Unresolved".
+again:
+  heading: Fixed, then checked again. {second} more.
+  text: Reviewing all of this by hand takes a lot of time. The loop reads everything again, and never gets bored of it.
+passed:
+  heading: The third check passed.
+  text: It still came with a few notes, because a reviewer nearly always finds something. But the work could move on.
+onward:
+  heading: Then the next step, and the next.
+  text: Each one goes through its own loop. Gold marks where a human looked at the result and approved it.
+whole:
+  text: This is the whole build. Each step has its own loop, and each turn is one check. The more problems it found, the bigger the turn.
+  open: The red turns found problems, and no later check of that step passed. I left them in.
+
+tags:
+  write: Write
+  check: Check
+  problem: Problem found
+  fix: Fix
+  again: Check again
+  passed: Passed

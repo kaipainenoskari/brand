@@ -1,0 +1,12 @@
+---
+import LoopStory from '../diagrams/LoopStory.astro';
+
+/** The home-hero slot: the scroll story, with the page's h1 as its first line. */
+interface Props {
+  data: { title: string };
+}
+
+const { data } = Astro.props;
+---
+
+<LoopStory title={data.title} page="/" />

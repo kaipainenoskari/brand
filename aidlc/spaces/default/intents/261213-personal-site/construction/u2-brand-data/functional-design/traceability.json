@@ -1,0 +1,62 @@
+{
+  "stage": "functional-design",
+  "unit": "u2-brand-data",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR3.1",
+    "FR3.2",
+    "FR4.2",
+    "FR6.1",
+    "FR6.2",
+    "FR6.3",
+    "FR6.4"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "OK",
+      "target": "entities.md"
+    },
+    {
+      "id": "FR1.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR3.2",
+      "status": "OK",
+      "target": "entities.md"
+    },
+    {
+      "id": "FR4.2",
+      "status": "OK",
+      "target": "entities.md"
+    },
+    {
+      "id": "FR6.1",
+      "status": "OK",
+      "target": "rules.md"
+    },
+    {
+      "id": "FR6.2",
+      "status": "OK",
+      "target": "entities.md"
+    },
+    {
+      "id": "FR6.3",
+      "status": "OK",
+      "target": "rules.md"
+    },
+    {
+      "id": "FR6.4",
+      "status": "OK",
+      "target": "functional-spec.md"
+    }
+  ]
+}

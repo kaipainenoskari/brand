@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Work</title></head>
+<body><main>
+<h1>Work</h1>
+<figure class="dg" data-slot="work-agent-graph">
+<svg class="w" aria-hidden="true" viewBox="0 0 100 42" width="100" height="42"><defs><marker id="ag-wide-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"></path></marker></defs><line class="ln directs" x1="50" y1="10" x2="50" y2="30" marker-end="url(#ag-wide-arrow)"></line><text class="ct" data-key="agent:developer.runs" data-value="3">3</text></svg>
+<svg class="ph" aria-hidden="true" viewBox="0 0 36 72" width="36" height="72"><defs><marker id="ag-phone-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"></path></marker></defs></svg>
+<figcaption>Who did what.</figcaption>
+</figure>
+<div class="table-wrap"><table><caption>Agents</caption><tr><th>developer</th><td><a class="shown" href="https://example.com/a" data-shown="agent:developer.runs" aria-label="3 runs, source record">3</a></td></tr></table></div>
+<figure class="dg" data-slot="work-loop">
+<svg class="w" aria-hidden="true" viewBox="0 0 100 36" width="100" height="36"><path class="sr decisions" d="M5 30l10 -5"></path></svg>
+<svg class="ph" aria-hidden="true" viewBox="0 0 36 30" width="36" height="30"><path class="sr decisions" d="M5 25l10 -5"></path></svg>
+<figcaption>The running totals.</figcaption>
+</figure>
+<section class="thread explore" data-thread="{&quot;base&quot;: &quot;https://example.com/&quot;, &quot;steps&quot;: [[&quot;Planning&quot;, &quot;Intent Capture&quot;, 1, [[1, 0, &quot;review&quot;]]]], &quot;words&quot;: {}}"><div class="stage"><figure class="dg still"><svg aria-hidden="true" viewBox="0 0 100 50" width="100" height="50"><path class="passed" d="M1 1 5 5"></path><path class="dots open" d=""></path></svg><figcaption>One thread.</figcaption></figure></div></section>
+<ul class="loop-numbers"><li><a class="shown" href="https://example.com/r" data-shown="loopTotals.loops" aria-label="1 loops, source record">1 loops</a> <a class="shown" href="https://example.com/r" data-shown="loopTotals.checks" aria-label="1 checks, source record">1 checks</a> <a class="shown" href="https://example.com/r" data-shown="loopTotals.resultsApproved" aria-label="1 approvals, source record">1 approvals</a></li></ul>
+<div class="table-wrap"><table><caption>Each step's loop</caption><tr><th>step</th><td>1</td></tr></table></div>
+<figure class="dg" data-slot="guide-general">
+<svg aria-hidden="true" viewBox="0 0 640 320" width="640" height="320"><circle class="on" cx="320" cy="160" r="96"></circle></svg>
+<figcaption>An orchestrator directs the agents.</figcaption>
+</figure>
+<ul><li>orchestrator directs lead agent</li></ul>
+<figure class="dg" data-slot="guide-in-this-build-chart">
+<svg class="w" aria-hidden="true" viewBox="0 0 64 24" width="64" height="24"><path class="sr decisions" d="M5 20l10 -5"></path></svg>
+<figcaption>This step in the build.</figcaption>
+</figure>
+<div class="table-wrap"><table><caption>Running totals</caption><tr><th>step</th><td>1</td></tr></table></div>
+</main></body>
+</html>

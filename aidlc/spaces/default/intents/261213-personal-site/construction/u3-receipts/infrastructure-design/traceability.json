@@ -1,0 +1,128 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u3-receipts",
+  "upstream_ids": [
+    "NFR11.2",
+    "NFR11.3",
+    "NFR6.4",
+    "NFR8.2",
+    "NFR5.10",
+    "NFR10.6",
+    "NFR10.9",
+    "NFR5.1",
+    "NFR5.8",
+    "NFR5.9",
+    "NFR6.1",
+    "NFR6.3",
+    "NFR10.1",
+    "NFR10.3",
+    "NFR10.5",
+    "NFR10.7",
+    "NFR10.8",
+    "C-06.1",
+    "C-06.2",
+    "NFR10.4"
+  ],
+  "coverage": [
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "NFR11.3",
+      "status": "N/A",
+      "target": "cicd-pipeline.md: code-level, no pipeline effect"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "N/A",
+      "target": "cicd-pipeline.md: code-level, no pipeline effect"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "N/A",
+      "target": "cicd-pipeline.md: code-level, no pipeline effect"
+    },
+    {
+      "id": "NFR5.10",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "NFR10.6",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "NFR10.9",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "N/A",
+      "target": "cicd-pipeline.md: code-level, no pipeline effect"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "NFR5.9",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "N/A",
+      "target": "cicd-pipeline.md: code-level, no pipeline effect"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "N/A",
+      "target": "cicd-pipeline.md: code-level, no pipeline effect"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "NFR10.3",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "NFR10.5",
+      "status": "N/A",
+      "target": "cicd-pipeline.md: code-level, no pipeline effect"
+    },
+    {
+      "id": "NFR10.7",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "NFR10.8",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "C-06.1",
+      "status": "OK",
+      "target": "cicd-pipeline.md"
+    },
+    {
+      "id": "C-06.2",
+      "status": "N/A",
+      "target": "cicd-pipeline.md: no pipeline effect"
+    },
+    {
+      "id": "NFR10.4",
+      "status": "N/A",
+      "target": "cicd-pipeline.md: no pipeline effect"
+    }
+  ]
+}

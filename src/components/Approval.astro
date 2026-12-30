@@ -1,0 +1,18 @@
+---
+import type { ApprovalView } from '../lib/site/types.ts';
+
+/** A step's approval wording (BR4.5); a recorded approval links to its audit entry. */
+interface Props {
+  approval: ApprovalView;
+}
+
+const { approval } = Astro.props;
+---
+
+{approval.kind === 'approved' ? (
+  <a href={approval.href} data-testid="approval-link">
+    {approval.text}
+  </a>
+) : (
+  <span class="muted">{approval.text}</span>
+)}

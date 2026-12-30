@@ -1,0 +1,22 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-brand-data",
+  "upstream_ids": ["NFR2.1", "NFR6.1", "NFR6.3", "NFR7.1", "NFR7.2", "NFR8.1", "NFR10.5", "NFR11.1", "NFR5.1", "NFR5.7", "NFR5.9", "NFR10.1", "NFR10.4", "NFR6.2", "NFR10.2"],
+  "coverage": [
+    { "id": "NFR2.1", "status": "OK", "target": "cicd-pipeline.md#what-runs-where" },
+    { "id": "NFR6.1", "status": "OK", "target": "cicd-pipeline.md#what-runs-where" },
+    { "id": "NFR6.3", "status": "OK", "target": "cicd-pipeline.md#what-runs-where" },
+    { "id": "NFR7.1", "status": "OK", "target": "cicd-pipeline.md#what-runs-where" },
+    { "id": "NFR7.2", "status": "OK", "target": "cicd-pipeline.md#content-workflow-oskari" },
+    { "id": "NFR8.1", "status": "OK", "target": "cicd-pipeline.md#content-workflow-oskari" },
+    { "id": "NFR10.5", "status": "OK", "target": "cicd-pipeline.md#what-runs-where" },
+    { "id": "NFR11.1", "status": "N/A", "target": "a code-change rule, carried by Code Generation; no infrastructure" },
+    { "id": "NFR5.1", "status": "OK", "target": "cicd-pipeline.md#pipeline-file-changes" },
+    { "id": "NFR5.7", "status": "OK", "target": "cicd-pipeline.md#what-runs-where" },
+    { "id": "NFR5.9", "status": "OK", "target": "cicd-pipeline.md#one-time-step-added-to-the-skeletons-console-steps" },
+    { "id": "NFR10.1", "status": "OK", "target": "cicd-pipeline.md#pipeline-file-changes" },
+    { "id": "NFR10.4", "status": "OK", "target": "cicd-pipeline.md#what-runs-where" },
+    { "id": "NFR6.2", "status": "OK", "target": "cicd-pipeline.md#what-runs-where" },
+    { "id": "NFR10.2", "status": "OK", "target": "cicd-pipeline.md#what-runs-where" }
+  ]
+}

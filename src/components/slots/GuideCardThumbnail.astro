@@ -1,0 +1,13 @@
+---
+import type { MethodVariant } from '../../lib/site/types.ts';
+import GuideDrawing from '../diagrams/GuideDrawing.astro';
+
+/** The guide-card-thumbnail slot: the guide's drawing as a picture beside its title. */
+interface Props {
+  variant: MethodVariant;
+}
+
+const { variant } = Astro.props;
+---
+
+<GuideDrawing variant={variant} size="row" slotName="guide-card-thumbnail" />

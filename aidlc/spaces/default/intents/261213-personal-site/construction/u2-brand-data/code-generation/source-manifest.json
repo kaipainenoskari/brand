@@ -1,0 +1,18 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-brand-data",
+  "version": 1,
+  "writes": [
+    { "path": "src/lib/brand/" },
+    { "path": "src/lib/receipts/match.ts" },
+    { "path": "src/components/ReceiptCard.astro" },
+    { "path": "src/pages/index.astro" },
+    { "path": "src/data/brand.yaml" },
+    { "path": "src/data/receipts.json" },
+    { "path": "src/assets/photo.jpg" },
+    { "path": "scripts/verify-built.ts" },
+    { "path": "tests/lib/" },
+    { "path": "tests/verify-built.test.ts" },
+    { "path": "tests/fixtures/data/" }
+  ]
+}

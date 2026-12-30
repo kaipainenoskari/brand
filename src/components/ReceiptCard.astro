@@ -1,0 +1,23 @@
+---
+import type { CardView } from '../lib/site/types.ts';
+import ShownCounts from './ShownCounts.astro';
+
+/** One claim (BR2.6, BR5.1): label, statement, summary, its counts when counted, and the claim link. */
+interface Props {
+  card: CardView;
+}
+
+const { card } = Astro.props;
+---
+
+<article class="receipt-card" data-testid={`claim-${card.id}`}>
+  <h3>{card.label}</h3>
+  <p class="statement">{card.statement}</p>
+  <p class="muted">{card.summary}</p>
+  {card.state === 'counted' && <ShownCounts numbers={card.counts} />}
+  <p class="claim-link">
+    <a href={card.href} data-testid={`claim-link-${card.id}`}>
+      {card.linkText}
+    </a>
+  </p>
+</article>

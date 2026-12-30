@@ -1,0 +1,57 @@
+---
+import { NO_LOOPS_YET, SCENE_TEXT } from '../../lib/site/copy.ts';
+import { getSiteData } from '../../lib/site/data.ts';
+import { loadHomeStory } from '../../lib/site/home-story.ts';
+import { loopsView } from '../../lib/site/views/diagrams.ts';
+import { scenePayload } from '../../lib/site/views/scene.ts';
+import { threadSteps } from '../../lib/site/views/thread.ts';
+import EveryLoopList from './EveryLoopList.astro';
+import LoopNumbers from './LoopNumbers.astro';
+import ThreadStill from './ThreadStill.astro';
+import '../../styles/scene.css';
+
+/**
+ * The Work page's opening (work scene design): the whole build as a ring with
+ * its agents inside. Until the script starts, and without it, this is a still
+ * picture with the totals and every loop as a list.
+ */
+interface Props {
+  page: string;
+}
+
+const { page } = Astro.props;
+const data = await getSiteData();
+const steps = threadSteps(data);
+const view = loopsView(data, page);
+const payload = scenePayload(data, await loadHomeStory());
+---
+
+{view === undefined ? (
+  <div class="wrap no-scene">
+    <h1>{SCENE_TEXT.heading}</h1>
+    <ul>
+      <li>{NO_LOOPS_YET}</li>
+    </ul>
+  </div>
+) : (
+  <section class="scene" aria-label={SCENE_TEXT.label} data-scene={JSON.stringify(payload)}>
+    <div class="stage">
+      <ThreadStill steps={steps} place="scene" />
+      <div class="intro">
+        <h1>{SCENE_TEXT.heading}</h1>
+        <p>
+          {SCENE_TEXT.text} <span class="pick">{SCENE_TEXT.pick}</span>
+          <span class="listed">{SCENE_TEXT.listed}</span>
+        </p>
+        <button type="button" class="start">
+          {SCENE_TEXT.start}
+        </button>
+      </div>
+    </div>
+    <div class="plain wrap">
+      <LoopNumbers numbers={view.numbers} />
+      <EveryLoopList rings={view.rings} />
+    </div>
+  </section>
+)}
+<script src="../../scripts/work.ts"></script>

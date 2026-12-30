@@ -1,0 +1,26 @@
+---
+import { READ_GUIDE, SEE_IN_BUILD } from '../lib/site/copy.ts';
+import type { MethodCardView } from '../lib/site/types.ts';
+import DiagramSlot from './DiagramSlot.astro';
+
+/** One method on Home (BR5.2): title, compact diagram slot, gist, guide and Work links. */
+interface Props {
+  card: MethodCardView;
+}
+
+const { card } = Astro.props;
+---
+
+<article class="method-card" data-testid={`method-${card.variant}`}>
+  <h3>{card.title}</h3>
+  <DiagramSlot name="method-overview" variant={card.variant} />
+  <p class="gist">{card.gist}</p>
+  <p class="links">
+    <a href={card.guideHref} data-testid={`method-guide-${card.variant}`}>
+      {READ_GUIDE}
+    </a>
+    <a href={card.workHref} data-testid={`method-work-${card.variant}`}>
+      {SEE_IN_BUILD}
+    </a>
+  </p>
+</article>

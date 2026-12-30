@@ -1,0 +1,290 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-writing",
+  "upstream_ids": [
+    "FR3.3",
+    "FR5.1",
+    "FR5.2",
+    "FR5.3",
+    "FR5.4",
+    "NFR2.2",
+    "NFR5.10",
+    "NFR6.6",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR8.5",
+    "NFR10.11",
+    "NFR10.12",
+    "NFR11.4",
+    "NFR13.1",
+    "NFR13.2",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR1.8",
+    "BR1.9",
+    "BR1.10",
+    "BR1.11",
+    "BR1.12",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR3.4",
+    "TS-11",
+    "TS-12",
+    "TS-13",
+    "NFR10.1",
+    "NFR10.9",
+    "NFR5.1",
+    "NFR10.10",
+    "NFR11.2"
+  ],
+  "coverage": [
+    {
+      "id": "FR3.3",
+      "status": "OK",
+      "target": "src/lib/writing/order.ts"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "src/content/guides/agent-graphs.md"
+    },
+    {
+      "id": "FR5.2",
+      "status": "OK",
+      "target": "src/lib/writing/schema.ts"
+    },
+    {
+      "id": "FR5.3",
+      "status": "OK",
+      "target": "src/lib/writing/order.ts"
+    },
+    {
+      "id": "FR5.4",
+      "status": "OK",
+      "target": "src/lib/writing/split.ts"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "NFR5.10",
+      "status": "OK",
+      "target": "eslint.config.ts"
+    },
+    {
+      "id": "NFR6.6",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "N/A",
+      "target": "Oskari's content review before launch (C-01, C-02); not machine-checked"
+    },
+    {
+      "id": "NFR8.5",
+      "status": "OK",
+      "target": "src/lib/writing/schema.ts"
+    },
+    {
+      "id": "NFR10.11",
+      "status": "OK",
+      "target": "vitest.config.ts"
+    },
+    {
+      "id": "NFR10.12",
+      "status": "OK",
+      "target": "src/lib/writing/load.ts"
+    },
+    {
+      "id": "NFR11.4",
+      "status": "OK",
+      "target": "tests/writing/real-content.test.ts"
+    },
+    {
+      "id": "NFR13.1",
+      "status": "OK",
+      "target": "src/lib/writing/terms.ts"
+    },
+    {
+      "id": "NFR13.2",
+      "status": "N/A",
+      "target": "no number field in the writing schema; U5 draws the numbers from the export by workedStep"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "src/lib/writing/schema.ts"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "src/lib/writing/schema.ts"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "src/lib/writing/schema.ts"
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR1.8",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR1.9",
+      "status": "OK",
+      "target": "src/lib/writing/load.ts"
+    },
+    {
+      "id": "BR1.10",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR1.11",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR1.12",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "src/lib/writing/split.ts"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "src/lib/writing/terms.ts"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "src/lib/writing/check.ts"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "src/lib/writing/terms.ts"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "src/lib/writing/scan.ts"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "src/lib/writing/order.ts"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "src/lib/writing/order.ts"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "src/lib/writing/order.ts"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "src/lib/writing/order.ts"
+    },
+    {
+      "id": "TS-11",
+      "status": "OK",
+      "target": "src/content.config.ts"
+    },
+    {
+      "id": "TS-12",
+      "status": "OK",
+      "target": "src/lib/writing/load.ts"
+    },
+    {
+      "id": "TS-13",
+      "status": "OK",
+      "target": "src/data/aidlc-terms.yaml"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "N/A",
+      "target": "skeleton requirement, unchanged by this Unit"
+    },
+    {
+      "id": "NFR10.9",
+      "status": "N/A",
+      "target": "skeleton requirement, unchanged by this Unit"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "N/A",
+      "target": "skeleton requirement, unchanged by this Unit"
+    },
+    {
+      "id": "NFR10.10",
+      "status": "N/A",
+      "target": "U3 ID, named in U4 design only as renumbered to NFR10.12"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "N/A",
+      "target": "U3 ID, named in U4 design only as renumbered to NFR11.4"
+    }
+  ]
+}

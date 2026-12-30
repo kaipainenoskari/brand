@@ -1,0 +1,31 @@
+## Review
+
+**Reviewer:** aidlc-architecture-reviewer-agent
+**Verdict:** NOT-READY
+**Iteration:** 1
+**Date:** 2026-12-20
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/nfr-requirements/security-requirements.md > NFR11.18; tech-stack-decisions.md > TS-U8-3 (last bullet of Decision, "`.gitignore` gains `out/.*.tmp`"); memory.md > Deviations | The requirement makes the work edit `.gitignore`, which is Oskari's own file, and adds a test that fails unless the line is there. The edit is not needed. Temp-file-then-rename already exists in the repo without any ignore entry: `src/integrations/shown-numbers.ts` writes `<file>.tmp` and `scripts/receipts/run.ts` writes `.receipts.<pid>.<time>.tmp`; both remove the temp file when the write or rename fails. The only leftover is a hard crash in the millisecond between the write and the rename, which leaves one untracked file that no command reads. | Remove `out/.*.tmp` from NFR11.18, TS-U8-3 and the memory.md Deviations line, and drop the test that fails unless `.gitignore` holds it. Say instead that `.gitignore` is not changed. Approach: the port writes `out/.<name>.tmp` (fixed name, no `wx` flag, so a leftover from a crash is overwritten by the next write). It renames over the target, and on any failure removes the temp file in a `finally`-style cleanup (as `writeShownNumbers` does). Accept the crash-window leftover as a visible untracked file, which Oskari can delete, and record it as a residual risk. If he wants it ignored, that is his decision to add later. | New |
+| R-02 | Minor | security-requirements.md > NFR11.18; tech-stack-decisions.md > TS-U8-3 | The text says rename "replaces the target in one step on Linux and on Windows" and that the target is "either the old file or the new one". Rename over an existing file does work on Windows (replace-existing move) in Node and Bun. But it fails with EPERM or EBUSY when the target is open without delete-share (editor, virus scanner, indexer), and TS-U8-3 itself names that case. The text has no retry or hint for it. Without an fsync of the temp file, a power loss can also leave a zero-length target. The test that renames onto a directory covers a different failure. | Reword the guarantee as "a failed write or rename leaves the old file and no temp file; no protection against power loss". Add that an EPERM or EBUSY on rename is reported as "not written" with the code, and Oskari retries. Optionally add one test with an injected rename that throws EPERM. | New |
+| R-03 | Minor | security-requirements.md > NFR11.15; tech-stack-decisions.md > TS-U8-3 | "`JSON.stringify` keeps non-ASCII characters as themselves" is true, but a lone surrogate (broken text pasted into brand data) is written as a `udXXX` escape. The golden test with `é`, `–` and an emoji will not catch this. | Add one line: a field with a lone surrogate is escaped, round-trips through the reader, and is not a reason to refuse. Or state that the case is out of scope. | New |
+| R-04 | Minor | security-requirements.md > NFR11.11 | The pass condition "with today's brand data (all drafts) the command refuses with 19 problems" ties a test to content that Oskari is about to edit (the headline rewrite and the U9 review). That test goes red when the drafts are fixed, for no code reason. | Run this check against a fixture, or state that it is a one-time Build and Test observation and not a standing test. | New |
+| R-05 | Minor | security-requirements.md > NFR6.15 | The standing test searches the committed `out/linkedin.md` for the word `location` and for `@`. Oskari's own writing could use "location" legitimately (for example "event location") and would fail `bun run check` with a misleading privacy message. The brand data has no location field, so the word search adds little. | Search the fixture outputs for the word `location`, since the fixture is controlled. For the committed files search only `@`, `(at)`, `mailto:` and the real address pattern. | New |
+| R-06 | Minor | security-requirements.md > NFR11.17 | The pass condition is vacuous today ("Now: BR3.3's version must be 1 test"). The later-change condition is only checked when someone changes the format. | Keep it, but mark it as a rule for the next format change and not a check that runs now. | New |
+
+### Validation Tool Results
+
+| Tool | Result | Interpretation |
+| --- | --- | --- |
+| ID collision grep for NFR5.25 to 5.29, NFR6.15 to 6.19, NFR7.7 to 7.9, NFR8.8 to 8.9, NFR9.2 to 9.9, NFR10.24 to 10.39, NFR11.11 to 11.19 outside U8 | No hits in other Units or inception | The new IDs continue U7's series (NFR5.24, NFR6.14, NFR7.6, NFR8.7, NFR9.1, NFR10.23, NFR11.10); no collision. TS-U8-1 to TS-U8-7 are a separate series. |
+| traceability.json vs inception NFR1 to NFR13 | All 13 upstream IDs covered; NFR1 to NFR4 and NFR12 marked N/A with a reason, same as U7 | Complete and consistent with U7. |
+| Technical claims checked against the repo | Code points via the string iterator: true. `JSON.stringify` key order and the integer-like-key exception: true, and the key prefixes make it moot. Local date fields: right, and the tests are timezone independent when they build dates with the local constructor. `core.autocrlf=true`, no `.gitattributes`: confirmed. JSON text with CRLF between tokens parses: true. Rename onto an existing file on Windows: works with the caveat in the Minor row above | Sound apart from the findings listed. |
+| Contradictions with the functional design or team rules | None found; NFR6.15 and NFR6.16 are stricter than inception NFR6 ("email only in the parenthesis form") because U8 never writes the address. Only the `.gitignore` edit conflicts with the standing rule that Oskari's own file is not changed without his say | The Major row. |
+
+### Summary
+
+The set is complete, testable and traced, and its decisions have real alternatives. One Major remains: the requirement to edit Oskari's `.gitignore`, which is not needed because the repo's existing temp-and-rename code does without it and the failure paths already remove the temp file. The five Minor rows can be fixed in the same pass.

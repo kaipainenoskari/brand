@@ -1,0 +1,272 @@
+{
+  "stage": "nfr-design",
+  "unit": "u7-github-profile",
+  "upstream_ids": [
+    "NFR5.1",
+    "NFR5.9",
+    "NFR10.1",
+    "NFR10.4",
+    "NFR5.10",
+    "NFR10.13",
+    "NFR5.11",
+    "NFR5.12",
+    "NFR5.13",
+    "NFR5.14",
+    "NFR5.15",
+    "NFR5.2",
+    "NFR5.16",
+    "NFR9.1",
+    "NFR5.17",
+    "NFR5.4",
+    "NFR5.18",
+    "NFR5.5",
+    "NFR5.19",
+    "NFR5.20",
+    "NFR5.21",
+    "NFR5.22",
+    "NFR5.23",
+    "NFR5.24",
+    "NFR6.11",
+    "NFR6.12",
+    "NFR6.13",
+    "NFR6.14",
+    "NFR7.6",
+    "NFR8.7",
+    "NFR13.4",
+    "NFR10.17",
+    "NFR10.18",
+    "NFR10.19",
+    "NFR10.20",
+    "NFR10.21",
+    "NFR10.22",
+    "NFR10.23",
+    "NFR11.6",
+    "NFR11.7",
+    "NFR11.8",
+    "NFR11.9",
+    "NFR11.10",
+    "NFR5.6"
+  ],
+  "coverage": [
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "security-design.md#where-the-token-lives, security-design.md#the-publish-workflow: bun run profile and profile:check need no token; check.yml stays secret-free, enforced by the workflow test"
+    },
+    {
+      "id": "NFR5.9",
+      "status": "N/A",
+      "target": "u1-skeleton: owned there; U7's committed out/github files are scanned for tokens and the email (security-design.md#masking-and-printed-output, security-design.md#privacy)"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "N/A",
+      "target": "u1-skeleton: owned there; U7 keeps the 3-minute target with a sub-5-second profile:check step (logical-components.md#package-scripts)"
+    },
+    {
+      "id": "NFR10.4",
+      "status": "N/A",
+      "target": "u1-skeleton: owned there; U7 adds per-folder 80% thresholds for src/lib/github and scripts/github (logical-components.md#vitest-configuration, logical-components.md#coverage)"
+    },
+    {
+      "id": "NFR5.10",
+      "status": "N/A",
+      "target": "u3-receipts: owned there; the existing receipts lint blocks are unchanged and the new U7 blocks match no receipts file (logical-components.md#dependency-direction-and-lint-fences)"
+    },
+    {
+      "id": "NFR10.13",
+      "status": "N/A",
+      "target": "u5-site-pages: owned there; profile:check adds under 5 seconds to bun run check (logical-components.md#package-scripts)"
+    },
+    {
+      "id": "NFR5.11",
+      "status": "OK",
+      "target": "security-design.md#scope-and-expiry"
+    },
+    {
+      "id": "NFR5.12",
+      "status": "OK",
+      "target": "security-design.md#where-the-token-lives"
+    },
+    {
+      "id": "NFR5.13",
+      "status": "OK",
+      "target": "security-design.md#where-the-token-lives, security-design.md#the-publish-workflow"
+    },
+    {
+      "id": "NFR5.14",
+      "status": "OK",
+      "target": "security-design.md#the-token-closure-in-the-adapter, security-design.md#masking-and-printed-output"
+    },
+    {
+      "id": "NFR5.15",
+      "status": "OK",
+      "target": "security-design.md#where-the-token-lives, security-design.md#masking-and-printed-output"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "N/A",
+      "target": "u1-skeleton: owned there and unchanged; NFR5.15 relies on .env staying ignored (security-design.md#where-the-token-lives)"
+    },
+    {
+      "id": "NFR5.16",
+      "status": "OK",
+      "target": "security-design.md#the-publish-workflow"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "security-design.md#the-publish-workflow, security-design.md#time-limits"
+    },
+    {
+      "id": "NFR5.17",
+      "status": "OK",
+      "target": "security-design.md#the-publish-workflow"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "security-design.md#the-publish-workflow: profile.yml pins the same full SHAs as check.yml, asserted by the workflow test"
+    },
+    {
+      "id": "NFR5.18",
+      "status": "OK",
+      "target": "security-design.md#the-publish-workflow"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "security-design.md#the-publish-workflow: bun install --frozen-lockfile in the publish job, asserted by the workflow test"
+    },
+    {
+      "id": "NFR5.19",
+      "status": "OK",
+      "target": "security-design.md#one-request-function-with-an-origin-key-and-a-path"
+    },
+    {
+      "id": "NFR5.20",
+      "status": "OK",
+      "target": "security-design.md#headers"
+    },
+    {
+      "id": "NFR5.21",
+      "status": "OK",
+      "target": "security-design.md#time-limits"
+    },
+    {
+      "id": "NFR5.22",
+      "status": "OK",
+      "target": "security-design.md#no-retries"
+    },
+    {
+      "id": "NFR5.23",
+      "status": "OK",
+      "target": "security-design.md#error-text"
+    },
+    {
+      "id": "NFR5.24",
+      "status": "OK",
+      "target": "security-design.md#checked-answers"
+    },
+    {
+      "id": "NFR6.11",
+      "status": "OK",
+      "target": "security-design.md#privacy"
+    },
+    {
+      "id": "NFR6.12",
+      "status": "OK",
+      "target": "security-design.md#privacy"
+    },
+    {
+      "id": "NFR6.13",
+      "status": "OK",
+      "target": "security-design.md#privacy"
+    },
+    {
+      "id": "NFR6.14",
+      "status": "OK",
+      "target": "security-design.md#privacy"
+    },
+    {
+      "id": "NFR7.6",
+      "status": "OK",
+      "target": "security-design.md#content-and-purity"
+    },
+    {
+      "id": "NFR8.7",
+      "status": "OK",
+      "target": "security-design.md#content-and-purity, logical-components.md#dependency-direction-and-lint-fences"
+    },
+    {
+      "id": "NFR13.4",
+      "status": "OK",
+      "target": "security-design.md#content-and-purity"
+    },
+    {
+      "id": "NFR10.17",
+      "status": "OK",
+      "target": "logical-components.md#package-scripts, logical-components.md#test-plan"
+    },
+    {
+      "id": "NFR10.18",
+      "status": "OK",
+      "target": "logical-components.md#placement-rules, logical-components.md#dependency-direction-and-lint-fences"
+    },
+    {
+      "id": "NFR10.19",
+      "status": "OK",
+      "target": "logical-components.md#vitest-configuration, logical-components.md#test-plan"
+    },
+    {
+      "id": "NFR10.20",
+      "status": "OK",
+      "target": "logical-components.md#vitest-configuration, logical-components.md#coverage"
+    },
+    {
+      "id": "NFR10.21",
+      "status": "OK",
+      "target": "security-design.md#the-publish-workflow, logical-components.md#test-plan"
+    },
+    {
+      "id": "NFR10.22",
+      "status": "OK",
+      "target": "logical-components.md#package-scripts"
+    },
+    {
+      "id": "NFR10.23",
+      "status": "OK",
+      "target": "security-design.md#defence-layers, security-design.md#accepted-residual-risks: the four real runs at Build and Test confirm GitHub's own controls"
+    },
+    {
+      "id": "NFR11.6",
+      "status": "OK",
+      "target": "security-design.md#safe-writes"
+    },
+    {
+      "id": "NFR11.7",
+      "status": "OK",
+      "target": "security-design.md#safe-writes"
+    },
+    {
+      "id": "NFR11.8",
+      "status": "OK",
+      "target": "security-design.md#safe-writes"
+    },
+    {
+      "id": "NFR11.9",
+      "status": "OK",
+      "target": "security-design.md#safe-writes, logical-components.md#failure-behaviour"
+    },
+    {
+      "id": "NFR11.10",
+      "status": "OK",
+      "target": "security-design.md#safe-writes, security-design.md#checked-answers"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "N/A",
+      "target": "u1-skeleton: owned there; secret scanning, push protection and Dependabot are already on (security-design.md#not-designed-here)"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+# An invented person without drafts: the complete launch fixture passes all eight items (u9 tests).
+profile:
+  handle: example-person
+  name: Example Person
+  identityLine: Software engineer who ships whole things & shows the work.
+  currentRole: Software Engineer
+  nowLine: Building a site that shows its own record.
+  shortBio: Software engineer who ships whole things & shows the work.
+  longBio: |-
+    First paragraph.
+
+    Second paragraph.
+  atSmartly: Own practice and lessons.
+  email: someone(at)example.test
+  photo:
+    src: src/assets/photo.webp
+    alt: A person, smiling
+  links:
+    github: https://github.com/example-person
+    linkedin: https://www.linkedin.com/in/example-person
+    site: https://example.test/
+claims:
+  - id: ownership
+    label: Ownership
+    statement: Ships whole things, end to end.
+    summary: Counted from the record.
+    receiptKeys: [stages-done, decisions]
+    link:
+      text: See the record
+      href: /record#timeline
+  - id: trust
+    label: Trust
+    statement: Every claim is backed by a review.
+    summary: Counted from the record.
+    receiptKeys: [review-findings]
+    link:
+      text: See the findings
+      href: /record#findings
+  - id: applied-ai
+    label: Applied AI
+    statement: Applies AI where it helps.
+    summary: The notes show it.
+    receiptKeys: []
+    link:
+      text: See the notes
+      href: /guides#notes
+  - id: scaling-to-team
+    label: Scaling to team
+    statement: Scales the practice to a team.
+    summary: At work.
+    receiptKeys: []
+    link:
+      text: See 'At work'
+      href: /about#at-work
+experience:
+  - id: example-oy
+    organisation: Example Oy
+    role: Software Engineer
+    start: 2024-01
+    summary: Builds & runs things.
+  - id: first-job
+    organisation: First Oy
+    role: Junior Developer
+    start: 2022-03
+    end: 2023-12
+    summary: Learned to ship.
+education:
+  - id: msc
+    degree: MSc
+    institution: Example University
+    start: 2022-09
+    end: 2024-06
+projects:
+  - id: one-project
+    name: One Project
+    oneLine: Does one thing.
+    url: https://github.com/example-person/one-project

@@ -1,0 +1,30 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-brand-data",
+  "upstream_ids": ["FR1.1", "FR1.2", "FR3.1", "FR3.2", "FR4.2", "FR6.1", "FR6.2", "FR6.3", "FR6.4", "NFR5.1", "NFR5.9", "NFR10.1", "NFR10.4", "NFR6.1", "NFR6.2", "NFR6.3", "NFR2.1", "NFR7.1", "NFR7.2", "NFR8.1", "NFR11.1", "NFR10.5", "NFR5.7"],
+  "coverage": [
+    { "id": "FR1.1", "status": "OK", "target": "src/lib/brand/schema.ts" },
+    { "id": "FR1.2", "status": "OK", "target": "src/lib/brand/load.ts" },
+    { "id": "FR3.1", "status": "OK", "target": "src/data/brand.yaml" },
+    { "id": "FR3.2", "status": "OK", "target": "src/data/brand.yaml" },
+    { "id": "FR4.2", "status": "OK", "target": "src/data/brand.yaml" },
+    { "id": "FR6.1", "status": "OK", "target": "src/data/brand.yaml" },
+    { "id": "FR6.2", "status": "OK", "target": "src/data/brand.yaml" },
+    { "id": "FR6.3", "status": "OK", "target": "scripts/verify-built.ts" },
+    { "id": "FR6.4", "status": "OK", "target": "src/lib/brand/photo-metadata.ts" },
+    { "id": "NFR5.1", "status": "OK", "target": "tests/lib/brand-email.test.ts" },
+    { "id": "NFR5.9", "status": "N/A", "target": "manual history search by Oskari before going public; no code" },
+    { "id": "NFR10.1", "status": "OK", "target": "package.json" },
+    { "id": "NFR10.4", "status": "OK", "target": "vitest.config.ts" },
+    { "id": "NFR6.1", "status": "OK", "target": "src/lib/brand/schema.ts" },
+    { "id": "NFR6.2", "status": "OK", "target": "tests/lib/brand-email.test.ts" },
+    { "id": "NFR6.3", "status": "OK", "target": "tests/lib/photo-metadata.test.ts" },
+    { "id": "NFR2.1", "status": "OK", "target": "src/lib/brand/schema.ts" },
+    { "id": "NFR7.1", "status": "OK", "target": "src/lib/brand/drafts.ts" },
+    { "id": "NFR7.2", "status": "N/A", "target": "Oskari's content review before launch; no code" },
+    { "id": "NFR8.1", "status": "OK", "target": "src/data/brand.yaml" },
+    { "id": "NFR11.1", "status": "OK", "target": "tests/lib/loaders.test.ts" },
+    { "id": "NFR10.5", "status": "OK", "target": "vitest.config.ts" },
+    { "id": "NFR5.7", "status": "OK", "target": "src/lib/brand/load.ts" }
+  ]
+}

@@ -1,0 +1,13 @@
+---
+import type { AgentsView } from '../../lib/site/types.ts';
+import AgentGraph from '../diagrams/AgentGraph.astro';
+
+/** The work-agent-graph slot: the agent graph from U5's agents view. */
+interface Props {
+  data: AgentsView;
+}
+
+const { data } = Astro.props;
+---
+
+<AgentGraph view={data} slotName="work-agent-graph" page={Astro.url.pathname} />

@@ -1,0 +1,126 @@
+# Brand data: the one source of every public fact about Oskari (FR1.1).
+# Pages and the generators read facts only through this file (ADR-006).
+#
+# Content rules, checked by Oskari's own review before launch (not by code):
+# - C-03: Software Project 3 names only the Scrum Master role. Never name or
+#   describe the client.
+# - C-04: "At Smartly" and the Smartly entry describe Oskari's own practice and
+#   lessons only: no internal names, numbers or customers. Oskari reviews
+#   that section before launch.
+# - C-05: the only place named is Helsinki, in shortBio (Oskari's choice,
+#   2026-12-30). The schema refuses a location key.
+#
+# Drafts: a value that starts with "TODO:" is a draft. The build prints one
+# "brand data:" warning per draft, and the launch check fails on any left.
+# Dates of 1900-01 are placeholders; each such entry says "TODO: dates" in its
+# summary (or, for education, its institution) until the real dates are in.
+#
+# Email: stored only in the parenthesis form name(at)domain. Never write it
+# with a plain at sign anywhere in this repo.
+
+profile:
+  handle: kaipainenoskari
+  name: Oskari Kaipainen
+  identityLine: Software Engineer making AI agents earn their trust.
+  currentRole: Software Engineer
+  nowLine: Building software at Smartly.io, writing a thesis on code review during AI tool adoption, and working as Scrum Master for a student team.
+  shortBio: Software Engineer at Smartly.io in Helsinki, studying at Aalto. I care about agents that prove their work and teams that own theirs.
+  # Shown only in the LinkedIn About text, followed by atSmartly.
+  longBio: |-
+    Agents can write code faster than anyone can read it. What interests me is how you know it’s right. So I build loops where agents have to prove their work, and I turn the rules that matter into checks.
+
+    Teams run on trust too. As a Scrum Master, I’ve found that the hard part is letting go, so the team owns the work.
+
+    I’m a Software Engineer at Smartly.io and a master’s student at Aalto University.
+  # A blank line starts a new paragraph.
+  atSmartly: |-
+    Some of the world’s biggest brands run their advertising through Smartly.io. I work on the Google Ads integration, where a lot of complexity has to look simple.
+
+    I’ve taken ownership of updating my team’s ways of working. I’ve held workshops on that, mostly about following agile principles in practice.
+
+    I’ve also been part of a group at the front of how we use AI. I’ve held AI workshops for multiple teams, about using the tools, sharing what we know, and building a culture of openness and learning.
+  outsideWork: 'Outside work I play football, tennis, padel and chess. Chess became a side project too: Chess Coach, where agents often work through the night so that I don’t have to.'
+  email: oskari.kaipainen(at)hotmail.com
+  photo:
+    src: src/assets/photo.webp
+    alt: Oskari Kaipainen, smiling, in a red collared sweater
+  links:
+    github: https://github.com/kaipainenoskari
+    linkedin: https://www.linkedin.com/in/oskari-kaipainen-812b77208
+    site: https://oskarikaipainen.dev
+
+claims:
+  - id: ownership
+    label: Ownership
+    statement: How a team works is part of the work.
+    summary: At Smartly.io I’ve taken ownership of updating my team’s ways of working, with workshops on following agile principles in practice.
+    receiptKeys: []
+    link:
+      text: More about me
+      href: /about
+  - id: trust
+    label: Trust
+    statement: Trust comes from evidence.
+    summary: The checks behind this site are in the record, including the ones that failed. I expect the same openness from agents and from myself.
+    receiptKeys: [reviews, review-findings]
+    link:
+      text: See the record
+      href: /record#findings
+  - id: applied-ai
+    label: Applied AI
+    statement: I build with agents, and I study what they change.
+    summary: My thesis is a case study of code review while engineers adopt AI tools. My notes cover how I choose a workflow and which rules I turn into checks.
+    receiptKeys: []
+    link:
+      text: See the notes
+      href: /guides#notes
+  - id: scaling-to-team
+    label: Scaling to team
+    statement: The best teams own their work.
+    summary: As a Scrum Master, I teach a student team Scrum. The teaching is rewarding. The hard part is letting go, so the team can take over.
+    receiptKeys: []
+    link:
+      text: See my experience
+      href: /about#experience
+
+# An entry without an end shows "now". Software Project 3 ends in May 2027 and
+# the MSc around June 2027: add their ends then.
+experience:
+  - id: smartly
+    organisation: Smartly.io
+    role: Software Engineer
+    start: 2025-05
+    summary: I work on the Google Ads integration with TypeScript and React, building complex technical solutions for global brands.
+  - id: software-project-3
+    organisation: Software Project 3
+    role: Scrum Master
+    start: 2026-09
+    summary: Scrum Master for a student team. I teach Scrum, help the team communicate, and hand ownership to the people doing the work.
+  - id: bonwal-oy
+    organisation: Bonwal Oy
+    role: Software Developer
+    start: 2024-05
+    end: 2025-04
+    summary: Built mobile apps used by hundreds of thousands of people in Finland, with React Native and TypeScript. Automated tests in Robot Framework and Jest.
+  - id: aalto-course-assistant
+    organisation: Aalto
+    role: Course assistant
+    start: 2023-02
+    end: 2024-05
+    summary: Helped students through Programming 2, a course in Scala, and ran English-language workshops.
+
+education:
+  - id: msc
+    degree: MSc, Software Engineering
+    institution: Aalto University
+    minor: Machine Learning, Data Science and Artificial Intelligence
+    start: 2024-09
+  - id: bsc
+    degree: BSc, Computer Science
+    institution: Aalto University
+    minor: Industrial Engineering and Management
+    start: 2021-09
+    end: 2024-12
+
+# No page lists other projects.
+projects: []

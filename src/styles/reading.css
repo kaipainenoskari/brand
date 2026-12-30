@@ -1,0 +1,413 @@
+/*
+ * The pages for reading (reading pages design): the guides, the notes, About,
+ * the full record and page not found. They share Home's colours and header,
+ * and stay quiet. Nothing here moves.
+ */
+main {
+  padding-bottom: 6rem;
+}
+main h1 {
+  max-width: 18ch;
+  font-size: clamp(2.3rem, 3.9vw, 3.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+}
+main h2 {
+  margin-top: 5rem;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+
+/* The Guides page */
+.guide-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  max-width: 90rem;
+  padding: 4rem 0 5rem;
+}
+.guide-row + .guide-row {
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 801px) {
+  .guide-row:nth-child(even) {
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .guide-row:nth-child(even) > .drawing {
+    order: -1;
+  }
+}
+.guide-row h2,
+main .notes-heading {
+  margin: 0 0 var(--space-3);
+}
+main .notes-heading {
+  margin-top: var(--space-6);
+}
+.guide-row p {
+  max-width: 30rem;
+  margin: 0;
+}
+.piece-list {
+  max-width: 60rem;
+}
+.piece-list .title {
+  font-size: var(--step-1);
+}
+
+/* A guide or note */
+.piece .meta {
+  margin: var(--space-3) 0;
+}
+.piece h1 {
+  margin-top: var(--space-3);
+}
+.read {
+  max-width: 42rem;
+  margin-left: clamp(0rem, 14vw, 12rem);
+  padding-top: var(--space-5);
+}
+.in-this-build {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+.more {
+  border-block: 1px solid var(--rule);
+}
+.more caption {
+  display: none;
+}
+
+/* What happened to the findings: whole sentences, so they may take two lines. */
+.findings-account .shown {
+  white-space: normal;
+}
+
+/* About */
+.me {
+  display: grid;
+  grid-template-columns: minmax(12rem, 20rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: end;
+  margin-bottom: 5rem;
+}
+.me h1 {
+  max-width: 30ch;
+  margin-bottom: var(--space-4);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1.12;
+}
+.me .contact-line {
+  margin: 0;
+}
+.me .contact-line a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+.life {
+  margin-top: 0;
+}
+.life h2 {
+  margin: 0 0 var(--space-3);
+}
+.life section {
+  margin-bottom: 4.5rem;
+}
+.life [data-curl] {
+  min-height: 12rem;
+}
+.dated-list {
+  padding: 0;
+  list-style: none;
+}
+.dated-list strong {
+  font-size: var(--step-1);
+  font-weight: 650;
+}
+.dated-list p {
+  margin-bottom: var(--space-2);
+}
+.dated-list .mono {
+  color: var(--muted);
+}
+
+/* The full record */
+.intro {
+  margin-top: var(--space-4);
+  color: var(--muted);
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  max-width: none;
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.loop-numbers.big {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: var(--space-4);
+  max-width: none;
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) 0;
+  border-block: 1px solid var(--rule);
+}
+.big .shown {
+  font-family: var(--font-text);
+  font-size: 1rem;
+  white-space: normal;
+}
+.big b {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+main > .dg {
+  max-width: 62rem;
+}
+main > .table-wrap {
+  max-width: 72rem;
+}
+.phase + .phase {
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 800px) {
+  .guide-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.5rem 0 3.5rem;
+  }
+  .guide-row > .drawing {
+    order: -1;
+  }
+  .me {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-photo {
+    max-width: 14rem;
+  }
+  .read {
+    margin-left: 0;
+  }
+}
+
+.piece blockquote {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+}
+
+.sources {
+  font-size: var(--mono-size);
+}
+
+/* Code regions scroll on their own; the page never does. */
+
+pre {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--band);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code {
+  font-size: var(--mono-size);
+}
+
+/* A prompt is plain text to copy: its lines wrap, and one click selects all of it. */
+pre .language-text {
+  white-space: pre-wrap;
+  user-select: all;
+}
+
+:not(pre) > code {
+  background: var(--band);
+  padding: 0.05em 0.3em;
+  border-radius: var(--radius);
+}
+
+[role='region'] {
+  overflow-x: auto;
+  margin-bottom: var(--space-3);
+}
+
+/* Tables: the text versions of every diagram. */
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: var(--space-2);
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+th {
+  font-weight: 650;
+}
+
+thead th {
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Step names wrap at word breaks only; a narrow screen scrolls the table instead. */
+th.step-name {
+  overflow-wrap: normal;
+  min-width: 14ch;
+}
+
+td.num,
+th.num {
+  white-space: nowrap;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+}
+
+/* On a phone the headings of the number columns stand up, so every column fits. */
+@media (max-width: 600px) {
+  th,
+  td {
+    padding-right: 0.7rem;
+    font-size: 0.875rem;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+  thead th {
+    vertical-align: bottom;
+  }
+  thead th.num {
+    writing-mode: vertical-rl;
+    text-align: left;
+  }
+  th.step-name {
+    min-width: 0;
+  }
+}
+@media (max-width: 360px) {
+  th,
+  td {
+    padding-right: 0.3rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Work: timeline and findings */
+
+.phase-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.timeline-step {
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+.timeline-step summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+/* A flex summary loses the native marker; draw one so a closed step reads as openable. */
+.timeline-step summary {
+  list-style: none;
+}
+
+.timeline-step summary::-webkit-details-marker {
+  display: none;
+}
+
+.timeline-step summary::before {
+  content: '+';
+  font-family: var(--font-mono);
+  color: var(--accent);
+  width: 1ch;
+}
+
+.timeline-step[open] > summary::before {
+  content: '\2212';
+}
+
+.timeline-step summary .step-name {
+  font-weight: 650;
+}
+
+.timeline-step > :not(summary) {
+  margin-left: var(--space-4);
+}
+
+.finding-list {
+  padding-left: var(--space-4);
+}
+
+.finding-list > li {
+  margin-bottom: var(--space-3);
+}
+
+.lines-list {
+  padding-left: var(--space-4);
+}
+
+.gloss {
+  color: var(--muted);
+}
+
+/* 404 */
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}

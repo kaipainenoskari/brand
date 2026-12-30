@@ -1,0 +1,13 @@
+---
+import type { MethodVariant } from '../../lib/site/types.ts';
+import GuideDrawing from '../diagrams/GuideDrawing.astro';
+
+/** The guide-general slot: the guide's drawing with its caption and lists. */
+interface Props {
+  variant: MethodVariant;
+}
+
+const { variant } = Astro.props;
+---
+
+<GuideDrawing variant={variant} size="guide" slotName="guide-general" />

@@ -1,0 +1,476 @@
+/*
+ * The site stylesheet (design-system-mapping "Type", "Space and layout";
+ * NFR2, NFR3.1, NFR4, NFR12.1). One file, linked, never inlined (CSP
+ * style-src 'self'). No motion, no gradients, no off-site url().
+ *
+ * The one bold move is the receipt: every counted number is set in mono with
+ * an accent rule under it, so the page reads as a ledger of things that can
+ * be checked. Everything around it stays quiet.
+ */
+@import './tokens.css';
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../assets/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  font-weight: 400;
+  line-height: 1.6;
+  font-kerning: normal;
+  font-variant-numeric: proportional-nums;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: var(--step-3);
+  letter-spacing: -0.02em;
+  max-width: 24ch;
+}
+
+h2 {
+  font-size: var(--step-2);
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+h3 {
+  font-size: var(--step-1);
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-3);
+}
+
+h4 {
+  font-size: var(--step-0);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+p,
+ul,
+ol,
+dl,
+table,
+figure,
+details {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+}
+
+p,
+li {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+img,
+svg,
+picture {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: var(--space-5) 0;
+}
+
+/* Mono: counts, dates, labels and stage names. */
+
+time,
+code,
+kbd,
+.mono,
+.shown,
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.muted,
+.gist,
+.meta {
+  color: var(--muted);
+}
+
+.url,
+.step-name,
+.title {
+  overflow-wrap: anywhere;
+}
+
+/* Skip link: off screen until focused. */
+
+.skip-link {
+  position: absolute;
+  left: var(--space-3);
+  top: -100px;
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+/* Page frame */
+
+.site-header,
+main,
+.site-footer {
+  width: 100%;
+  padding-inline: var(--pad);
+}
+
+main {
+  display: block;
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-6);
+}
+
+/* Header: one row, as wide as the screen. */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  max-width: none;
+  padding: var(--space-3) var(--pad);
+}
+
+/* Touch targets: every header and footer link is at least 44 by 44 px (A16). */
+.site-header a,
+.site-footer a {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-name {
+  color: var(--text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-name[aria-current='page'] {
+  text-decoration: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding-inline: var(--space-1);
+  margin-inline: calc(-1 * var(--space-1));
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+@media (max-width: 420px) {
+  .site-nav ul {
+    column-gap: var(--space-3);
+  }
+}
+
+@media (max-width: 340px) {
+  .site-header {
+    font-size: 0.9375rem;
+  }
+
+  .site-nav ul {
+    column-gap: var(--space-2);
+  }
+
+  .site-nav a {
+    justify-content: center;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-5);
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin-bottom: var(--space-2);
+}
+
+.contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  list-style: none;
+  padding: 0;
+}
+
+/* The receipt: a counted number with its record link. */
+
+.shown {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  white-space: nowrap;
+}
+
+.shown:hover {
+  color: var(--accent);
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+}
+
+/* Home */
+
+.receipt-grid,
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .receipt-grid,
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.receipt-card,
+.method-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.receipt-card {
+  border-top: 2px solid var(--accent);
+}
+
+.receipt-card h3,
+.method-card h3 {
+  margin: 0;
+}
+
+.receipt-card h3 {
+  font-family: var(--font-mono);
+  font-size: var(--mono-size);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.receipt-card .statement {
+  font-size: var(--step-1);
+  font-weight: 650;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.receipt-card p,
+.method-card p {
+  margin: 0;
+}
+
+.receipt-card .claim-link,
+.method-card .links {
+  margin-top: auto;
+}
+
+.method-card .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.counted-on {
+  color: var(--muted);
+}
+
+/* Lists of guides and notes */
+
+.piece-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.piece-list > li {
+  max-width: none;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-1);
+}
+
+@media (min-width: 640px) {
+  .piece-list > li {
+    grid-template-columns: 12ch minmax(0, 1fr);
+    column-gap: var(--space-4);
+  }
+
+  .piece-list > li > :not(time) {
+    grid-column: 2;
+  }
+}
+
+.piece-list time {
+  color: var(--muted);
+  padding-top: 0.2em;
+}
+
+.piece-list .title {
+  font-weight: 650;
+}
+
+@media print {
+  .skip-link,
+  .site-nav {
+    display: none;
+  }
+}
+
+/* The full record's loop totals and folded lists. */
+.loop-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+.more > summary,
+.every-loop > summary,
+.finding-group > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+.more > summary::before,
+.every-loop > summary::before,
+.finding-group > summary::before {
+  content: '+';
+  width: 1.5rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+.more[open] > summary::before,
+.every-loop[open] > summary::before,
+.finding-group[open] > summary::before {
+  content: '\2212';
+}
+.finding-group {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}

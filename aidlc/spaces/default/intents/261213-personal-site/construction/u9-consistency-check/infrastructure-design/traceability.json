@@ -1,0 +1,170 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u9-consistency-check",
+  "upstream_ids": [
+    "NFR2.11",
+    "NFR5.29",
+    "NFR5.31",
+    "NFR6.20",
+    "NFR6.21",
+    "NFR7.9",
+    "NFR8.10",
+    "NFR9.3",
+    "NFR10.38",
+    "NFR10.48",
+    "NFR11.20",
+    "NFR11.22",
+    "NFR13.8",
+    "NFR13.11",
+    "NFR10.45",
+    "NFR5.30",
+    "NFR13.9",
+    "NFR13.10",
+    "NFR10.43",
+    "NFR11.21",
+    "NFR10.42",
+    "NFR10.41",
+    "NFR10.40",
+    "NFR10.39",
+    "NFR10.44",
+    "NFR10.46",
+    "NFR10.47"
+  ],
+  "coverage": [
+    {
+      "id": "NFR2.11",
+      "status": "N/A",
+      "target": "report layout rule in src/lib/launch/report.ts; needs no infrastructure (security-design.md#safe-output). Its golden test runs in cicd-pipeline.md#step-and-gate-map step 6"
+    },
+    {
+      "id": "NFR5.29",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 5 (lint blocks) and #security-implications (no network in the tests)"
+    },
+    {
+      "id": "NFR5.31",
+      "status": "OK",
+      "target": "cicd-pipeline.md#what-changes-in-the-repositorys-configuration (five eslint.config.ts blocks) and #step-and-gate-map step 5"
+    },
+    {
+      "id": "NFR6.20",
+      "status": "OK",
+      "target": "cicd-pipeline.md#security-implications (public files hold invented addresses; the printed report is masked)"
+    },
+    {
+      "id": "NFR6.21",
+      "status": "OK",
+      "target": "cicd-pipeline.md#security-implications (the printed report removes the local folder path)"
+    },
+    {
+      "id": "NFR7.9",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 6 (tests/launch/by-hand.test.ts: every listed path exists and every other copy.ts is listed); the review itself is #the-launch-routine-and-where-launch-sits step 8, by hand"
+    },
+    {
+      "id": "NFR8.10",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 6 (the recorded run in tests/launch/) and #the-fixture-in-github-actions-and-on-vercel"
+    },
+    {
+      "id": "NFR9.3",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-and-cost and #what-changes-in-the-repositorys-configuration (no dependency or lock file change)"
+    },
+    {
+      "id": "NFR10.38",
+      "status": "OK",
+      "target": "cicd-pipeline.md#decision-launch-stays-local-and-its-tests-ride-the-existing-check, #what-runs-where and config.test.ts"
+    },
+    {
+      "id": "NFR10.48",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-fixture-in-github-actions-and-on-vercel (a fresh checkout is enough) and #step-and-gate-map step 6"
+    },
+    {
+      "id": "NFR11.20",
+      "status": "OK",
+      "target": "cicd-pipeline.md#what-runs-where (launch writes nothing of its own) and #left-for-later-stages (git status after a real run)"
+    },
+    {
+      "id": "NFR11.22",
+      "status": "OK",
+      "target": "cicd-pipeline.md#how-the-u5-change-flows-through-the-build (About) and #left-for-later-stages (page comparison)"
+    },
+    {
+      "id": "NFR13.8",
+      "status": "OK",
+      "target": "cicd-pipeline.md#how-the-u5-change-flows-through-the-build: .astro/shown-numbers.json carries unresolved from the build to item 5"
+    },
+    {
+      "id": "NFR13.11",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-launch-routine-and-where-launch-sits steps 7 and 8 (by-hand work after launch passes)"
+    },
+    {
+      "id": "NFR10.45",
+      "status": "OK",
+      "target": "cicd-pipeline.md#step-and-gate-map step 5 (purity rules run in bun run lint)"
+    },
+    {
+      "id": "NFR5.30",
+      "status": "OK",
+      "target": "cicd-pipeline.md#security-implications (no secret or environment variable in GitHub, Vercel or locally)"
+    },
+    {
+      "id": "NFR13.9",
+      "status": "N/A",
+      "target": "a rule of the pure item functions in src/lib/launch/items/; needs no infrastructure (security-design.md#honest-results). Its tests run in cicd-pipeline.md#step-and-gate-map step 6"
+    },
+    {
+      "id": "NFR13.10",
+      "status": "N/A",
+      "target": "a text comparison rule in src/lib/launch/text.ts and scripts/launch/pages.ts; needs no infrastructure (security-design.md#honest-results)"
+    },
+    {
+      "id": "NFR10.43",
+      "status": "OK",
+      "target": "cicd-pipeline.md#line-endings"
+    },
+    {
+      "id": "NFR11.21",
+      "status": "OK",
+      "target": "cicd-pipeline.md#how-the-u5-change-flows-through-the-build"
+    },
+    {
+      "id": "NFR10.42",
+      "status": "N/A",
+      "target": "error handling inside scripts/launch/sources.ts and run.ts; needs no infrastructure (security-design.md#honest-results)"
+    },
+    {
+      "id": "NFR10.41",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-fixture-in-github-actions-and-on-vercel (fixture copies built per case) and #run-time-and-cost (inputs.test.ts)"
+    },
+    {
+      "id": "NFR10.40",
+      "status": "OK",
+      "target": "cicd-pipeline.md#security-implications (code that starts a process) and #left-for-later-stages (process list after Ctrl+C)"
+    },
+    {
+      "id": "NFR10.39",
+      "status": "OK",
+      "target": "cicd-pipeline.md#what-fails-and-how-it-is-noticed and #left-for-later-stages (exit codes on Windows)"
+    },
+    {
+      "id": "NFR10.44",
+      "status": "OK",
+      "target": "cicd-pipeline.md#run-time-and-cost"
+    },
+    {
+      "id": "NFR10.46",
+      "status": "OK",
+      "target": "cicd-pipeline.md#the-fixture-in-github-actions-and-on-vercel"
+    },
+    {
+      "id": "NFR10.47",
+      "status": "OK",
+      "target": "cicd-pipeline.md#what-changes-in-the-repositorys-configuration (two 80% floors in vitest.config.ts) and #step-and-gate-map step 6"
+    }
+  ]
+}

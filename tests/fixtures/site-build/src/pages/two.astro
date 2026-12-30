@@ -1,0 +1,14 @@
+---
+import { beginPage } from '../../../../../src/lib/site/shown.ts';
+import Counted from '../components/Counted.astro';
+import { useFixtureExport } from '../setup.ts';
+
+await useFixtureExport();
+beginPage('/two');
+---
+
+<html lang="en">
+  <body>
+    <Counted page="/two" source={{ kind: 'findings', measure: 'total' }} label="findings" />
+  </body>
+</html>

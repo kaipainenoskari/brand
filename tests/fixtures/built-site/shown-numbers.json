@@ -1,0 +1,18 @@
+{
+  "builtAt": "2999-01-01T00:00:00.000Z",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "numbers": [
+    {
+      "page": "/",
+      "key": "decisions",
+      "value": 6,
+      "href": "https://github.com/kaipainenoskari/brand/tree/0123456789abcdef0123456789abcdef01234567/tests/fixtures/record"
+    },
+    {
+      "page": "/record",
+      "key": "step:ideation/intent-capture#1.decisions",
+      "value": 2,
+      "href": "https://github.com/kaipainenoskari/brand/tree/0123456789abcdef0123456789abcdef01234567/tests/fixtures/record/ideation/intent-capture"
+    }
+  ]
+}

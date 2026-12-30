@@ -1,0 +1,1 @@
+Fails: a file in .github/workflows that is not .yml or .yaml.

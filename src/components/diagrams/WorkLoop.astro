@@ -1,0 +1,30 @@
+---
+import { NO_LOOPS_YET } from '../../lib/site/copy.ts';
+import { getSiteData } from '../../lib/site/data.ts';
+import type { RunningTotalRow } from '../../lib/site/types.ts';
+import { loopsView } from '../../lib/site/views/diagrams.ts';
+import EveryLoopList from './EveryLoopList.astro';
+import LoopChart from './LoopChart.astro';
+
+/**
+ * The full record's loop section: every loop as a list and the running-totals
+ * chart. The loop totals open the page. U5's rows are not used: the views ask for their
+ * own numbers (review fix R-01).
+ */
+interface Props {
+  running: readonly RunningTotalRow[];
+  page: string;
+}
+
+const { running, page } = Astro.props;
+const view = loopsView(await getSiteData(), page);
+---
+
+{view === undefined ? (
+  <ul>
+    <li>{NO_LOOPS_YET}</li>
+  </ul>
+) : (
+  <EveryLoopList rings={view.rings} />
+)}
+<LoopChart size="full" running={running} slotName="work-loop" page={page} />

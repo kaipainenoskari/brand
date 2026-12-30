@@ -1,0 +1,553 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-diagrams",
+  "version": 1,
+  "writes": [
+    {
+      "path": "docs/superpowers/specs/2026-12-29-reading-pages-design.md"
+    },
+    {
+      "path": "out/github/README.md"
+    },
+    {
+      "path": "scripts/verify-built.ts"
+    },
+    {
+      "path": "scripts/verify/a11y.ts"
+    },
+    {
+      "path": "scripts/verify/assets.ts"
+    },
+    {
+      "path": "scripts/verify/budgets.ts"
+    },
+    {
+      "path": "scripts/verify/contrast.ts"
+    },
+    {
+      "path": "scripts/verify/css.ts"
+    },
+    {
+      "path": "scripts/verify/diagrams.ts"
+    },
+    {
+      "path": "scripts/verify/page.ts"
+    },
+    {
+      "path": "scripts/verify/raw.ts"
+    },
+    {
+      "path": "scripts/verify/types.ts"
+    },
+    {
+      "path": "src/components/DiagramSlot.astro"
+    },
+    {
+      "path": "src/components/FindingRow.astro"
+    },
+    {
+      "path": "src/components/GuideCard.astro"
+    },
+    {
+      "path": "src/components/InThisBuildBlock.astro"
+    },
+    {
+      "path": "src/components/RichText.astro"
+    },
+    {
+      "path": "src/components/ShownCount.astro"
+    },
+    {
+      "path": "src/components/TimelineStep.astro"
+    },
+    {
+      "path": "src/components/diagrams/EveryLoopList.astro"
+    },
+    {
+      "path": "src/components/diagrams/GeneralDiagram.astro"
+    },
+    {
+      "path": "src/components/diagrams/GuideDrawing.astro"
+    },
+    {
+      "path": "src/components/diagrams/LoopChart.astro"
+    },
+    {
+      "path": "src/components/diagrams/LoopNumbers.astro"
+    },
+    {
+      "path": "src/components/diagrams/LoopStory.astro"
+    },
+    {
+      "path": "src/components/diagrams/SvgParts.astro"
+    },
+    {
+      "path": "src/components/diagrams/ThreadSection.astro"
+    },
+    {
+      "path": "src/components/diagrams/ThreadStill.astro"
+    },
+    {
+      "path": "src/components/diagrams/WorkLoop.astro"
+    },
+    {
+      "path": "src/components/diagrams/WorkScene.astro"
+    },
+    {
+      "path": "src/components/slots/GuideCardThumbnail.astro"
+    },
+    {
+      "path": "src/components/slots/GuideGeneral.astro"
+    },
+    {
+      "path": "src/components/slots/HomeHero.astro"
+    },
+    {
+      "path": "src/components/slots/MethodOverview.astro"
+    },
+    {
+      "path": "src/components/slots/WorkLoopSlot.astro"
+    },
+    {
+      "path": "src/content/notes/choosing-an-agent-workflow.md"
+    },
+    {
+      "path": "src/data/brand.yaml"
+    },
+    {
+      "path": "src/data/home-story.yaml"
+    },
+    {
+      "path": "src/data/receipts.json"
+    },
+    {
+      "path": "src/data/research.yaml"
+    },
+    {
+      "path": "src/data/step-lines.yaml"
+    },
+    {
+      "path": "src/layouts/BaseLayout.astro"
+    },
+    {
+      "path": "src/layouts/GuideLayout.astro"
+    },
+    {
+      "path": "src/layouts/NoteLayout.astro"
+    },
+    {
+      "path": "src/lib/diagrams/camera.ts"
+    },
+    {
+      "path": "src/lib/diagrams/general.ts"
+    },
+    {
+      "path": "src/lib/diagrams/guide-drawing.ts"
+    },
+    {
+      "path": "src/lib/diagrams/layout-agent-graph.ts"
+    },
+    {
+      "path": "src/lib/diagrams/layout-general.ts"
+    },
+    {
+      "path": "src/lib/diagrams/loose.ts"
+    },
+    {
+      "path": "src/lib/diagrams/pull.ts"
+    },
+    {
+      "path": "src/lib/diagrams/scene.ts"
+    },
+    {
+      "path": "src/lib/diagrams/still.ts"
+    },
+    {
+      "path": "src/lib/diagrams/story-timing.ts"
+    },
+    {
+      "path": "src/lib/diagrams/thread.ts"
+    },
+    {
+      "path": "src/lib/diagrams/types.ts"
+    },
+    {
+      "path": "src/lib/diagrams/vec.ts"
+    },
+    {
+      "path": "src/lib/diagrams/viewbox.ts"
+    },
+    {
+      "path": "src/lib/launch/copy.ts"
+    },
+    {
+      "path": "src/lib/launch/items/guides.ts"
+    },
+    {
+      "path": "src/lib/receipts/loop.ts"
+    },
+    {
+      "path": "src/lib/receipts/schema.ts"
+    },
+    {
+      "path": "src/lib/site/assemble.ts"
+    },
+    {
+      "path": "src/lib/site/copy.ts"
+    },
+    {
+      "path": "src/lib/site/home-story.ts"
+    },
+    {
+      "path": "src/lib/site/research.ts"
+    },
+    {
+      "path": "src/lib/site/types.ts"
+    },
+    {
+      "path": "src/lib/site/views/diagrams.ts"
+    },
+    {
+      "path": "src/lib/site/views/findings.ts"
+    },
+    {
+      "path": "src/lib/site/views/home.ts"
+    },
+    {
+      "path": "src/lib/site/views/loop.ts"
+    },
+    {
+      "path": "src/lib/site/views/profile.ts"
+    },
+    {
+      "path": "src/lib/site/views/scene.ts"
+    },
+    {
+      "path": "src/lib/site/views/thread.ts"
+    },
+    {
+      "path": "src/lib/site/views/timeline.ts"
+    },
+    {
+      "path": "src/pages/404.astro"
+    },
+    {
+      "path": "src/pages/about.astro"
+    },
+    {
+      "path": "src/pages/guides/index.astro"
+    },
+    {
+      "path": "src/pages/index.astro"
+    },
+    {
+      "path": "src/pages/record.astro"
+    },
+    {
+      "path": "src/pages/work.astro"
+    },
+    {
+      "path": "src/scripts/about.ts"
+    },
+    {
+      "path": "src/scripts/guide.ts"
+    },
+    {
+      "path": "src/scripts/loop-gl.ts"
+    },
+    {
+      "path": "src/scripts/loop-story.ts"
+    },
+    {
+      "path": "src/scripts/loose.ts"
+    },
+    {
+      "path": "src/scripts/page.ts"
+    },
+    {
+      "path": "src/scripts/pull.ts"
+    },
+    {
+      "path": "src/scripts/scene.ts"
+    },
+    {
+      "path": "src/scripts/strands.ts"
+    },
+    {
+      "path": "src/scripts/thread.ts"
+    },
+    {
+      "path": "src/scripts/web.ts"
+    },
+    {
+      "path": "src/scripts/work.ts"
+    },
+    {
+      "path": "src/styles/diagrams.css"
+    },
+    {
+      "path": "src/styles/full.css"
+    },
+    {
+      "path": "src/styles/guide-drawing.css"
+    },
+    {
+      "path": "src/styles/loose.css"
+    },
+    {
+      "path": "src/styles/reading.css"
+    },
+    {
+      "path": "src/styles/scene.css"
+    },
+    {
+      "path": "src/styles/site.css"
+    },
+    {
+      "path": "src/styles/thread.css"
+    },
+    {
+      "path": "src/styles/tokens.css"
+    },
+    {
+      "path": "tests/diagrams/budgets.test.ts"
+    },
+    {
+      "path": "tests/diagrams/camera.test.ts"
+    },
+    {
+      "path": "tests/diagrams/component-css.test.ts"
+    },
+    {
+      "path": "tests/diagrams/general.test.ts"
+    },
+    {
+      "path": "tests/diagrams/guide-drawing.test.ts"
+    },
+    {
+      "path": "tests/diagrams/guide-scripts.test.ts"
+    },
+    {
+      "path": "tests/diagrams/layout-agent-graph.test.ts"
+    },
+    {
+      "path": "tests/diagrams/layout-general.test.ts"
+    },
+    {
+      "path": "tests/diagrams/models.ts"
+    },
+    {
+      "path": "tests/diagrams/scene-steps.ts"
+    },
+    {
+      "path": "tests/diagrams/scene.test.ts"
+    },
+    {
+      "path": "tests/diagrams/still.test.ts"
+    },
+    {
+      "path": "tests/diagrams/story-timing.test.ts"
+    },
+    {
+      "path": "tests/diagrams/thread-steps.ts"
+    },
+    {
+      "path": "tests/diagrams/thread.test.ts"
+    },
+    {
+      "path": "tests/diagrams/vec.test.ts"
+    },
+    {
+      "path": "tests/fixtures/built-site/shown-numbers.json"
+    },
+    {
+      "path": "tests/fixtures/built-site/site/record/index.html"
+    },
+    {
+      "path": "tests/fixtures/data/receipts-valid.json"
+    },
+    {
+      "path": "tests/fixtures/diagrams/home-ok.html"
+    },
+    {
+      "path": "tests/fixtures/diagrams/work-ok.html"
+    },
+    {
+      "path": "tests/fixtures/html/script.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/brand.yaml"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/guides/agent-graphs/index.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/guides/loops/index.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/index.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/record/index.html"
+    },
+    {
+      "path": "tests/fixtures/launch/complete/site/work/index.html"
+    },
+    {
+      "path": "tests/fixtures/launch/golden/report-fail.txt"
+    },
+    {
+      "path": "tests/fixtures/launch/golden/report-pass.txt"
+    },
+    {
+      "path": "tests/fixtures/site/receipts.json"
+    },
+    {
+      "path": "tests/github/token-names.test.ts"
+    },
+    {
+      "path": "tests/launch/about-markers.test.ts"
+    },
+    {
+      "path": "tests/launch/fixture.ts"
+    },
+    {
+      "path": "tests/launch/inputs.test.ts"
+    },
+    {
+      "path": "tests/launch/items/claims.test.ts"
+    },
+    {
+      "path": "tests/launch/items/guides.test.ts"
+    },
+    {
+      "path": "tests/launch/main.test.ts"
+    },
+    {
+      "path": "tests/launch/pages.test.ts"
+    },
+    {
+      "path": "tests/launch/report.test.ts"
+    },
+    {
+      "path": "tests/receipts/__snapshots__/fixture-export.json"
+    },
+    {
+      "path": "tests/receipts/loop.test.ts"
+    },
+    {
+      "path": "tests/receipts/run.test.ts"
+    },
+    {
+      "path": "tests/scripts/fake-page.ts"
+    },
+    {
+      "path": "tests/scripts/loop-gl.test.ts"
+    },
+    {
+      "path": "tests/scripts/loop-story.test.ts"
+    },
+    {
+      "path": "tests/scripts/scene.test.ts"
+    },
+    {
+      "path": "tests/scripts/strands.test.ts"
+    },
+    {
+      "path": "tests/site/assemble.test.ts"
+    },
+    {
+      "path": "tests/site/contrast.test.ts"
+    },
+    {
+      "path": "tests/site/diagrams-real.test.ts"
+    },
+    {
+      "path": "tests/site/headers.test.ts"
+    },
+    {
+      "path": "tests/site/home-story.test.ts"
+    },
+    {
+      "path": "tests/site/real-site.test.ts"
+    },
+    {
+      "path": "tests/site/research.test.ts"
+    },
+    {
+      "path": "tests/site/source-guard.test.ts"
+    },
+    {
+      "path": "tests/site/styles.test.ts"
+    },
+    {
+      "path": "tests/site/views/diagrams.test.ts"
+    },
+    {
+      "path": "tests/site/views/findings.test.ts"
+    },
+    {
+      "path": "tests/site/views/home.test.ts"
+    },
+    {
+      "path": "tests/site/views/loop.test.ts"
+    },
+    {
+      "path": "tests/site/views/profile.test.ts"
+    },
+    {
+      "path": "tests/site/views/scene.test.ts"
+    },
+    {
+      "path": "tests/site/views/thread.test.ts"
+    },
+    {
+      "path": "tests/site/views/timeline.test.ts"
+    },
+    {
+      "path": "tests/verify-built.test.ts"
+    },
+    {
+      "path": "tests/verify/a11y.test.ts"
+    },
+    {
+      "path": "tests/verify/assets.test.ts"
+    },
+    {
+      "path": "tests/verify/budgets.test.ts"
+    },
+    {
+      "path": "tests/verify/contrast.test.ts"
+    },
+    {
+      "path": "tests/verify/css.test.ts"
+    },
+    {
+      "path": "tests/verify/diagrams.test.ts"
+    },
+    {
+      "path": "tests/verify/links.test.ts"
+    },
+    {
+      "path": "tests/verify/page.test.ts"
+    },
+    {
+      "path": "tests/verify/raw.test.ts"
+    },
+    {
+      "path": "tests/verify/record-links.test.ts"
+    },
+    {
+      "path": "tests/verify/report.test.ts"
+    },
+    {
+      "path": "tests/verify/shown.test.ts"
+    },
+    {
+      "path": "tests/verify/verify-built-problems.test.ts"
+    },
+    {
+      "path": "vercel.json"
+    }
+  ]
+}

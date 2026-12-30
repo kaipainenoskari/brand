@@ -1,0 +1,330 @@
+/*
+ * The thread (home loop story design). Without the script a section is a
+ * still picture with ordinary text; `.on` is set by the script and turns
+ * Home's section into the scroll story. Nothing here moves by itself.
+ */
+.thread {
+  position: relative;
+  color: var(--cr-text);
+}
+.thread .stage {
+  position: relative;
+  background: var(--cr-bg);
+}
+.thread a {
+  color: var(--cr-signal);
+}
+.thread canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.thread canvas:focus-visible {
+  outline: 2px solid var(--cr-signal);
+  outline-offset: -4px;
+}
+
+/* What the script adds. */
+.labels {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.labels span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 550;
+  line-height: 1.5;
+  text-shadow:
+    0 0 5px var(--cr-bg),
+    0 0 5px var(--cr-bg),
+    0 0 10px var(--cr-bg);
+}
+.labels .part {
+  color: var(--cr-muted);
+  font-size: 0.9375rem;
+  font-weight: 450;
+}
+.labels .tag-problem,
+.labels .tag-again {
+  color: var(--cr-review);
+}
+.labels .tag-passed {
+  color: var(--cr-signal);
+}
+.thread .tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: 17rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius);
+  background: var(--cr-text);
+  color: var(--cr-bg);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.thread .tip[hidden] {
+  display: none;
+}
+.tip strong {
+  display: block;
+  font-weight: 650;
+}
+.tip p {
+  margin: 0;
+}
+.thread .tip a {
+  display: none;
+  min-height: 44px;
+  align-items: center;
+  color: var(--cr-bg);
+}
+.thread .tip.pinned {
+  padding-bottom: 0;
+  pointer-events: auto;
+}
+.thread .tip.pinned a {
+  display: inline-flex;
+}
+.thread .pause {
+  position: absolute;
+  right: clamp(1.25rem, 5vw, 4.5rem);
+  bottom: 1.5rem;
+  z-index: 2;
+  min-width: 5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--cr-line);
+  border-radius: var(--radius);
+  background: var(--cr-bg);
+  color: var(--cr-text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.thread .pause[hidden] {
+  display: none;
+}
+.thread .pause:hover {
+  border-color: var(--cr-signal);
+}
+
+/* Home's story. */
+.story .stage {
+  overflow: hidden;
+}
+.story .still svg {
+  position: absolute;
+  top: -2vh;
+  top: -2svh;
+  left: 16%;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100svh;
+}
+.story .chapter {
+  position: relative;
+  z-index: 1;
+  width: min(34rem, calc(100% - 2.5rem));
+  margin: 0 clamp(1.25rem, 5vw, 4.5rem) 14vh;
+}
+/* The opening stands where the script will have it, so nothing jumps when that starts. */
+.story {
+  --foot: clamp(4rem, 14vh, 9rem);
+}
+.story .stage {
+  padding-top: 100vh;
+  padding-top: 100svh;
+}
+.story .opening {
+  position: absolute;
+  top: calc(100vh - var(--foot));
+  top: calc(100svh - var(--foot));
+  left: clamp(1.25rem, 5vw, 4.5rem);
+  margin: 0;
+  transform: translateY(-100%);
+  text-shadow:
+    0 0 8px var(--cr-bg),
+    0 0 16px var(--cr-bg);
+}
+.story h1,
+.story h2 {
+  max-width: none;
+  margin: 0;
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+}
+.story h1 {
+  font-size: clamp(2.1rem, 3.7vw, 3.4rem);
+}
+.story h2 {
+  font-size: clamp(2.1rem, 3.9vw, 3.6rem);
+}
+.story .chapter p {
+  max-width: 27rem;
+  margin: 1.1rem 0 0;
+  color: var(--cr-muted);
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+.story .chapter p + p {
+  margin-top: 0.4rem;
+}
+.story .chapter p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* Keeps its size for a finger without pushing the lines apart. */
+.story .opening p a {
+  margin-block: -8px;
+}
+.story .shown {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-variant-numeric: inherit;
+  text-decoration: none;
+}
+.story .shown:hover,
+.story .shown:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.story.on {
+  height: 760vh;
+}
+.story.on .stage {
+  position: sticky;
+  top: 0;
+  padding: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.story.on .chapter {
+  position: absolute;
+  bottom: var(--foot);
+  left: clamp(1.25rem, 5vw, 4.5rem);
+  z-index: 1;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+/* The closing text lies inside the ring, where a visitor drags: only its links catch the mouse. */
+.story.on .current:not(.whole),
+.story.on .current a {
+  pointer-events: auto;
+}
+.story.on .opening {
+  top: auto;
+  transform: none;
+  opacity: 1;
+  text-shadow: none;
+}
+@media (min-width: 701px) {
+  .story.on .whole {
+    top: 33%;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    width: 30rem;
+    margin: auto;
+    text-align: center;
+  }
+  .story .whole h2 {
+    font-size: clamp(2.1rem, 3.4vw, 3.2rem);
+  }
+  .story.on .whole p {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 700px) {
+  .labels .part {
+    display: none;
+  }
+  .story .still svg {
+    top: 0;
+    left: -42%;
+    width: 184%;
+    height: 66vh;
+    height: 66svh;
+  }
+  .story h1,
+  .story h2 {
+    font-size: 2.05rem;
+  }
+  .story {
+    --foot: 5.5rem;
+  }
+}
+
+.full.in-story .site-header {
+  position: fixed;
+}
+/* Ruled rows in place of cards. */
+.full .card-grid,
+.full .receipt-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.full .method-card,
+.full .receipt-card {
+  padding: var(--space-5) 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-radius: 0;
+}
+.full .method-card h3,
+.full .receipt-card .statement {
+  font-size: var(--step-2);
+}
+.full .receipt-card h3 {
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  letter-spacing: 0;
+  text-transform: none;
+}
+@media (min-width: 768px) {
+  .full .method-card,
+  .full .receipt-card {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: start;
+  }
+  .full .method-card .dg {
+    grid-row: 1 / span 3;
+  }
+  .full .method-card {
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: 1fr auto 1fr;
+  }
+  .full .method-card h3 {
+    align-self: end;
+  }
+  .full .method-card .links {
+    margin-top: 0;
+  }
+  .full .receipt-card > :not(h3) {
+    grid-column: 2;
+  }
+  .full .receipt-card h3 {
+    grid-row: 1;
+    padding-top: 0.45rem;
+  }
+}
