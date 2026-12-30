@@ -11,7 +11,7 @@ Built from brand data by bun run linkedin. Last marked published: never
 - Experience: Smartly.io: new
 - Experience: Software Project 3: new
 - Experience: Bonwal Oy: new
-- Experience: Aalto: new
+- Experience: Aalto University: new
 - Featured: new
 
 ## Fields
@@ -116,7 +116,7 @@ Description:
 Built mobile apps used by hundreds of thousands of people in Finland, with React Native and TypeScript. Automated tests in Robot Framework and Jest.
 ```
 
-### [ ] Experience: Aalto   description 93 / 2,000 · title 16 / 100 - new
+### [ ] Experience: Aalto University   description 93 / 2,000 · title 16 / 100 - new
 
 Title:
 
@@ -127,7 +127,7 @@ Course assistant
 Company:
 
 ```
-Aalto
+Aalto University
 ```
 
 Dates:

@@ -24,7 +24,7 @@ profile:
   identityLine: Software Engineer making AI agents earn their trust.
   currentRole: Software Engineer
   nowLine: Building software at Smartly.io, writing a thesis on code review during AI tool adoption, and working as Scrum Master for a student team.
-  shortBio: Software Engineer at Smartly.io in Helsinki, studying at Aalto. I care about agents that prove their work and teams that own theirs.
+  shortBio: I’m a Helsinki-based Software Engineer at Smartly.io, and I study at Aalto University. I care about agents that prove their work and teams that own theirs.
   # Shown only in the LinkedIn About text, followed by atSmartly.
   longBio: |-
     Agents can write code faster than anyone can read it. What interests me is how you know it’s right. So I build loops where agents have to prove their work, and I turn the rules that matter into checks.
@@ -103,7 +103,7 @@ experience:
     end: 2025-04
     summary: Built mobile apps used by hundreds of thousands of people in Finland, with React Native and TypeScript. Automated tests in Robot Framework and Jest.
   - id: aalto-course-assistant
-    organisation: Aalto
+    organisation: Aalto University
     role: Course assistant
     start: 2023-02
     end: 2024-05
