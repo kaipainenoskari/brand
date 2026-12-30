@@ -6,7 +6,7 @@ import { receiptStates } from '../receipts/state.ts';
 import type { LoadedWriting } from '../writing/load.ts';
 import { WORK_ANCHORS } from '../writing/schema.ts';
 import { guideProblems, hasAgentData } from './guide-check.ts';
-import { stepLineWarnings, STEP_LINES_PATH } from './step-lines.ts';
+import { problemLineWarnings, stepLineWarnings, STEP_LINES_PATH } from './step-lines.ts';
 import {
   SiteError,
   type SiteData,
@@ -117,6 +117,7 @@ export function assembleSiteData(input: AssembleInput): Assembled {
     ),
     ...brandWarnings(brand.data, brand.drafts, missing),
     ...stepLineWarnings(input.stepLines, exported.timeline),
+    ...problemLineWarnings(input.stepLines, exported.laps),
     ...sectionWarnings(input),
   ];
 

@@ -16,8 +16,8 @@ export interface SceneCheck extends ThreadCheck {
   by: KnotId | null;
   /** The reviewer's name as the panel says it. */
   who: string;
-  /** A finding's whole first sentence, or empty. */
-  quote: string;
+  /** One problem the check found, in plain words, or empty. */
+  problem: string;
 }
 
 export interface SceneStep extends ThreadStep {

@@ -3,6 +3,7 @@ import { loadReceiptsExport } from '../../src/lib/receipts/load.ts';
 import {
   loadStepLines,
   parseStepLines,
+  problemLineWarnings,
   stepLineFor,
   stepLineWarnings,
 } from '../../src/lib/site/step-lines.ts';
@@ -35,6 +36,7 @@ describe('loadStepLines', () => {
       story: [],
       units: {},
       lines: {},
+      problems: {},
     });
   });
 
@@ -70,7 +72,7 @@ describe('loadStepLines', () => {
   });
 
   it('reads an empty file as empty', () => {
-    expect(parseStepLines('f.yaml', '')).toEqual({ story: [], units: {}, lines: {} });
+    expect(parseStepLines('f.yaml', '')).toEqual({ story: [], units: {}, lines: {}, problems: {} });
   });
 });
 
@@ -94,12 +96,39 @@ describe('stepLineWarnings', () => {
   });
 });
 
+describe('problemLineWarnings', () => {
+  const lines = parseStepLines(
+    'f.yaml',
+    'problems:\n  a#1/lap-1: It broke.\n  a#1/lap-2: Old line.\n  gone#1/lap-1: Nowhere.\n',
+  );
+  const laps = [
+    { lapRef: 'a#1/lap-1', verdict: 'NOT-READY' as const },
+    { lapRef: 'a#1/lap-2', verdict: 'READY' as const },
+    { lapRef: 'b#1/lap-1', verdict: 'NOT-READY' as const },
+  ];
+
+  it('warns on a failed check without a line, and on a line without a failed check', () => {
+    expect(problemLineWarnings(lines, laps, 'f.yaml')).toEqual([
+      'site: no problem line for b#1/lap-1 in f.yaml',
+      'site: problem line for a#1/lap-2, which found no problems or is unknown',
+      'site: problem line for gone#1/lap-1, which found no problems or is unknown',
+    ]);
+  });
+
+  it('is quiet when every failed check has its line', () => {
+    const one = parseStepLines('f.yaml', 'problems:\n  a#1/lap-1: It broke.\n');
+    expect(problemLineWarnings(one, laps.slice(0, 2))).toEqual([]);
+  });
+});
+
 describe('the real step-lines file', () => {
   it('loads, gives no warning against the export and holds no digit in a line', async () => {
     const lines = await loadStepLines();
     const exported = await loadReceiptsExport();
     expect(stepLineWarnings(lines, exported.timeline)).toEqual([]);
-    const values = [...lines.story, ...Object.values(lines.units), ...Object.values(lines.lines)];
+    expect(problemLineWarnings(lines, exported.laps)).toEqual([]);
+    const { story, units, lines: steps, problems } = lines;
+    const values = [story, units, steps, problems].flatMap((part) => Object.values(part));
     expect(values.length).toBeGreaterThan(0);
     for (const value of values) {
       expect(/\d/.test(value), value).toBe(false);

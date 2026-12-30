@@ -184,7 +184,9 @@ describe('one loop', () => {
       'https://example.com/b/2',
       'https://example.com/b/3',
     ]);
-    expect(tags(panel, 'code').map((one) => one.textContent)).toEqual(['Unresolved']);
+    expect(panel.querySelector('.why')!.textContent).toBe(
+      'Unsolved problems were counted as solved.',
+    );
     expect(panel.querySelector('.out')!.textContent).toBe('Moved on by itself.');
     expect(panel.querySelector('.gold')).toBeNull();
   });

@@ -11,6 +11,6 @@ export const SCENE_STEPS: readonly SceneStep[] = STEPS.map((step, index) => ({
     ...check,
     by: index === 0 ? ('product-lead' as const) : ('architecture-reviewer' as const),
     who: index === 0 ? 'Product reviewer' : 'Architecture reviewer',
-    quote: index === 1 && at === 0 ? 'The word `Unresolved` was counted too.' : '',
+    problem: index === 1 && at === 0 ? 'Unsolved problems were counted as solved.' : '',
   })),
 }));

@@ -60,36 +60,19 @@ describe('sceneSteps', () => {
     expect(writer(lead, { ...lead, kind: 'code-build' })).toBe('developer');
   });
 
-  it('quotes the worst finding of a check that failed, and only a whole sentence', async () => {
-    const quoted = async (text: string) => {
-      const site = await changed((exported) => {
-        const lap = exported.laps.find((one) => one.stepKey === DESIGN && one.lap === 1)!;
-        lap.verdict = 'NOT-READY';
-        const [first] = exported.findings;
-        exported.findings = [
-          {
-            ...first!,
-            reviewPath: lap.reviewHref,
-            severity: 'Odd',
-            text: 'A finding of no known weight here.',
-          },
-          { ...first!, reviewPath: lap.reviewHref, severity: 'Critical', text },
-        ];
+  it('says what a failed check found, only in the hand-written words', async () => {
+    const LAP = `${DESIGN}/lap-1`;
+    const said = async (verdict: 'READY' | 'NOT-READY', problems: Record<string, string>) => {
+      const site = await fixtureSite((input) => {
+        const exported = structuredClone(input.exported);
+        exported.laps.find((lap) => lap.lapRef === LAP)!.verdict = verdict;
+        return { ...input, exported, stepLines: { ...input.stepLines, problems } };
       });
-      return sceneSteps(site)[indexOf(site, DESIGN)]?.checks[0]?.quote;
+      return sceneSteps(site)[indexOf(site, DESIGN)]?.checks[0]?.problem;
     };
-    expect(await quoted('The count is wrong on the real files. More.')).toBe(
-      'The count is wrong on the real files.',
-    );
-    expect(await quoted('Too short.')).toBe('');
-    expect(await quoted(`Long ${'word '.repeat(60)}end.`)).toBe('');
-    expect(await quoted('This one never comes to an end')).toBe('');
-  });
-
-  it('quotes nothing from a check that passed', () => {
-    for (const check of sceneSteps(data).flatMap((step) => step.checks)) {
-      if (check.passed) expect(check.quote).toBe('');
-    }
+    expect(await said('NOT-READY', { [LAP]: 'It broke.' })).toBe('It broke.');
+    expect(await said('NOT-READY', {})).toBe('');
+    expect(await said('READY', { [LAP]: 'It broke.' })).toBe('');
   });
 });
 

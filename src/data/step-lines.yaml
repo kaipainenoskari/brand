@@ -10,6 +10,9 @@
 # - lines: one line per step key in src/data/receipts.json, at most 100
 #   characters. A step without a line shows its counts instead, and the build
 #   warns. A line that starts with "TODO:" counts as missing.
+# - problems: for each check that found problems, one of them in plain words, by
+#   its step key and check number. Written from the review, never copied. The
+#   build warns when one is missing.
 # - No counts: numbers on the page always come from the record.
 # - No framework words: write for a reader who has never heard of them.
 
@@ -90,3 +93,22 @@ lines:
   operation/deployment-pipeline#1: Planned how the first release goes out, and how to undo it.
   operation/environment-provisioning#1: Set up the domain and the hosting.
   operation/deployment-execution#1: Redesigned how the site opens, and prepared the first release.
+
+problems:
+  inception/refined-mockups#1/lap-3: The Work page used the framework’s own words without explaining them. Visitors would have needed a dictionary.
+  inception/refined-mockups#1/lap-4: The animation changed its text about every half second. Nobody reads that fast.
+  inception/refined-mockups#1/lap-5: The page counted problems as fixed even when no one had checked the fix.
+  inception/domain-design#1/lap-3: One part had a new name, but much of the design still used the old one.
+  construction/u3-receipts/functional-design#1/lap-1: “Unresolved” problems would have been counted as solved, because the word has “resolved” in it.
+  construction/u3-receipts/functional-design#1/lap-2: Some of my approvals would have vanished from the count, because a failed check came first in the rules.
+  construction/u3-receipts/nfr-requirements#1/lap-2: New rules were added, but the old ones were left in. The two didn’t agree.
+  construction/u3-receipts/infrastructure-design#1/lap-1: The plan said the code style rules needed no change. They would have blocked the code it was planning.
+  construction/u6-diagrams/functional-design#1/lap-1: The design was built on animations that the site’s own checks refuse.
+  construction/u6-diagrams/nfr-design#1/lap-1: Home would have reported showing a lot of numbers that weren’t on the page.
+  construction/u6-diagrams/code-generation#1/lap-1: The text was meant to show one line at a time. It showed all of them at once.
+  construction/u6-diagrams/code-generation#1/lap-4: Gold was meant to mark results a human had approved. Some of it marked plans, before there was any result.
+  construction/u6-diagrams/code-generation#1/lap-5: The page said a step was fixed after its last check. Nothing in the record says so.
+  construction/u7-github-profile/functional-design#1/lap-1: A new job title was supposed to update my GitHub profile. In this design, it wouldn’t have.
+  construction/u8-linkedin-checklist/functional-design#1/lap-1: The plan said the GitHub part could stay as it was. Its own checks would have failed.
+  construction/u8-linkedin-checklist/nfr-requirements#1/lap-1: The rules told an agent to edit one of my own files without asking me. It didn’t even need to.
+  construction/u9-consistency-check/functional-design#1/lap-1: The last check couldn’t see when a number was missing from a page. That was part of its job.

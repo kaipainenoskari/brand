@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { parseDocument } from 'yaml';
 import { z } from 'zod';
-import type { TimelineStep } from '../receipts/schema.ts';
+import type { LoopLap, TimelineStep } from '../receipts/schema.ts';
 import { SiteError, type StepLines } from './types.ts';
 
 /**
@@ -29,6 +29,7 @@ export const stepLinesSchema = z.strictObject({
   story: z.array(singleLine).default([]),
   units: z.record(z.string(), shortLine).default({}),
   lines: z.record(z.string(), shortLine).default({}),
+  problems: z.record(z.string(), singleLine).default({}),
 });
 
 function isMissingFile(cause: unknown): boolean {
@@ -45,7 +46,7 @@ export async function loadStepLines(path: string = STEP_LINES_PATH): Promise<Ste
     text = await readFile(path, 'utf8');
   } catch (cause) {
     if (isMissingFile(cause)) {
-      return { story: [], units: {}, lines: {} };
+      return { story: [], units: {}, lines: {}, problems: {} };
     }
     throw new SiteError([{ file: path, message: `cannot read the file: ${String(cause)}` }]);
   }
@@ -112,4 +113,24 @@ export function stepLineWarnings(
     }
   }
   return warnings;
+}
+
+/**
+ * One warning per check that found problems and has no plain sentence, and one
+ * per sentence for a check that passed or is not in the export.
+ */
+export function problemLineWarnings(
+  lines: StepLines,
+  laps: readonly Pick<LoopLap, 'lapRef' | 'verdict'>[],
+  file: string = STEP_LINES_PATH,
+): string[] {
+  const failed = new Set(laps.filter((lap) => lap.verdict !== 'READY').map((lap) => lap.lapRef));
+  return [
+    ...[...failed]
+      .filter((ref) => lines.problems[ref] === undefined)
+      .map((ref) => `site: no problem line for ${ref} in ${file}`),
+    ...Object.keys(lines.problems)
+      .filter((ref) => !failed.has(ref))
+      .map((ref) => `site: problem line for ${ref}, which found no problems or is unknown`),
+  ];
 }

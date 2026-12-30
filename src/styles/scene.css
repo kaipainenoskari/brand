@@ -222,15 +222,14 @@
 .panel .bad:not(.ahead)::before {
   border-color: var(--cr-review);
 }
-.panel blockquote {
-  margin: 0.35rem 0 0;
-  padding: 0;
-  border: 0;
-  overflow-wrap: anywhere;
-}
 .panel li p {
   color: var(--muted);
   font-size: 0.9375rem;
+}
+.panel li .why {
+  margin: 0.35rem 0 0;
+  color: inherit;
+  font-size: inherit;
 }
 .panel li a {
   display: inline-block;

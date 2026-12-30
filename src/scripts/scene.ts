@@ -77,13 +77,6 @@ function leave(section: HTMLElement): void {
   if (intro !== null) intro.hidden = false;
 }
 
-/** Text in which `words between backticks` become code. */
-function writeText(parent: HTMLElement, text: string): void {
-  text.split('`').forEach((part, index) => {
-    if (part !== '') make(index % 2 === 1 ? 'code' : 'span', '', parent, part);
-  });
-}
-
 async function begin(section: HTMLElement): Promise<boolean> {
   const stage = section.querySelector<HTMLElement>('.stage');
   const intro = section.querySelector<HTMLElement>('.intro');
@@ -238,7 +231,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
             : words.notPassed
           : `${passed ? words.passedWith : words.found} ${findings} ${noun}`;
       make('h3', '', item, verdict);
-      if (check.quote !== '') writeText(make('blockquote', '', item), check.quote);
+      if (check.problem !== '') make('p', 'why', item, check.problem);
       const by = make('p', '', item, `${check.who} · `);
       make('a', '', by, words.review).href = base + check.review;
       parts.push({ element: item, begin: checkAt(at) });

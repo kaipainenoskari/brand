@@ -25,6 +25,8 @@ export interface StepLines {
   units: Record<string, string>;
   /** One line per step key. */
   lines: Record<string, string>;
+  /** One found problem in plain words, by the check's `lapRef`. */
+  problems: Record<string, string>;
 }
 
 /** The lookups built once per build (performance-design "Index once"). */

@@ -29,7 +29,7 @@ Today's Work page content moves here: the agent table, loop table, running total
 
 - Agents, checks, verdicts and approvals come from the record. An agent lights up only for a step it worked on.
 - Gold is only for a result Oskari approved. The panel says when they approved only the plan.
-- The panel quotes a finding only when its first sentence can be shown whole.
+- The panel says in one plain sentence what a failed check found, written from its review and linked to it. (Changed 2026-12-30: it used to quote the reviewer, which visitors could not follow.)
 - The principles come from Oskari's interview answers of 2026-12-29, edited, and Oskari approves the wording. The page never says "I've tried". Things they have only studied appear as open questions, never as experience. Unannounced plans, colleagues and internal details of their work are left out.
 - A study is quoted only for what it found, with a link.
 

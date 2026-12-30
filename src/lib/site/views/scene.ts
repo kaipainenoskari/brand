@@ -1,7 +1,6 @@
 import type { KnotId, SceneCheck, SceneStep } from '../../diagrams/scene.ts';
-import type { LoopLap, TimelineStep } from '../../receipts/schema.ts';
+import type { TimelineStep } from '../../receipts/schema.ts';
 import { OUTCOMES, SCENE_WORDS } from '../copy.ts';
-import { firstSentence } from '../first-sentence.ts';
 import type { HomeStory } from '../home-story.ts';
 import { displayAgentName } from '../names.ts';
 import { stepLineFor } from '../step-lines.ts';
@@ -11,35 +10,14 @@ import { sharedStart, threadSteps, threadTimeline } from './thread.ts';
 
 /**
  * The Work page's scene as data (work scene design, "Honesty rules"): every
- * agent, verdict, quote and approval comes from the record, and what the
- * record does not say is left out.
+ * agent, verdict, count and approval comes from the record, and what the
+ * record does not say is left out. The found problem is hand-written.
  */
 
 export const WORK_PAGE = '/work';
 
-/** The most severe first; a severity that is not here comes last. */
-const SEVERITIES = ['Critical', 'High', 'Major', 'Medium', 'Minor', 'Low'];
-/** A quote shorter than this says nothing, and a longer one does not fit whole. */
-const QUOTE_LENGTH = [30, 190] as const;
-
 const reviewerKnot = (name: string): KnotId | null =>
   name === 'product-lead' || name === 'architecture-reviewer' ? name : null;
-
-function quoteOf(data: SiteData, lap: LoopLap): string {
-  if (lap.verdict === 'READY') return '';
-  const rank = (severity: string) => {
-    const at = SEVERITIES.indexOf(severity);
-    return at < 0 ? SEVERITIES.length : at;
-  };
-  const [worst] = data.exported.findings
-    .filter((finding) => finding.reviewPath === lap.reviewHref)
-    .sort((a, b) => rank(a.severity) - rank(b.severity));
-  const sentence = firstSentence(worst?.text ?? '');
-  const whole = /[.!?]$/.test(sentence);
-  return whole && sentence.length >= QUOTE_LENGTH[0] && sentence.length <= QUOTE_LENGTH[1]
-    ? sentence
-    : '';
-}
 
 function writerOf(data: SiteData, step: TimelineStep): KnotId | null {
   const runs = data.exported.agents.filter((agent) => agent.stepKey === step.stepKey);
@@ -82,7 +60,8 @@ export function sceneSteps(data: SiteData): SceneStep[] {
           const name = displayAgentName(lap.reviewer);
           const by = reviewerKnot(name);
           const who = by === null ? name : SCENE_WORDS.knots[by];
-          return check === undefined ? [] : [{ ...check, by, who, quote: quoteOf(data, lap) }];
+          const problem = check?.passed ? '' : (data.stepLines.problems[lap.lapRef] ?? '');
+          return check === undefined ? [] : [{ ...check, by, who, problem }];
         }),
       },
     ];

@@ -123,7 +123,7 @@ describe('sectionWarnings', () => {
     const warnings = sectionWarnings({
       writing: { guides: [], notes: [] },
       exported,
-      stepLines: { story: [], units: {}, lines: {} },
+      stepLines: { story: [], units: {}, lines: {}, problems: {} },
     });
     expect(warnings).toEqual([
       'site: no guide has workAnchor #agent-graph; its Home method card and its back link on the full record are left out',
