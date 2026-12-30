@@ -10,9 +10,6 @@ heading: Trust is something you build
 intro: Agents can write code faster than anyone can read it. A lot of it is even right. The hard part is knowing which parts, and that’s what I care about most.
 
 topics:
-  - title: Powerful models still make silly mistakes.
-    text:
-      - Without checks and reviews, those mistakes make their way into the system. Reviewing everything by hand takes a lot of time. That’s why I build loops and graphs, so the silly ones are caught before they reach me.
   - title: Agents should prove their work.
     text:
       - 'Agents say “done” very easily. It should come with evidence from the real thing: the feature running, the check passing. [Lauren Tan’s philosophy](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md) is the one I align with the most, and it’s why I build high-trust loops. No evidence, not done.'

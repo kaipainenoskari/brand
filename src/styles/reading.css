@@ -237,6 +237,12 @@ pre code {
   font-size: var(--mono-size);
 }
 
+/* A prompt is plain text to copy: its lines wrap, and one click selects all of it. */
+pre .language-text {
+  white-space: pre-wrap;
+  user-select: all;
+}
+
 :not(pre) > code {
   background: var(--band);
   padding: 0.05em 0.3em;
@@ -298,6 +304,36 @@ th.num {
   text-align: right;
   font-family: var(--font-mono);
   font-size: var(--mono-size);
+}
+
+/* On a phone the headings of the number columns stand up, so every column fits. */
+@media (max-width: 600px) {
+  th,
+  td {
+    padding-right: 0.7rem;
+    font-size: 0.875rem;
+  }
+  th:last-child,
+  td:last-child {
+    padding-right: 0;
+  }
+  thead th {
+    vertical-align: bottom;
+  }
+  thead th.num {
+    writing-mode: vertical-rl;
+    text-align: left;
+  }
+  th.step-name {
+    min-width: 0;
+  }
+}
+@media (max-width: 360px) {
+  th,
+  td {
+    padding-right: 0.3rem;
+    font-size: 0.8125rem;
+  }
 }
 
 /* Work: timeline and findings */

@@ -259,19 +259,19 @@
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   gap: 0.3rem 1.5rem;
-  padding: 0.4rem 1.5rem 1.1rem;
+  padding: 0.4rem 1.5rem 0.6rem;
   background: var(--bg);
   box-shadow: 0 0 16px 14px var(--bg);
 }
 .scene .rail {
   position: relative;
   display: flex;
-  flex: 1;
+  flex: none;
   justify-content: space-between;
   gap: 0.45rem;
-  min-width: 0;
+  width: 100%;
   overflow-x: auto;
   padding: 5px;
   scrollbar-width: thin;
@@ -281,8 +281,8 @@
   display: flex;
   flex-wrap: wrap;
   order: 1;
+  flex: 1;
   gap: 0 1.1rem;
-  width: 100%;
   max-width: none;
   margin: 0;
   padding-left: 0.6rem;
@@ -351,14 +351,24 @@
   border-radius: 1px;
   background: var(--cr-human);
 }
+/* A narrower screen has just enough room for every loop. */
+@media (min-width: 901px) and (max-width: 1360px) {
+  .scene .bar {
+    padding-inline: 0.75rem;
+  }
+  .scene .rail {
+    gap: 2px;
+  }
+}
 .scene .pause {
+  order: 2;
   min-width: 5rem;
   background: var(--bg);
 }
 .scene .now-step {
   position: absolute;
   right: 1.5rem;
-  bottom: 9.6rem;
+  bottom: 10.2rem;
   z-index: 2;
   margin: 0;
   background: var(--bg);
@@ -527,9 +537,14 @@
   }
   .scene .pause {
     position: absolute;
-    right: 1.25rem;
-    bottom: calc(var(--stage) - var(--picture) + 0.5rem);
+    bottom: calc(var(--stage) - var(--picture));
+    left: 0;
     min-width: 0;
+    padding: 0 0.6rem 0 1.25rem;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 0.9375rem;
   }
   .scene .key {
     gap: 0 0.7rem;
