@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildThread,
+  threadInParts,
   CURL_POINTS,
   curlRadius,
   packSteps,
@@ -10,6 +11,17 @@ import {
 import { STEPS } from './thread-steps.ts';
 
 const thread = buildThread(STEPS);
+
+describe('threadInParts', () => {
+  it('gives the same thread, in many short parts', () => {
+    const parts = threadInParts(STEPS);
+    let pauses = 0;
+    let part = parts.next();
+    for (; part.done !== true; part = parts.next()) pauses += 1;
+    expect(part.value).toEqual(thread);
+    expect(pauses).toBeGreaterThan(STEPS.length);
+  });
+});
 
 describe('buildThread', () => {
   it('throws one curl for every check, in the order the steps ran', () => {

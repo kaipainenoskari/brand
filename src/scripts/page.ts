@@ -46,3 +46,18 @@ export function fadeIn(canvas: HTMLElement, section: HTMLElement, calm: boolean)
 
 /** Gives the page a moment, so that starting up never holds back a tap or a scroll. */
 export const rest = (ms = 0) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** The page works at most this long at a time, in milliseconds. */
+const AT_ONCE = 6;
+
+/** Runs work that comes in short parts, and rests whenever it has gone on for long enough. */
+export async function inParts<T>(work: Generator<void, T>): Promise<T> {
+  let since = performance.now();
+  for (;;) {
+    const { done, value } = work.next();
+    if (done === true) return value;
+    if (performance.now() - since < AT_ONCE) continue;
+    await rest();
+    since = performance.now();
+  }
+}

@@ -20,11 +20,11 @@ import {
   type Reach,
   type SceneStep,
 } from '../lib/diagrams/scene.ts';
-import { buildThread, staysOpen } from '../lib/diagrams/thread.ts';
+import { staysOpen, threadInParts } from '../lib/diagrams/thread.ts';
 import { add, ease, mix, mixVec, scale, unitClamp, type Vec } from '../lib/diagrams/vec.ts';
 import type { ScenePayload } from '../lib/site/views/scene.ts';
 import { startPainter } from './loop-gl.ts';
-import { fadeIn, make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
+import { fadeIn, inParts, make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
 import { startStrands, type Ink } from './strands.ts';
 
 /**
@@ -113,7 +113,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
   const weaving = startStrands(canvas);
   if (starting === null || weaving === null) return false;
   await rest();
-  const thread = buildThread(steps);
+  const thread = await inParts(threadInParts(steps));
   const end = thread.points.length - 1;
   await rest();
   await Promise.all([starting.ready(), weaving.ready()]);

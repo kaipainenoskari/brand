@@ -26,11 +26,11 @@ import {
   type ChapterName,
   type TagName,
 } from '../lib/diagrams/story-timing.ts';
-import { buildThread, staysOpen, unpackSteps, type Thread } from '../lib/diagrams/thread.ts';
+import { staysOpen, threadInParts, unpackSteps, type Thread } from '../lib/diagrams/thread.ts';
 import { ease, mix, unitClamp, type Vec } from '../lib/diagrams/vec.ts';
 import type { ThreadPayload } from '../lib/site/views/thread.ts';
 import { startPainter, type Painter } from './loop-gl.ts';
-import { fadeIn, make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
+import { fadeIn, inParts, make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
 
 /**
  * Brings one thread section to life (home loop story design, "What the
@@ -119,7 +119,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
   if (starting === null) return false;
   await rest();
   const steps = unpackSteps(payload.steps);
-  const thread: Thread = buildThread(steps);
+  const thread: Thread = await inParts(threadInParts(steps));
   await rest();
   await starting.ready();
   const painter: Painter = starting.create(thread);

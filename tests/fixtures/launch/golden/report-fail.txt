@@ -45,7 +45,7 @@ Content review
   [ ] Read src/lib/linkedin/copy.ts and src/lib/linkedin/limits.ts.
 Housekeeping
   [ ] Delete leftover temporary files: out/.linkedin.md.tmp
-  [ ] Decide on a favicon and robots.txt (open since U5), or leave them to the Operation phase.
+  [ ] Decide on robots.txt (open since U5), or leave it to the Operation phase.
   [ ] Tag the launch commit by hand and push the tag.
 
 Launch check: 7 of 8 automatic items pass; 25 by-hand items to confirm

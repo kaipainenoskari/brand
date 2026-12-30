@@ -44,7 +44,7 @@ Content review
   [ ] Read src/lib/linkedin/copy.ts and src/lib/linkedin/limits.ts.
 Housekeeping
   No leftover temporary files in out/
-  [ ] Decide on a favicon and robots.txt (open since U5), or leave them to the Operation phase.
+  [ ] Decide on robots.txt (open since U5), or leave it to the Operation phase.
   [ ] Tag the launch commit by hand and push the tag.
 
 Launch check: 8 of 8 automatic items pass; 24 by-hand items to confirm. Ready once the by-hand items are done.

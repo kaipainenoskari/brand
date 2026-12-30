@@ -84,7 +84,7 @@ export function curlAxes(out: Vec, along: Vec): { away: Vec; side: Vec } {
 }
 
 /** Each point moves towards the middle of its neighbours. In plain numbers: there are about 11,000 of them. */
-function smooth(points: Vec[]): Vec[] {
+function* smooth(points: Vec[]): Generator<void, Vec[]> {
   let current = Float64Array.from(points.flat());
   let next = current.slice();
   for (let round = 0; round < SMOOTHING; round += 1) {
@@ -94,6 +94,7 @@ function smooth(points: Vec[]): Vec[] {
       next[index] = own + (middle - own) * 0.6;
     }
     [current, next] = [next, current];
+    yield;
   }
   return points.map((_, index): Vec => [
     current[index * 3] ?? 0,
@@ -102,7 +103,17 @@ function smooth(points: Vec[]): Vec[] {
   ]);
 }
 
+/** The whole thread at once. */
 export function buildThread(steps: readonly ThreadStep[]): Thread {
+  const parts = threadInParts(steps);
+  for (;;) {
+    const { done, value } = parts.next();
+    if (done === true) return value;
+  }
+}
+
+/** The same thread, with a pause after every short part, for a page that must stay quick. */
+export function* threadInParts(steps: readonly ThreadStep[]): Generator<void, Thread> {
   const spans: { start: number; width: number }[] = [];
   let length = 0;
   steps.forEach((step, index) => {
@@ -116,7 +127,7 @@ export function buildThread(steps: readonly ThreadStep[]): Thread {
   const points: Vec[] = [];
   const curls: Curl[] = [];
   const approvals: number[] = [];
-  steps.forEach((step, index) => {
+  for (const [index, step] of steps.entries()) {
     let u = spans[index]?.start ?? 0;
     step.checks.forEach((check, place) => {
       const radius = curlRadius(check.findings);
@@ -154,7 +165,8 @@ export function buildThread(steps: readonly ThreadStep[]): Thread {
       points.push(ringFrame(ring, u + ((end - u) * k) / count).at);
     }
     if (step.approved) approvals.push(from + (count >> 1));
-  });
+    yield;
+  }
   if (points[0] !== undefined) points.push(points[0]);
 
   curls.forEach((curl, index) => {
@@ -171,7 +183,7 @@ export function buildThread(steps: readonly ThreadStep[]): Thread {
     return { name, at: add(middle.at, middle.out, NAME_DISTANCE), out: middle.out };
   });
 
-  return { points: smooth(points), curls, approvals, parts, ring, spans };
+  return { points: yield* smooth(points), curls, approvals, parts, ring, spans };
 }
 
 /** A check that found problems and was never followed by one that passed. */

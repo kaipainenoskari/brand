@@ -1,5 +1,6 @@
 ---
 import fontUrl from '../assets/fonts/source-sans-3-latin-wght-normal.woff2?url';
+import iconUrl from '../assets/favicon.svg?url';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SkipLink from '../components/SkipLink.astro';
@@ -34,6 +35,7 @@ const name = brand.data.profile.name;
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={iconUrl} type="image/svg+xml" />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body>

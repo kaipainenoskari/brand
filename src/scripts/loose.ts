@@ -78,5 +78,10 @@ export function startLoose(box: HTMLElement): void {
   // On paper the whole line is out.
   addEventListener('beforeprint', () => loose !== null && show(loose.total, loose));
   addEventListener('afterprint', pull);
-  new ResizeObserver(weave).observe(box);
+  // In a turn of its own: the browser has just laid the page out.
+  let waiting = 0;
+  new ResizeObserver(() => {
+    clearTimeout(waiting);
+    waiting = window.setTimeout(weave);
+  }).observe(box);
 }

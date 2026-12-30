@@ -271,6 +271,5 @@ export const NO_LEFTOVERS = 'No leftover temporary files in out/';
 export function leftoversNotListed(message: string): string {
   return `Leftover temporary files in out/ could not be listed: ${message}`;
 }
-export const FAVICON =
-  'Decide on a favicon and robots.txt (open since U5), or leave them to the Operation phase.';
+export const FAVICON = 'Decide on robots.txt (open since U5), or leave it to the Operation phase.';
 export const TAG = 'Tag the launch commit by hand and push the tag.';
