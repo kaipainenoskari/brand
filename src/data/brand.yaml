@@ -34,7 +34,11 @@ profile:
     I’m a Software Engineer at Smartly.io and a master’s student at Aalto University.
   # A blank line starts a new paragraph.
   atSmartly: |-
-    AI is changing how software gets built, and at Smartly.io I’ve been part of a group at the front of that. But a new tool only helps once the whole team knows how to use it. I’ve taken ownership of updating my team’s ways of working. I’ve held workshops for my team and one other, and I share what I learn.
+    Some of the world’s biggest brands run their advertising through Smartly.io. I work on the Google Ads integration, where a lot of complexity has to look simple.
+
+    I’ve taken ownership of updating my team’s ways of working. I’ve held workshops on that, mostly about following agile principles in practice.
+
+    I’ve also been part of a group at the front of how we use AI. I’ve held AI workshops for multiple teams, about using the tools, sharing what we know, and building a culture of openness and learning.
   outsideWork: 'Outside work I play football, tennis, padel and chess. Chess became a side project too: Chess Coach, where agents often work through the night so that I don’t have to.'
   email: oskari.kaipainen(at)hotmail.com
   photo:
@@ -49,7 +53,7 @@ claims:
   - id: ownership
     label: Ownership
     statement: How a team works is part of the work.
-    summary: At Smartly.io I’ve taken ownership of updating my team’s ways of working. I’ve held workshops for my team and one other.
+    summary: At Smartly.io I’ve taken ownership of updating my team’s ways of working, with workshops on following agile principles in practice.
     receiptKeys: []
     link:
       text: More about me
@@ -86,7 +90,7 @@ experience:
     organisation: Smartly.io
     role: Software Engineer
     start: 2025-05
-    summary: I work on the Google Ads integration with TypeScript and React. I started as an intern in the LaunchPad programme.
+    summary: I work on the Google Ads integration with TypeScript and React, building complex technical solutions for global brands.
   - id: software-project-3
     organisation: Software Project 3
     role: Scrum Master
