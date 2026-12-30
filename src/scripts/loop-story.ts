@@ -310,7 +310,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
     return quiet;
   };
 
-  const showLabels = () => {
+  const showLabels = (box: readonly [number, number, number, number]) => {
     const centre = place(middle);
     const edge = Math.max(...own.flatMap(curlPoints).map((point) => point[0]));
     for (const { element, point, window, width } of tags) {
@@ -327,6 +327,10 @@ async function begin(section: HTMLElement): Promise<boolean> {
       const beside = Math.abs(dx) > Math.abs(dy);
       const left = !beside ? x + (dx / away) * 24 : fits ? outside : x - width - 18;
       const top = y + (beside ? 0 : (dy / away) * 24) - 12;
+      // A label fades out before it reaches the chapter's words, which start at the left.
+      if (left < box[2]) {
+        element.style.opacity = (seen * unitClamp((screen.height - box[3] - top) / 12)).toFixed(3);
+      }
       move(
         element,
         Math.max(12, Math.min(screen.width - width - 12, left)),
@@ -395,7 +399,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
       ratio,
       phone: isPhone(screen),
     });
-    showLabels();
+    showLabels(box);
     showTip();
     fade(dt);
   };

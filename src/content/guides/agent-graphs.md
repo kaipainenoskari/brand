@@ -10,7 +10,7 @@ draft: false
 workAnchor: '#agent-graph'
 ---
 
-One agent is enough when the work needs one kind of expertise. A small fix rarely needs a team.
+One agent is enough when the work needs one kind of expertise. A small fix rarely needs a team. That goes for people too.
 
 I split the work when it needs several: someone to design it, someone to build it, someone to review it. Each agent gets one role and only the context for that role. A reviewer that didn’t write the code has no reason to defend it.
 

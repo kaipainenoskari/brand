@@ -44,7 +44,8 @@ export const NO_NOTES = 'No notes yet.';
 
 // Page not found (BR1.8).
 export const NOT_FOUND_TITLE = 'Page not found';
-export const NOT_FOUND_TEXT = 'There is nothing at this address.';
+export const NOT_FOUND_TEXT =
+  'There’s nothing at this address. I’d like to blame an agent, but it’s probably the link.';
 export const GO_HOME = 'Go to Home';
 export const READ_GUIDES = 'Read the guides';
 
@@ -126,12 +127,12 @@ export const THREAD_PARTS = { planning: 'Planning', release: 'Release' } as cons
 export const SKIP_STORY = 'Skip the story';
 /** What the picture of the thread shows, for readers who cannot see it. */
 export const THREAD_FIGCAPTION =
-  'One thread that curls once for every check in this build, in the order the steps ran. A bigger curl lists more findings. Green checks passed or were followed by one that did, red ones have no later check that passed, and gold marks each result a human approved.';
+  'One thread that loops once for every check in this build, in the order the steps ran. The more a review lists, the bigger its loop. Green checks passed or were followed by one that did, red ones have no later check that passed, and gold marks each result a human approved.';
 
 /** The Work page's scene (work scene design); Oskari approved this wording on the design. */
 export const SCENE_TEXT = {
   heading: 'Agents built this site. Here’s every check.',
-  text: 'One agent writes, another looks for problems.',
+  text: 'One agent writes, another looks for problems. It nearly always has something to say.',
   pick: 'Pick any loop to see what the checks found, and whether I approved the result.',
   /** Said instead of `pick` while the picture stands still. */
   listed: 'Every loop is listed below.',
@@ -139,7 +140,7 @@ export const SCENE_TEXT = {
   label: 'How this site was built',
   recordHeading: 'The full record',
   recordText:
-    'Every step, finding, decision and approval as plain lists, with a link to each source file.',
+    'Every step, finding, decision and approval as plain lists, with a link to each source file. It’s long, but it’s all there.',
   recordLink: 'Open the full record',
 } as const;
 /** How a step ended, as the scene's panel says it. */

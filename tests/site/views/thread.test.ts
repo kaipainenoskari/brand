@@ -20,7 +20,7 @@ beforeEach(async () => {
     return { ...input, exported };
   });
   const words = await loadHomeStory();
-  story = { ...words, step: STEP, found: { ...words.found, quote: 'Fixed thing!' } };
+  story = { ...words, step: STEP, found: { ...words.found, proof: 'Fixed thing!' } };
 });
 
 describe('threadSteps', () => {

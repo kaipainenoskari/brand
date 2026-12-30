@@ -65,9 +65,8 @@ const open = steps.some((step) => {
         </div>
         <div class="chapter" data-chapter="found">
           <h2>{view.lines.found.heading}</h2>
-          <p>
-            {view.lines.found.text} <q>{view.lines.found.quote}</q>
-          </p>
+          <p>{view.lines.found.text}</p>
+          <p>{view.lines.found.why}</p>
           <p>
             <a href={view.reviews[0]}>{THREAD_WORDS.review}</a>
           </p>

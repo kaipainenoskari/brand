@@ -130,7 +130,7 @@ export function begin(gl: WebGL2RenderingContext, vertex: string, fragment: stri
     [gl.FRAGMENT_SHADER, fragment],
   ] as const) {
     const shader = gl.createShader(type);
-    if (shader === null) throw new Error('the browser made no shader');
+    if (shader === null) throw new Error('no shader');
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
     gl.attachShader(program, shader);
@@ -177,7 +177,7 @@ export async function compiled(
 /** The finished program; asking before it is ready would hold the page up. */
 export function finish(gl: WebGL2RenderingContext, program: WebGLProgram): Program {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    throw new Error(`the thread's shaders did not link: ${gl.getProgramInfoLog(program) ?? ''}`);
+    throw new Error(`shaders did not link: ${gl.getProgramInfoLog(program) ?? ''}`);
   }
   const places = new Map<string, WebGLUniformLocation | null>();
   // Asked for now: after the first drawing, each question would wait for the graphics card.

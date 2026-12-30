@@ -181,9 +181,6 @@
   font-size: 1.125rem;
   line-height: 1.55;
 }
-.story q {
-  color: var(--cr-text);
-}
 .story .chapter p + p {
   margin-top: 0.4rem;
 }

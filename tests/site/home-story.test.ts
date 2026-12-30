@@ -29,7 +29,12 @@ describe('the story file', () => {
 
   it.each([
     ['a typed count', 'heading: The third check passed.', 'heading: Check 3 passed.', 'no digit'],
-    ['an empty line', 'text: Scroll to follow one loop.', "text: ''", 'opening.text'],
+    [
+      'an empty line',
+      'text: Scroll to follow one piece of work through its checks.',
+      "text: ''",
+      'opening.text',
+    ],
     ['an unknown field', 'tags:\n', 'extra: x\ntags:\n', 'extra'],
     ['broken YAML', 'tags:\n', 'tags: [\n', 'not valid YAML'],
   ])('refuses %s, naming the place', (_name, from, to, message) => {
@@ -57,8 +62,8 @@ describe('the record behind the story', () => {
     expect(() => storyFacts(story, more)).toThrow('three checks');
   });
 
-  it('stops the build when the quote is not in the first check', () => {
-    const found = { ...story.found, quote: 'Nobody wrote this.' };
+  it('stops the build when the retold finding is not in the first check', () => {
+    const found = { ...story.found, proof: 'Nobody wrote this.' };
     expect(() => storyFacts({ ...story, found }, exported)).toThrow('first check');
   });
 });

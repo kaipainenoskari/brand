@@ -26,7 +26,7 @@ export const homeStorySchema = z.strictObject({
   step: z.string().min(1),
   opening: z.strictObject({ text: line }),
   write: chapter,
-  found: chapter.extend({ quote: line }),
+  found: chapter.extend({ why: line, proof: line }),
   again: chapter,
   passed: chapter,
   onward: chapter,
@@ -103,9 +103,9 @@ export function storyFacts(
   }
   const quoted = exported.findings.some(
     (finding) =>
-      finding.reviewPath === first.reviewHref && finding.text.includes(story.found.quote),
+      finding.reviewPath === first.reviewHref && finding.text.includes(story.found.proof),
   );
-  if (!quoted) fail('found.quote', "is not in the first check's findings");
+  if (!quoted) fail('found.proof', "is not in the first check's findings");
   return { first: first.findings, second: second.findings };
 }
 

@@ -8,32 +8,34 @@
 #   two found problems and the third passed. The build stops if it changes.
 # - No typed counts. {first} and {second} become the number of findings in the
 #   first and second check, taken from the record.
-# - quote: words copied exactly from one of the first check's findings.
+# - proof: not shown. Words copied exactly from the finding of the first check
+#   that `text` retells in plain words, so the example stays true to the record.
 # - open: shown only while some checks that found problems have no later check that passed.
 
 step: construction/u3-receipts/functional-design#1
 
 opening:
-  text: Scroll to follow one loop.
+  text: Scroll to follow one piece of work through its checks.
 write:
   heading: An agent writes. Another one checks.
-  text: This is a real step from this site’s own build, where it worked out how to count its numbers honestly.
+  text: This happened while this site was being built. The job was to decide how the site counts its own numbers. How hard can counting be?
 found:
   heading: The check found {first} problems.
-  text: 'The first one:'
-  quote: The settled rule gives wrong counts on the real files.
+  text: 'The draft would have counted “unresolved” problems as solved, because the word has “resolved” in it.'
+  why: Even powerful models make silly mistakes. Without a check, this one could be on the page now, looking very official.
+  proof: The settled rule gives wrong counts on the real files. (a) The test "Status contains resolved, any case" also matches "Unresolved".
 again:
   heading: Fixed, then checked again. {second} more.
-  text: The fixes go back to the same check, and it reads everything again.
+  text: Reviewing all of this by hand takes a lot of time. The loop reads everything again, and never gets bored of it.
 passed:
   heading: The third check passed.
-  text: Only small notes were left. Now the work moves on.
+  text: It still came with notes, because a reviewer always finds something. But the work could move on.
 onward:
   heading: Then the next step, and the next.
-  text: Gold marks the places where a human looked at the result and approved it.
+  text: Each one goes through its own loop. Gold marks where a human looked at the result and approved it.
 whole:
-  text: This is the whole build. Each curl is a real check, and a bigger curl lists more findings.
-  open: The red ones have no later check that passed.
+  text: This is the whole build. Each loop is one check, and the more the reviewer had to say, the bigger the loop.
+  open: The red ones found problems, and no later check of that step passed. I left them in.
 
 tags:
   write: Write
