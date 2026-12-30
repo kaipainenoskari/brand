@@ -2,6 +2,7 @@
  * The loose thread beside the principles (work scene design): it curls once
  * at each topic and its end hangs free. Pure: the topics' places in, a path out.
  */
+import { mix, unitClamp } from './vec.ts';
 
 export interface Loose {
   width: number;
@@ -10,12 +11,30 @@ export interface Loose {
   total: number;
   /** How much of the line is out when its end hangs `down` pixels from the top. */
   outAt: (down: number) => number;
+  /**
+   * The line in short pieces, in order. Only the piece at the end is redrawn
+   * while the page scrolls: one tall line would be painted whole every time,
+   * and a phone then shows parts of it from different moments.
+   */
+  pieces: Piece[];
 }
 
-type Spot = [number, number];
+export interface Piece {
+  /** How much of the line is out where this piece starts and ends. */
+  from: number;
+  to: number;
+  /** The piece, drawn as far as `out` of the whole line reaches. */
+  upTo: (out: number) => string;
+}
+
+export type Spot = [number, number];
 
 const LAST_DROP = 90;
 const GLIDE_SECONDS = 0.28;
+/** The most line drawn in a second, so that loops light up one after another. */
+const FASTEST = { narrow: 1300, wide: 4200 };
+/** One piece holds this many of the line's short steps. */
+const PIECE = 24;
 const SMOOTHING = 9;
 /** A curl is drawn over this much scrolling above and below it, not all at once. */
 const SPREAD = { narrow: 90, wide: 130 };
@@ -53,7 +72,43 @@ export function looseLine(tops: readonly number[], height: number, narrow: boole
     width: narrow ? 36 : 210,
     d: pathOf(line),
     ...pace(line, Math.ceil(height), narrow ? SPREAD.narrow : SPREAD.wide),
+    pieces: piecesOf(line),
   };
+}
+
+/**
+ * A line through `spots`, cut off at `out`; `reach` is how far along each spot
+ * is. Lines are really cut, not dashed: iPhones draw long dashes with gaps.
+ */
+export function lineUpTo(spots: readonly Spot[], reach: readonly number[], out: number): string {
+  const shown: Spot[] = spots.slice(0, 1);
+  for (let at = 1; at < spots.length; at += 1) {
+    const [a, b] = [spots[at - 1]!, spots[at]!];
+    const share = unitClamp((out - reach[at - 1]!) / (reach[at]! - reach[at - 1]! || 1));
+    if (share === 0) break;
+    shown.push([mix(a[0], b[0], share), mix(a[1], b[1], share)]);
+    if (share < 1) break;
+  }
+  return pathOf(shown);
+}
+
+function piecesOf(line: readonly Spot[]): Piece[] {
+  const reach = [0];
+  for (let at = 1; at < line.length; at += 1) {
+    const [a, b] = [line[at - 1]!, line[at]!];
+    reach.push(reach[at - 1]! + Math.hypot(b[0] - a[0], b[1] - a[1]));
+  }
+  const pieces: Piece[] = [];
+  for (let first = 0; first < line.length - 1; first += PIECE) {
+    const end = Math.min(line.length - 1, first + PIECE);
+    const [spots, reached] = [line.slice(first, end + 1), reach.slice(first, end + 1)];
+    pieces.push({
+      from: reach[first]!,
+      to: reach[end]!,
+      upTo: (out) => lineUpTo(spots, reached, out),
+    });
+  }
+  return pieces;
 }
 
 /** The length of line above each pixel row, evened out so that a curl takes its time. */
@@ -91,9 +146,11 @@ export function endOnScreen(screen: number, room: number, narrow: boolean): numb
   return Math.max(place, screen - Math.max(0, room));
 }
 
-/** One frame of the line gliding from `from` to `to` pixels; it lands exactly. */
-export function glide(from: number, to: number, seconds: number): number {
-  const next = to + (from - to) * Math.exp(-seconds / GLIDE_SECONDS);
+/** One frame of the line gliding from `from` to `to` pixels, never too fast; it lands exactly. */
+export function glide(from: number, to: number, seconds: number, narrow: boolean): number {
+  const most = (narrow ? FASTEST.narrow : FASTEST.wide) * seconds;
+  const eased = (to - from) * (1 - Math.exp(-seconds / GLIDE_SECONDS));
+  const next = from + Math.max(-most, Math.min(most, eased));
   return Math.abs(to - next) < 0.5 ? to : next;
 }
 

@@ -39,6 +39,9 @@ class Stand {
   getTotalLength(): number {
     return 100;
   }
+  getPointAtLength(length: number): { x: number; y: number } {
+    return { x: length, y: 0 };
+  }
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -47,6 +50,7 @@ describe('pulling the thread', () => {
   function page(calm: boolean) {
     const pieces = Array.from({ length: 6 }, () => new Stand());
     const on: Record<string, () => void> = {};
+    const frames: ((now: number) => void)[] = [];
     vi.stubGlobal('matchMedia', () => ({ matches: calm }));
     vi.stubGlobal('innerHeight', 900);
     vi.stubGlobal('scrollY', 0);
@@ -54,22 +58,28 @@ describe('pulling the thread', () => {
     vi.stubGlobal('addEventListener', (name: string, listener: () => void) => {
       on[name] = listener;
     });
+    vi.stubGlobal('performance', { now: () => 0 });
+    vi.stubGlobal('requestAnimationFrame', (frame: (now: number) => void) => frames.push(frame));
     startPull({
       dataset: { pull: 'guide' },
       querySelectorAll: () => pieces,
       getBoundingClientRect: () => ({ top: 200, height: 400 }),
     } as unknown as SVGElement);
-    return { pieces, on };
+    return { pieces, on, frames };
   }
 
   it('starts at the found problem and shows all of it once scrolled', () => {
-    const { pieces, on } = page(false);
+    const { pieces, on, frames } = page(false);
     const shown = () => pieces.map((piece) => piece.style['visibility']);
     expect(shown()).toEqual(['visible', 'visible', 'visible', 'hidden', 'hidden', 'hidden']);
-    expect(Number(pieces[2]?.style['strokeDashoffset'])).toBeCloseTo(48);
+    // Really cut off, about halfway: no dashes, which iPhones draw with gaps.
+    expect(pieces[1]?.attributes['d']).toMatch(/L100\.0,0\.0$/);
+    expect(pieces[2]?.attributes['d']).toMatch(/L52\.0,0\.0$/);
+    expect(pieces.every((piece) => piece.style['strokeDasharray'] === undefined)).toBe(true);
     vi.stubGlobal('scrollY', 800);
     on['scroll']?.();
-    expect(pieces.every((piece) => piece.style['strokeDashoffset'] === '0')).toBe(true);
+    for (let now = 0; frames.length > 0 && now < 5000; now += 16) frames.shift()!(now);
+    expect(pieces.every((piece) => piece.attributes['d']?.endsWith('L100.0,0.0'))).toBe(true);
     expect(shown()).not.toContain('hidden');
   });
 

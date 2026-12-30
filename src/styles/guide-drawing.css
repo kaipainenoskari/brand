@@ -228,6 +228,5 @@
 @media print {
   .drawing .pulled {
     visibility: visible !important;
-    stroke-dashoffset: 0 !important;
   }
 }

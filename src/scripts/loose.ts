@@ -3,6 +3,8 @@ import { NARROW_WIDTH } from '../lib/diagrams/scene.ts';
 
 /** A frame after a pause counts as no longer than this, in seconds. */
 const LONGEST_FRAME = 0.05;
+/** Line this far off the screen is drawn at once: nobody sees it happen. */
+const UNSEEN = 140;
 
 /**
  * Pulls the loose thread down beside a list as the page scrolls. The
@@ -10,31 +12,46 @@ const LONGEST_FRAME = 0.05;
  */
 export function startLoose(box: HTMLElement): void {
   const svg = box.querySelector('svg');
-  const [ghost, line] = box.querySelectorAll('path');
-  if (svg === null || ghost === undefined || line === undefined) return;
+  const ghost = svg?.querySelector('path');
+  const group = svg?.querySelector('g');
+  if (!svg || !ghost || !group) return;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const page = document.documentElement;
+  const isNarrow = () => innerWidth <= NARROW_WIDTH;
   let loose: Loose | null = null;
+  let paths: SVGPathElement[] = [];
+  /** How far each piece is drawn now. */
+  let drawn: number[] = [];
   let out = 0;
   let frame = 0;
   let last = 0;
 
   /** How much of the line should be out for where the page is now. */
-  const wanted = ({ total, outAt }: Loose): number => {
+  const wanted = ({ total, outAt }: Loose, top: number): number => {
     if (calm) return total;
     const room = page.scrollHeight - page.clientHeight - scrollY;
-    const end = endOnScreen(page.clientHeight, room, innerWidth <= NARROW_WIDTH);
-    return outAt(end - box.getBoundingClientRect().top);
+    return outAt(endOnScreen(page.clientHeight, room, isNarrow()) - top);
   };
-  const show = (length: number, { total }: Loose) => {
+  const show = (length: number, { pieces }: Loose) => {
     out = length;
-    line.style.strokeDashoffset = String(total - length);
+    pieces.forEach(({ from, to, upTo }, index) => {
+      const path = paths[index];
+      const reach = Math.min(to, Math.max(from, length));
+      if (path === undefined || drawn[index] === reach) return;
+      drawn[index] = reach;
+      path.style.visibility = reach > from ? 'visible' : 'hidden';
+      if (reach > from) path.setAttribute('d', upTo(reach));
+    });
   };
   const step = (now: number) => {
     frame = 0;
     if (loose === null) return;
-    const to = wanted(loose);
-    show(glide(out, to, Math.min(LONGEST_FRAME, (now - last) / 1000)), loose);
+    const { top } = box.getBoundingClientRect();
+    const to = wanted(loose, top);
+    const above = loose.outAt(-top - UNSEEN);
+    const below = loose.outAt(page.clientHeight - top + UNSEEN);
+    const from = Math.min(below, Math.max(above, out));
+    show(glide(from, to, Math.min(LONGEST_FRAME, (now - last) / 1000), isNarrow()), loose);
     last = now;
     if (out !== to) frame = requestAnimationFrame(step);
   };
@@ -45,17 +62,21 @@ export function startLoose(box: HTMLElement): void {
   };
   const weave = () => {
     const { top, height } = box.getBoundingClientRect();
-    const narrow = innerWidth <= NARROW_WIDTH;
+    const narrow = isNarrow();
     const starts = [...box.querySelectorAll('[data-curl]')].map(
       (place) => place.getBoundingClientRect().top - top + (narrow ? 22 : 62),
     );
     loose = looseLine(starts, height, narrow);
     svg.setAttribute('viewBox', `0 0 ${loose.width} ${height}`);
     ghost.setAttribute('d', loose.d);
-    line.setAttribute('d', loose.d);
-    line.style.strokeDasharray = String(loose.total);
-    show(wanted(loose), loose);
+    paths = loose.pieces.map(() => ghost.cloneNode() as SVGPathElement);
+    drawn = [];
+    group.replaceChildren(...paths);
+    show(wanted(loose, top), loose);
   };
   addEventListener('scroll', pull, { passive: true });
+  // On paper the whole line is out.
+  addEventListener('beforeprint', () => loose !== null && show(loose.total, loose));
+  addEventListener('afterprint', pull);
   new ResizeObserver(weave).observe(box);
 }

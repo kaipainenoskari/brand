@@ -209,6 +209,21 @@ describe('the loose thread', () => {
     expect(Math.max(...steps.slice(130, 1270))).toBeLessThan(narrow ? 5 : 9);
   });
 
+  it('comes in short pieces that join end to end', () => {
+    const { pieces, total } = looseLine([60, 500, 900], 1400, true);
+    expect(pieces[0]!.from).toBe(0);
+    expect(pieces.at(-1)!.to).toBeCloseTo(total);
+    pieces.slice(1).forEach((piece, at) => {
+      const before = pieces[at]!;
+      expect(piece.from).toBe(before.to);
+      const start = spots(piece.upTo(piece.to))[0];
+      expect(spots(before.upTo(before.to)).at(-1)).toEqual(start);
+    });
+    const { from, to, upTo } = pieces[3]!;
+    expect(spots(upTo(from))).toHaveLength(1);
+    expect(spots(upTo((from + to) / 2)).length).toBeLessThan(spots(upTo(to)).length);
+  });
+
   it('hangs in the middle of a phone screen until the page runs out', () => {
     expect(endOnScreen(800, 5000, true)).toBe(400);
     expect(endOnScreen(800, 5000, false)).toBe(520);
@@ -219,11 +234,12 @@ describe('the loose thread', () => {
 
   it('glides after a flick and lands exactly', () => {
     let out = 0;
-    out = glide(out, 1000, 0.016);
-    expect(out).toBeGreaterThan(20);
-    expect(out).toBeLessThan(120);
-    for (let frame = 0; frame < 180; frame += 1) out = glide(out, 1000, 0.016);
+    out = glide(out, 1000, 0.016, true);
+    // Never faster than a reader can follow.
+    expect(out).toBeGreaterThan(15);
+    expect(out).toBeLessThan(25);
+    for (let frame = 0; frame < 180; frame += 1) out = glide(out, 1000, 0.016, true);
     expect(out).toBe(1000);
-    expect(glide(1000, 0, 0.016)).toBeLessThan(1000);
+    expect(glide(1000, 0, 0.016, false)).toBeLessThan(1000);
   });
 });

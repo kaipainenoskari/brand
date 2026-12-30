@@ -6,7 +6,7 @@ import {
   webDrawing,
   woundPath,
 } from '../../src/lib/diagrams/guide-drawing.ts';
-import { AT_OPENING, drawn, pulledOut } from '../../src/lib/diagrams/pull.ts';
+import { AT_OPENING, drawn, follow, pulledOut } from '../../src/lib/diagrams/pull.ts';
 
 // The guides' drawings (reading pages design).
 
@@ -99,9 +99,32 @@ describe('pulling the thread', () => {
 
   it('on the Guides page, follows the picture up the screen', () => {
     const row = { ...place, opening: false };
-    expect(pulledOut({ ...row, top: 900 })).toBe(0);
-    expect(pulledOut({ ...row, top: 650 })).toBe(0.5);
-    expect(pulledOut({ ...row, top: 100 })).toBe(1);
+    /** The page scrolled so that the drawing's middle is this far down the screen. */
+    const middleAt = (part: number) => {
+      const top = 900 * part - row.height / 2;
+      return pulledOut({ ...row, room: 4000, scrolled: 2000, top });
+    };
+    expect(middleAt(1.2)).toBe(0);
+    // Still being drawn at the middle of the screen, and whole a little above it.
+    expect(middleAt(0.5)).toBeGreaterThan(0.6);
+    expect(middleAt(0.5)).toBeLessThan(0.9);
+    expect(middleAt(0.37)).toBe(1);
+  });
+
+  it('on the Guides page, is drawn by scrolling even when it starts high up', () => {
+    const row = { ...place, opening: false, top: 100, room: 3000 };
+    expect(pulledOut(row)).toBeLessThan(0.75);
+    expect(pulledOut({ ...row, scrolled: 320, top: -220 })).toBe(1);
+    // A page that ends first still shows all of it.
+    expect(pulledOut({ ...row, room: 0 })).toBe(1);
+    expect(pulledOut({ ...row, room: 60, scrolled: 60, top: 40 })).toBe(1);
+  });
+
+  it('follows a flick at a speed the eye can follow, and lands exactly', () => {
+    let out = follow(0, 1, 0.016);
+    expect(out).toBeLessThan(0.02);
+    for (let frame = 0; frame < 150; frame += 1) out = follow(out, 1, 0.016);
+    expect(out).toBe(1);
   });
 
   it('gives each piece its share, in order', () => {

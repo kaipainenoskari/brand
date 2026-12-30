@@ -425,7 +425,8 @@ async function begin(section: HTMLElement): Promise<boolean> {
 
   const draw = (now: number) => {
     request = requestAnimationFrame(draw);
-    const dt = Math.min(0.05, (now - last) / 1000);
+    // Small steps while the page opens; later a slow computer keeps up with the clock.
+    const dt = Math.min(born < 1 ? 0.05 : 0.12, (now - last) / 1000);
     last = now;
     advance(dt);
     const time = born < 1 && chosen < 0 ? -1 : clock;
