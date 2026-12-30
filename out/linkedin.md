@@ -22,7 +22,7 @@ Built from brand data by bun run linkedin. Last marked published: never
 Software Engineer making AI agents earn their trust.
 ```
 
-### [ ] About   641 / 2,600 - new
+### [ ] About   707 / 2,600 - new
 
 ```
 Agents can write code faster than anyone can read it. What interests me is how you know it’s right. So I build loops where agents have to prove their work, and I turn the rules that matter into checks.
@@ -31,10 +31,10 @@ Teams run on trust too. As a Scrum Master, I’ve found that the hard part is le
 
 I’m a Software Engineer at Smartly.io and a master’s student at Aalto University.
 
-AI is changing how software gets built, and a new tool only helps once the whole team knows how to use it. I’ve taken ownership of updating my team’s ways of working. I’ve held workshops for my team and one other, and I share what I learn.
+AI is changing how software gets built, and at Smartly.io I’ve been part of a group at the front of that. But a new tool only helps once the whole team knows how to use it. I’ve taken ownership of updating my team’s ways of working. I’ve held workshops for my team and one other, and I share what I learn.
 ```
 
-### [ ] Experience: Smartly.io   description 88 / 2,000 · title 17 / 100 - new
+### [ ] Experience: Smartly.io   description 114 / 2,000 · title 17 / 100 - new
 
 Title:
 
@@ -57,7 +57,7 @@ Dates:
 Description:
 
 ```
-I work on the Google Ads integration. I started as an intern in the LaunchPad programme.
+I work on the Google Ads integration with TypeScript and React. I started as an intern in the LaunchPad programme.
 ```
 
 ### [ ] Experience: Software Project 3   description 123 / 2,000 · title 12 / 100 - new
