@@ -15,6 +15,7 @@
 step: construction/u3-receipts/functional-design#1
 
 opening:
+  me: I work at Smartly.io and study at Aalto.
   text: Scroll to follow one piece of work through its checks.
 write:
   heading: An agent writes. Another one checks.
@@ -29,13 +30,13 @@ again:
   text: Reviewing all of this by hand takes a lot of time. The loop reads everything again, and never gets bored of it.
 passed:
   heading: The third check passed.
-  text: It still came with notes, because a reviewer always finds something. But the work could move on.
+  text: It still came with a few notes, because a reviewer nearly always finds something. But the work could move on.
 onward:
   heading: Then the next step, and the next.
   text: Each one goes through its own loop. Gold marks where a human looked at the result and approved it.
 whole:
-  text: This is the whole build. Each loop is one check, and the more the reviewer had to say, the bigger the loop.
-  open: The red ones found problems, and no later check of that step passed. I left them in.
+  text: This is the whole build. Each step has its own loop, and each turn is one check. The more problems it found, the bigger the turn.
+  open: The red turns found problems, and no later check of that step passed. I left them in.
 
 tags:
   write: Write

@@ -1,0 +1,31 @@
+---
+import { FINDINGS_ACCOUNT } from '../lib/site/copy.ts';
+import type { FindingTotalsView } from '../lib/site/types.ts';
+import ShownCount from './ShownCount.astro';
+
+/** What happened to every finding, as far as the record tells it. */
+interface Props {
+  totals: FindingTotalsView;
+}
+
+const { totals } = Astro.props;
+const parts = [totals.settled, totals.sentBack, totals.notes].filter(
+  (number) => number !== undefined,
+);
+---
+
+<div class="findings-account" data-testid="findings-account">
+  {totals.total !== undefined && (
+    <p>
+      <ShownCount number={totals.total} /> {FINDINGS_ACCOUNT.lead}
+    </p>
+  )}
+  <ul>
+    {parts.map((number) => (
+      <li>
+        <ShownCount number={number} />
+      </li>
+    ))}
+  </ul>
+  <p class="muted">{FINDINGS_ACCOUNT.rest}</p>
+</div>

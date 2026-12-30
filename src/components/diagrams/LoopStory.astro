@@ -1,5 +1,6 @@
 ---
 import {
+  ABOUT_LINK,
   HOME_HERO_FALLBACK,
   HOME_HERO_LINK,
   SKIP_STORY,
@@ -57,6 +58,12 @@ const open = steps.some((step) => {
         <ThreadStill steps={steps} />
         <div class="chapter opening" data-chapter="opening">
           <h1>{title}</h1>
+          <p>
+            {view.lines.opening.me}{' '}
+            <a href="/about/" data-testid="hero-about-link">
+              {ABOUT_LINK}
+            </a>
+          </p>
           <p>{view.lines.opening.text}</p>
         </div>
         <div class="chapter" data-chapter="write">

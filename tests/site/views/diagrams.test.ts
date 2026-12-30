@@ -38,27 +38,13 @@ describe('loopsView', () => {
     );
   });
 
-  it('gives the six numbers minus fixedNotCheckedAgain when it is 0, and keeps it at 1', async () => {
-    const withOne = loopsView(await fixtureSite(), '/');
-    expect(withOne?.numbers.map((item) => [item.name, item.number.value])).toEqual([
+  it('gives the four numbers', async () => {
+    const view = loopsView(await fixtureSite(), '/');
+    expect(view?.numbers.map((item) => [item.name, item.number.value])).toEqual([
       ['loops', 5],
       ['checks', 6],
       ['checksFailed', 3],
-      ['fixedCheckedAgain', 1],
-      ['fixedNotCheckedAgain', 1],
       ['approved', 1],
-    ]);
-    const data = await fixtureSite((input) => {
-      const exported = structuredClone(input.exported);
-      exported.loopTotals.fixedNotCheckedAgain = 0;
-      return { ...input, exported };
-    });
-    expect(loopsView(data, '/')?.numbers.map((item) => item.name)).toEqual([
-      'loops',
-      'checks',
-      'checksFailed',
-      'fixedCheckedAgain',
-      'approved',
     ]);
   });
 
@@ -114,9 +100,9 @@ describe('loopsView', () => {
   it('lists every drawn number in loopsNumbers', async () => {
     const view = loopsView(await fixtureSite(), '/');
     const numbers = loopsNumbers(view!);
-    // 6 totals, 6 laps' findings, 5 passes.
-    expect(numbers).toHaveLength(17);
-    expect(new Set(numbers.map((number) => number.key)).size).toBe(17);
+    // 4 totals, 6 laps' findings, 5 passes.
+    expect(numbers).toHaveLength(15);
+    expect(new Set(numbers.map((number) => number.key)).size).toBe(15);
   });
 });
 
@@ -156,7 +142,6 @@ describe('the other diagram models', () => {
     expect(model.series.map((series) => series.end)).toEqual([
       running.at(-1)?.decisions,
       running.at(-1)?.findings,
-      running.at(-1)?.settled,
     ]);
     expect(model.marker?.index).toBe(keys.indexOf(FD));
     expect(loopChartModel(running, [], { stepKey: 'nope' }).marker).toBeUndefined();

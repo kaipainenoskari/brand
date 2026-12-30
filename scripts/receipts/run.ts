@@ -37,7 +37,7 @@ import {
 import { totals, type StepCounts } from '../../src/lib/receipts/totals.ts';
 import { countDoneStages } from './count.ts';
 import { parseQuestions } from './decisions.ts';
-import { mergeFindings, parseReview } from './findings.ts';
+import { isSettled, mergeFindings, parseReview } from './findings.ts';
 import { localGit, type GitReader } from './git.ts';
 
 export const DEFAULT_RECORD_PATH = DEFAULT_LOCATION.recordPath;
@@ -201,7 +201,8 @@ export function buildReceipts(options: RunOptions = {}): BuildResult {
         stepKey: lap.stepKey,
         lap: lap.lap,
         verdict: lap.verdict,
-        findings: perFile[index]?.rows.length ?? 0,
+        // A review repeats what it confirms as solved; only what is still open counts for its check.
+        findings: perFile[index]?.rows.filter((row) => !isSettled(row)).length ?? 0,
         reviewer: lap.reviewer,
         cause: lap.cause,
         fixSource: lap.fixSource,

@@ -26,6 +26,10 @@ export const move = (element: HTMLElement, x: number, y: number) => {
   element.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
 };
 
+export const show = (element: HTMLElement, seen: number) => {
+  element.style.opacity = seen.toFixed(3);
+};
+
 const FADE_SECONDS = 0.45;
 
 /**
@@ -35,11 +39,11 @@ const FADE_SECONDS = 0.45;
  */
 export function fadeIn(canvas: HTMLElement, section: HTMLElement, calm: boolean) {
   let seen = 0;
-  canvas.style.opacity = '0';
+  show(canvas, 0);
   return (dt: number): void => {
     if (seen === 1) return;
     seen = calm ? 1 : Math.min(1, seen + dt / FADE_SECONDS);
-    canvas.style.opacity = seen.toFixed(3);
+    show(canvas, seen);
     if (seen === 1) section.classList.add('drawn');
   };
 }

@@ -15,9 +15,11 @@ interface Props {
   variant: MethodVariant;
   size: 'guide' | 'row';
   slotName: string;
+  /** False where the page's own script already pulls the thread: a page holds one script. */
+  script?: boolean;
 }
 
-const { variant, size, slotName } = Astro.props;
+const { variant, size, slotName, script = true } = Astro.props;
 const loop = variant === 'loop' ? loopDrawing() : null;
 const web = webDrawing();
 const [width, height] = loop?.viewBox ?? web.viewBox;
@@ -91,4 +93,4 @@ const Frame = own ? 'figure' : 'div';
     ))}
   </ul>
 )}
-<script src="../../scripts/guide.ts"></script>
+{script && <script src="../../scripts/guide.ts"></script>}

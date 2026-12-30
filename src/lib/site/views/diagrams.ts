@@ -7,7 +7,7 @@ import type {
 } from '../../diagrams/types.ts';
 import { buildRecordUrl } from '../../receipts/link.ts';
 import type { ShownNumber } from '../../receipts/proof.ts';
-import type { LoopLap, ReceiptsExport, Verdict } from '../../receipts/schema.ts';
+import type { LoopLap, Verdict } from '../../receipts/schema.ts';
 import {
   CHART_MARKER_LABEL,
   LOOP_NUMBER_LABELS,
@@ -66,7 +66,7 @@ export interface LoopNumberView {
 
 export interface LoopsView {
   rings: RingView[];
-  /** The six numbers of BR3.1, minus any that did not resolve. */
+  /** The numbers of LOOP_NUMBER_LABELS, minus any that did not resolve. */
   numbers: LoopNumberView[];
 }
 
@@ -103,14 +103,12 @@ function decisionOf(data: SiteData, stepKey: string): DecisionView {
   }
 }
 
-function sixNumbers(data: SiteData, page: string): LoopNumberView[] {
-  const totals: (keyof typeof LOOP_NUMBER_LABELS & keyof ReceiptsExport['loopTotals'])[] = [
+function loopNumbers(page: string): LoopNumberView[] {
+  const totals: Exclude<keyof typeof LOOP_NUMBER_LABELS, 'approved'>[] = [
     'loops',
     'checks',
     'checksFailed',
-    'fixedCheckedAgain',
   ];
-  if (data.exported.loopTotals.fixedNotCheckedAgain > 0) totals.push('fixedNotCheckedAgain');
   const numbers: LoopNumberView[] = [];
   for (const name of totals) {
     const number = shown(page, { kind: 'loopTotals', name }, LOOP_NUMBER_LABELS[name]);
@@ -149,7 +147,7 @@ export function loopsView(data: SiteData, page: string): LoopsView | undefined {
       decision: decisionOf(data, step.stepKey),
     };
   });
-  return { rings, numbers: sixNumbers(data, page) };
+  return { rings, numbers: loopNumbers(page) };
 }
 
 /** Every number the loops section draws: the totals, each lap's findings and each loop's passes. */
@@ -212,10 +210,9 @@ export function agentGraphModel(view: AgentsView): AgentGraphModel {
   };
 }
 
-const SERIES: { name: ChartSeries['name']; field: 'decisions' | 'findings' | 'settled' }[] = [
+const SERIES: { name: ChartSeries['name']; field: 'decisions' | 'findings' }[] = [
   { name: 'decisions', field: 'decisions' },
   { name: 'raised', field: 'findings' },
-  { name: 'settled', field: 'settled' },
 ];
 
 /** The loop chart's model: the three running series, the bands and the worked step. */

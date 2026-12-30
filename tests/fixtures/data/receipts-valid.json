@@ -1,6 +1,6 @@
 {
   "formatVersion": 2,
-  "countingRuleVersion": 2,
+  "countingRuleVersion": 3,
   "generatedAt": "2026-12-15T10:00:00.000Z",
   "commit": "0123456789abcdef0123456789abcdef01234567",
   "recordsDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",

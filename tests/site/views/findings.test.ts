@@ -60,12 +60,12 @@ describe('findingGroups', () => {
 });
 
 describe('findingTotals', () => {
-  it('gives total, settled and unsettled from findings sources', async () => {
+  it('says what happened to every finding, from findings sources', async () => {
     await fixtureSite();
     const totals = findingTotals();
-    expect([totals.total?.value, totals.settled?.value, totals.unsettled?.value]).toEqual([
-      5, 2, 3,
-    ]);
-    expect(totals.unsettled?.key).toBe('findings.unsettled');
+    const parts = [totals.settled, totals.sentBack, totals.notes];
+    expect(parts.map((part) => part?.value)).toEqual([2, 2, 1]);
+    expect(parts.reduce((sum, part) => sum + (part?.value ?? 0), 0)).toBe(totals.total?.value);
+    expect(totals.notes?.key).toBe('findings.notes');
   });
 });

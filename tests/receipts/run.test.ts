@@ -66,7 +66,7 @@ describe('buildReceipts over the fixture record (written expected numbers, FR2.6
       checks: 15,
       checksFailed: 4,
       fixedCheckedAgain: 5,
-      fixedNotCheckedAgain: 2,
+      fixedNotCheckedAgain: 1,
       approvedByOskari: 6,
       resultsApproved: 5,
     });
@@ -144,8 +144,9 @@ describe('buildReceipts over the fixture record (written expected numbers, FR2.6
         { kind: 'review', href: `${FIXTURE}/ideation/intent-capture/reviews/review-02.md` },
       ],
       [
+        // Two in the table, one of them already solved.
         'inception/refined-mockups#1/lap-2',
-        2,
+        1,
         { kind: 'diary', href: `${FIXTURE}/inception/refined-mockups/memory.md` },
       ],
       [
@@ -207,7 +208,7 @@ describe('runReceipts', () => {
       'Review findings: 12',
       'Findings settled: 5',
       'Reviews: 15',
-      'Loops: 9, checks: 15, checks failed: 4, fixed and checked again: 5, fixed, not checked again: 2, approved by Oskari: 6',
+      'Loops: 9, checks: 15, checks failed: 4, fixed and checked again: 5, fixed, not checked again: 1, approved by Oskari: 6',
       'Steps: 11, laps: 15',
       `Records digest: ${result.exported.recordsDigest}`,
     ]);

@@ -74,13 +74,25 @@ describe('parseReview: which table (R-06, R-07)', () => {
     });
   });
 
+  it('names a row after its review and its place when the table has no ID column', () => {
+    const text =
+      '## New Findings\n\n| Severity | Finding |\n|---|---|\n| Minor | A. |\n| Minor | B. |\n';
+    expect(parseReview(text, 'reviews/review-02.md')).toMatchObject({
+      result: [
+        { id: 'N-02-1', text: 'A.' },
+        { id: 'N-02-2', text: 'B.' },
+      ],
+      notices: [],
+    });
+  });
+
   it('gives a notice for an anchor with no table, or a table without the needed columns', () => {
     expect(parseReview('## Findings\n\nNone.\n', 'r.md').notices[0]?.reason).toBe(
       'no findings table after the findings heading; 0 findings read',
     );
     expect(
       parseReview('## Findings\n\n| A | B |\n|---|---|\n| 1 | 2 |\n', 'r.md').notices[0]?.reason,
-    ).toBe('the findings table has no Finding and # or ID columns; 0 findings read');
+    ).toBe('the findings table has no Finding column; 0 findings read');
   });
 
   it('stops on a row with the wrong cell count, naming the file and line (R-11)', () => {

@@ -12,7 +12,7 @@ workAnchor: '#agent-graph'
 
 One agent is enough when the work needs one kind of expertise. A small fix rarely needs a team. That goes for people too.
 
-I split the work when it needs several: someone to design it, someone to build it, someone to review it. Each agent gets one role and only the context for that role. A reviewer that didn’t write the code has no reason to defend it.
+I split the work when it needs several: someone to design it, someone to build it, someone to review it. Each agent gets one role. They all work from the same record, but each reads it with its own job in mind. A reviewer that didn’t write the code has no reason to defend it.
 
 One agent, the orchestrator, hands out the work and keeps the shared record: what was decided, what was built, and what’s still open. The next agent starts from the record instead of from nothing.
 

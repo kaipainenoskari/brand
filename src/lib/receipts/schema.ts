@@ -8,7 +8,7 @@ import { z } from 'zod';
 /** The export format this build understands. */
 export const EXPORT_FORMAT_VERSION = 2;
 /** The counting rule this build understands: `rules.md` plus R-26 to R-39 (NFR11.3). */
-export const COUNTING_RULE_VERSION = 2;
+export const COUNTING_RULE_VERSION = 3;
 
 /**
  * A repo-relative path made of plain segments separated by forward slashes

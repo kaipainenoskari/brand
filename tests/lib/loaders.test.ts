@@ -13,7 +13,8 @@ describe('brand data loader: the real file', () => {
     expect(data.profile.identityLine.trim()).not.toBe('');
     const ownership = data.claims.find((claim) => claim.id === 'ownership');
     expect(ownership?.label).toBe('Ownership');
-    expect(ownership?.receiptKeys).toContain('stages-done');
+    // The record of this build is no proof of anything at work.
+    expect(ownership?.receiptKeys).toEqual([]);
   });
 
   it('gives the parenthesis form as the display email', async () => {
@@ -100,7 +101,7 @@ describe('receipts export loader', () => {
   it('loads the real export as v2', async () => {
     const exported = await loadReceiptsExport();
     expect(exported.formatVersion).toBe(2);
-    expect(exported.countingRuleVersion).toBe(2);
+    expect(exported.countingRuleVersion).toBe(3);
   });
 
   it('loads the valid v2 fixture', async () => {
@@ -119,12 +120,12 @@ describe('receipts export loader', () => {
     );
   });
 
-  it.each([1, 3])('refuses countingRuleVersion %i, naming both versions', async (version) => {
+  it.each([2, 4])('refuses countingRuleVersion %i, naming both versions', async (version) => {
     const path = await writeChanged((data) => {
       data['countingRuleVersion'] = version;
     });
     await expect(loadReceiptsExport(path)).rejects.toThrow(
-      `${path} has countingRuleVersion ${version}; this build expects 2. Run bun run receipts.`,
+      `${path} has countingRuleVersion ${version}; this build expects 3. Run bun run receipts.`,
     );
   });
 

@@ -68,9 +68,6 @@
 .dg .raised {
   color: var(--series-2);
 }
-.dg .settled {
-  color: var(--series-3);
-}
 .dg .key {
   display: flex;
   flex-wrap: wrap;
@@ -89,9 +86,6 @@
 }
 .dg .key .raised i {
   border-top: 3px dashed var(--series-2);
-}
-.dg .key .settled i {
-  border-top: 3px dotted var(--series-3);
 }
 .dg .kn {
   fill: none;

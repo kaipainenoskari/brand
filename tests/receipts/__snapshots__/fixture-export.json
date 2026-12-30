@@ -1,6 +1,6 @@
 {
   "formatVersion": 2,
-  "countingRuleVersion": 2,
+  "countingRuleVersion": 3,
   "recordsDigest": "1add5db1f1a6bbb022e4523181ac173c74bec67cb20a56a847bc361ee18b0061",
   "receipts": [
     {
@@ -578,7 +578,7 @@
       "stepKey": "ideation/intent-capture#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 2,
+      "findings": 1,
       "reviewer": "aidlc-product-lead-agent",
       "cause": "fix",
       "fixSource": null,
@@ -626,7 +626,7 @@
       "stepKey": "inception/refined-mockups#1",
       "lap": 2,
       "verdict": "NOT-READY",
-      "findings": 2,
+      "findings": 1,
       "reviewer": "aidlc-product-lead-agent",
       "cause": "reworked",
       "fixSource": {
@@ -641,7 +641,7 @@
       "stepKey": "construction/u1-demo/functional-design#1",
       "lap": 1,
       "verdict": "READY",
-      "findings": 1,
+      "findings": 0,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "first",
       "fixSource": null,
@@ -680,7 +680,7 @@
       "stepKey": "construction/u1-demo/nfr-requirements#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 1,
+      "findings": 0,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -692,7 +692,7 @@
       "stepKey": "construction/u1-demo/nfr-design#1",
       "lap": 1,
       "verdict": "READY",
-      "findings": 1,
+      "findings": 0,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "first",
       "fixSource": null,
@@ -1150,7 +1150,7 @@
     "checks": 15,
     "checksFailed": 4,
     "fixedCheckedAgain": 5,
-    "fixedNotCheckedAgain": 2,
+    "fixedNotCheckedAgain": 1,
     "approvedByOskari": 6,
     "resultsApproved": 5
   },

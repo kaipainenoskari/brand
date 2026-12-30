@@ -87,6 +87,16 @@ describe('resolveShownSource: a match for each kind', () => {
       { value: 3, path: R, folder: true },
     ],
     [
+      'findings that sent the work back',
+      { kind: 'findings', measure: 'sentBack' },
+      { value: 2, path: R, folder: true },
+    ],
+    [
+      'notes on work that passed',
+      { kind: 'findings', measure: 'notes' },
+      { value: 1, path: R, folder: true },
+    ],
+    [
       'loop exits',
       { kind: 'loopExits', exit: 'no-gate' },
       { value: 1, path: `${R}/aidlc-state.md`, folder: false },

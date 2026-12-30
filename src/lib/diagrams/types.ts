@@ -63,7 +63,7 @@ export interface PhaseBand {
 
 export interface ChartSeries {
   /** A fixed short name, also the series' class. */
-  name: 'decisions' | 'raised' | 'settled';
+  name: 'decisions' | 'raised';
   values: number[];
   /** The last value, as drawn number; undefined when it did not resolve. */
   end?: DrawnNumber;

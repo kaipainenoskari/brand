@@ -1,8 +1,8 @@
 {
   "formatVersion": 2,
-  "countingRuleVersion": 2,
-  "generatedAt": "2026-12-29T15:25:32.507Z",
-  "commit": "38bf8530684fb324914fb39aa34771249c98e163",
+  "countingRuleVersion": 3,
+  "generatedAt": "2026-12-30T12:28:13.016Z",
+  "commit": "0c0177151392dc491aae351d43adec427bb2c7e0",
   "recordsDigest": "94998d2175e0c25dd95b121754b968a3206d205aac04785a913e3af02f3dd2a4",
   "receipts": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "key": "review-findings",
-      "count": 377,
+      "count": 398,
       "unit": "findings",
       "sourcePath": "aidlc/spaces/default/intents/261213-personal-site"
     },
@@ -2439,7 +2439,10 @@
         "construction/u6-diagrams/nfr-design#1/r-03",
         "construction/u6-diagrams/nfr-design#1/r-04",
         "construction/u6-diagrams/nfr-design#1/r-05",
-        "construction/u6-diagrams/nfr-design#1/r-06"
+        "construction/u6-diagrams/nfr-design#1/r-06",
+        "construction/u6-diagrams/nfr-design#1/n-02-1",
+        "construction/u6-diagrams/nfr-design#1/n-02-2",
+        "construction/u6-diagrams/nfr-design#1/n-02-3"
       ],
       "recordPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/nfr-design"
     },
@@ -2479,6 +2482,7 @@
         "construction/u6-diagrams/code-generation#1/r-02",
         "construction/u6-diagrams/code-generation#1/r-03",
         "construction/u6-diagrams/code-generation#1/r-04",
+        "construction/u6-diagrams/code-generation#1/n-02-1",
         "construction/u6-diagrams/code-generation#1/r-05",
         "construction/u6-diagrams/code-generation#1/r-06",
         "construction/u6-diagrams/code-generation#1/r-07",
@@ -2757,7 +2761,9 @@
         "construction/u8-linkedin-checklist/functional-design#1/r-03",
         "construction/u8-linkedin-checklist/functional-design#1/r-04",
         "construction/u8-linkedin-checklist/functional-design#1/r-05",
-        "construction/u8-linkedin-checklist/functional-design#1/r-06"
+        "construction/u8-linkedin-checklist/functional-design#1/r-06",
+        "construction/u8-linkedin-checklist/functional-design#1/n-02-1",
+        "construction/u8-linkedin-checklist/functional-design#1/n-02-2"
       ],
       "recordPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/functional-design"
     },
@@ -2795,7 +2801,14 @@
       "waiting": false,
       "reopened": false,
       "decisions": [],
-      "findingRefs": [],
+      "findingRefs": [
+        "construction/u8-linkedin-checklist/nfr-design#1/n-01-1",
+        "construction/u8-linkedin-checklist/nfr-design#1/n-01-2",
+        "construction/u8-linkedin-checklist/nfr-design#1/n-01-3",
+        "construction/u8-linkedin-checklist/nfr-design#1/n-01-4",
+        "construction/u8-linkedin-checklist/nfr-design#1/n-01-5",
+        "construction/u8-linkedin-checklist/nfr-design#1/n-01-6"
+      ],
       "recordPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/nfr-design"
     },
     {
@@ -2923,7 +2936,8 @@
         "construction/u9-consistency-check/functional-design#1/r-01",
         "construction/u9-consistency-check/functional-design#1/r-02",
         "construction/u9-consistency-check/functional-design#1/r-03",
-        "construction/u9-consistency-check/functional-design#1/r-04"
+        "construction/u9-consistency-check/functional-design#1/r-04",
+        "construction/u9-consistency-check/functional-design#1/n-02-1"
       ],
       "recordPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/functional-design"
     },
@@ -2964,7 +2978,12 @@
       "waiting": false,
       "reopened": false,
       "decisions": [],
-      "findingRefs": [],
+      "findingRefs": [
+        "construction/u9-consistency-check/nfr-design#1/n-01-1",
+        "construction/u9-consistency-check/nfr-design#1/n-01-2",
+        "construction/u9-consistency-check/nfr-design#1/n-01-3",
+        "construction/u9-consistency-check/nfr-design#1/n-01-4"
+      ],
       "recordPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/nfr-design"
     },
     {
@@ -2979,7 +2998,12 @@
       "waiting": false,
       "reopened": false,
       "decisions": [],
-      "findingRefs": [],
+      "findingRefs": [
+        "construction/u9-consistency-check/infrastructure-design#1/n-01-1",
+        "construction/u9-consistency-check/infrastructure-design#1/n-01-2",
+        "construction/u9-consistency-check/infrastructure-design#1/n-01-3",
+        "construction/u9-consistency-check/infrastructure-design#1/n-01-4"
+      ],
       "recordPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/infrastructure-design"
     },
     {
@@ -5998,6 +6022,33 @@
       "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/nfr-design/reviews/review-01.md"
     },
     {
+      "findingRef": "construction/u6-diagrams/nfr-design#1/n-02-1",
+      "stepKey": "construction/u6-diagrams/nfr-design#1",
+      "findingId": "N-02-1",
+      "severity": "Minor",
+      "text": "The glow copy r<i> is described as having \"no beat class\", yet the counter kind lists the per-ring glow as an animated part. A kind rule reads var(--d), so a glow with no b<n> class never animates. Either the glow flash is dropped or the text is wrong.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/nfr-design/reviews/review-02.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/nfr-design#1/n-02-2",
+      "stepKey": "construction/u6-diagrams/nfr-design#1",
+      "findingId": "N-02-2",
+      "severity": "Minor",
+      "text": "Two figures do not match the file's own numbers. With 8,840 bytes of site CSS, about 300 bytes of tokens, 3,072 bytes of diagrams.css and a 7,680-byte replay file, the 20,480-byte page limit leaves about 0.4 to 0.6 KB, not \"about 0.9 KB\". Also the 60-ring total of about 7.4 KB is about 0.1 KB under the 7.5 KB limit, not \"about 0.3 KB\". The 60 rings at 45 bytes come to 2.7 KB, not the 2.9 KB in the table. None of this changes a limit or the fallback.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/nfr-design/reviews/review-02.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/nfr-design#1/n-02-3",
+      "stepKey": "construction/u6-diagrams/nfr-design#1",
+      "findingId": "N-02-3",
+      "severity": "Minor",
+      "text": "The test asserts that loopGraphView records \"exactly the numbers in loopGraphNumbers(view), nothing more\". The view table also says an unresolved lap or loopLaps is \"recorded as unresolved\" but left out of the model, and loopGraphNumbers lists only resolved numbers. If an unresolved number enters the collector's list, the equality would fail on any data with one. It holds on today's real data.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/nfr-design/reviews/review-02.md"
+    },
+    {
       "findingRef": "construction/u6-diagrams/infrastructure-design#1/r-01",
       "stepKey": "construction/u6-diagrams/infrastructure-design#1",
       "findingId": "R-01",
@@ -6059,6 +6110,15 @@
       "text": "The replay endpoint sits at 0% in Vitest and verify-built.ts at 75.9%. Neither is under a floor, so the 80% floor does not reach them. The plan accepts this, and the global floor holds at 97.99% (lines).",
       "outcome": "raised",
       "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-06.md"
+    },
+    {
+      "findingRef": "construction/u6-diagrams/code-generation#1/n-02-1",
+      "stepKey": "construction/u6-diagrams/code-generation#1",
+      "findingId": "N-02-1",
+      "severity": "Minor",
+      "text": "A record name that equals fixed replay text (for example an agent called live) cannot be told apart from it and is not reported. A name that is only a substring of a longer token is also not reported. The code comment states the first limit. The second is not recorded.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u6-diagrams/code-generation/reviews/review-02.md"
     },
     {
       "findingRef": "construction/u6-diagrams/code-generation#1/r-05",
@@ -6295,6 +6355,24 @@
       "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/functional-design/reviews/review-01.md"
     },
     {
+      "findingRef": "construction/u8-linkedin-checklist/functional-design#1/n-02-1",
+      "stepKey": "construction/u8-linkedin-checklist/functional-design#1",
+      "findingId": "N-02-1",
+      "severity": "Minor",
+      "text": "The R-03 fix removed the hex-run test from BR1.7, but BR7.2's violation text still points to it. A developer would look for a test that no longer exists, or add the hex check back.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/functional-design/reviews/review-02.md"
+    },
+    {
+      "findingRef": "construction/u8-linkedin-checklist/functional-design#1/n-02-2",
+      "stepKey": "construction/u8-linkedin-checklist/functional-design#1",
+      "findingId": "N-02-2",
+      "severity": "Minor",
+      "text": "\"Their existing tests move to tests/text/markdown.test.ts\" does not say which tests. tests/github/markdown.test.ts also covers escapeLineStart and encodeTarget, which stay in github/markdown.ts.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/functional-design/reviews/review-02.md"
+    },
+    {
       "findingRef": "construction/u8-linkedin-checklist/nfr-requirements#1/r-01",
       "stepKey": "construction/u8-linkedin-checklist/nfr-requirements#1",
       "findingId": "R-01",
@@ -6347,6 +6425,60 @@
       "text": "The pass condition is vacuous today (\"Now: BR3.3's version must be 1 test\"). The later-change condition is only checked when someone changes the format.",
       "outcome": "settled",
       "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/nfr-requirements/reviews/review-02.md"
+    },
+    {
+      "findingRef": "construction/u8-linkedin-checklist/nfr-design#1/n-01-1",
+      "stepKey": "construction/u8-linkedin-checklist/nfr-design#1",
+      "findingId": "N-01-1",
+      "severity": "Minor",
+      "text": "Step 3 says the staying blocks of tests/github/markdown.test.ts keep \"their imports unchanged\". Once the oneLine, escapeText and siteBase blocks move out, the file still imports oneLine and siteBase, and its lineCount helper (line 11, used only by the moved escapeText case) is no longer used. The unused names fail @typescript-eslint/no-unused-vars in bun run lint, so the Bolt would not pass bun run check. The moved cases also need lineCount defined in tests/text/markdown.test.ts.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u8-linkedin-checklist/nfr-design#1/n-01-2",
+      "stepKey": "construction/u8-linkedin-checklist/nfr-design#1",
+      "findingId": "N-01-2",
+      "severity": "Minor",
+      "text": "The test-file scan fails any file under tests/linkedin/ or tests/text/ that names stubGlobal, diskFiles, writeFile, rename, rm or mkdir. The same file, source-scan.test.ts, holds a fixture string for each banned word, and the scan covers tests/linkedin/, so it would flag itself. Nothing says how it is excluded.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u8-linkedin-checklist/nfr-design#1/n-01-3",
+      "stepKey": "construction/u8-linkedin-checklist/nfr-design#1",
+      "findingId": "N-01-3",
+      "severity": "Minor",
+      "text": "The env fence selects only process.env and import.meta.env. Because process stays allowed in the scripts, const { env } = process and process['env'] pass lint. The source scan (.env property access) does not catch them either. env.test.ts only proves the scripts do not fail with an empty environment, not that they never read it.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u8-linkedin-checklist/nfr-design#1/n-01-4",
+      "stepKey": "construction/u8-linkedin-checklist/nfr-design#1",
+      "findingId": "N-01-4",
+      "severity": "Minor",
+      "text": "The two documents name the injectable file-system type differently, WriteFs and DiskFs. WriteFs is also the name of the existing type in src/integrations/shown-numbers.ts, which has no readFile.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u8-linkedin-checklist/nfr-design#1/n-01-5",
+      "stepKey": "construction/u8-linkedin-checklist/nfr-design#1",
+      "findingId": "N-01-5",
+      "severity": "Minor",
+      "text": "The design says copy.ts is \"the only home of fixed text\", but the four limit notes (FieldLimit.checked) live in limits.ts. The copy.test.ts scan checks messages, headings and by-hand lines only, so the limit notes fall outside the \"no fixed text elsewhere\" guarantee.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u8-linkedin-checklist/nfr-design#1/n-01-6",
+      "stepKey": "construction/u8-linkedin-checklist/nfr-design#1",
+      "findingId": "N-01-6",
+      "severity": "Minor",
+      "text": "Check 2 gives the reason version must be 1 (found <v>), but <v> is undefined when the top-level value is not an object (an array, null, a string). The snapshot test lists \"a top-level array\", so the expected text for it must be settled.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u8-linkedin-checklist/nfr-design/reviews/review-01.md"
     },
     {
       "findingRef": "construction/u8-linkedin-checklist/infrastructure-design#1/r-01",
@@ -6439,6 +6571,15 @@
       "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/functional-design/reviews/review-01.md"
     },
     {
+      "findingRef": "construction/u9-consistency-check/functional-design#1/n-02-1",
+      "stepKey": "construction/u9-consistency-check/functional-design#1",
+      "findingId": "N-02-1",
+      "severity": "Minor",
+      "text": "ShownNumbersPayload and writeShownNumbers rebuild the payload with only builtAt, commit and numbers, and tests/site/shown-numbers-integration.test.ts builds payloads without unresolved. The spec says \"the file also writes unresolved\" but does not name these two code points. If Code Generation only changes the integration hook, the key is dropped when the file is written (the sort step copies named fields only), and item 5 would then always fail with \"not from this run's build\".",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/functional-design/reviews/review-02.md"
+    },
+    {
       "findingRef": "construction/u9-consistency-check/nfr-requirements#1/r-01",
       "stepKey": "construction/u9-consistency-check/nfr-requirements#1",
       "findingId": "R-01",
@@ -6518,6 +6659,78 @@
       "text": "Two Build and Test checks may not show what they claim. On Windows, bun run launch wraps the script, so $LASTEXITCODE after Ctrl+C may not be the script's 130 (not verified here). The timing run with an instant \"passed\" port and a real start time finds the shown numbers older than the run, so item 5 skips its proof rules and is not timed.",
       "outcome": "raised",
       "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/nfr-requirements/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u9-consistency-check/nfr-design#1/n-01-1",
+      "stepKey": "construction/u9-consistency-check/nfr-design#1",
+      "findingId": "N-01-1",
+      "severity": "Minor",
+      "text": "The row says \"A missing guide file loads normally, and item 7 reports the count\". That is wrong when one of the two guides is missing: loadWriting runs checkAll, which raises a fatal \"no guide uses workAnchor\" issue and throws. It loads only when no guide with an anchor is left, or when a note is missing. The design (security-design.md > One broken input at a time) states this correctly, but the requirements file still holds the old sentence, so its pass condition and the test plan read differently.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u9-consistency-check/nfr-design#1/n-01-2",
+      "stepKey": "construction/u9-consistency-check/nfr-design#1",
+      "findingId": "N-01-2",
+      "severity": "Minor",
+      "text": "The library allow-list leaves out site/page-id.ts. The design finds pages \"by U5's pageId\", and the library's sameTarget and items 3 and 6 must turn an expected href such as /work#agent-graph into the same page id that pages.ts produces. Running the designed blocks in ESLint, import { pageId } from \"../site/page-id.ts\" is reported from both library folders. U8's currentEntryIndex (linkedin/fields.ts), which BR2.3 names as the rule for the ongoing entry, is also not allowed.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u9-consistency-check/nfr-design#1/n-01-3",
+      "stepKey": "construction/u9-consistency-check/nfr-design#1",
+      "findingId": "N-01-3",
+      "severity": "Minor",
+      "text": "A loaded guide's file is relative to the working folder (repoPath), not to root. In the fixture runs the two differ, so reading the guide again with join(root, guide.file) doubles the path. Item 6 places also carry the random tests/.tmp/launch/<folder>/ prefix, which safeLine does not remove, so a golden report cannot hold such a line. The key of guideStarts is not stated.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u9-consistency-check/nfr-design#1/n-01-4",
+      "stepKey": "construction/u9-consistency-check/nfr-design#1",
+      "findingId": "N-01-4",
+      "severity": "Minor",
+      "text": "The scan fails a test that \"starts run check or run launch\", but check-process.test.ts in the same folder has to assert the exact ['run', 'check'] spawn arguments with a fake spawn. The pattern that separates a real start from that assertion is not given, so the scan may flag the test or be written too loosely to catch anything.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/nfr-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u9-consistency-check/infrastructure-design#1/n-01-1",
+      "stepKey": "construction/u9-consistency-check/infrastructure-design#1",
+      "findingId": "N-01-1",
+      "severity": "Minor",
+      "text": "The release commit holds the export, the record and the audit shard (release step 3), so reverting it also takes U9's record files and audit lines off main. The text says src/data/receipts.json is untouched, which is not so. The steps also run bun run receipts after the revert and then push, without committing the new export. Uncommitted audit lines added since would block the revert.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/infrastructure-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u9-consistency-check/infrastructure-design#1/n-01-2",
+      "stepKey": "construction/u9-consistency-check/infrastructure-design#1",
+      "findingId": "N-01-2",
+      "severity": "Minor",
+      "text": "The step runs the release smoke check of team.md, which loads the homepage on the own domain. The domain is chosen only in the Operation phase. The section also reports no deployment on GitHub and does not say whether a Vercel project is connected, so \"After Vercel publishes\" may not happen at this release.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/infrastructure-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u9-consistency-check/infrastructure-design#1/n-01-3",
+      "stepKey": "construction/u9-consistency-check/infrastructure-design#1",
+      "findingId": "N-01-3",
+      "severity": "Minor",
+      "text": "The text says the word launch in any workflow file fails config.test.ts. The requirement says the file \"contains\" it, which would also catch relaunch or a browser test's launch() call. Either form also blocks a harmless comment or a job name, while the thing to stop is a workflow that runs the command.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/infrastructure-design/reviews/review-01.md"
+    },
+    {
+      "findingRef": "construction/u9-consistency-check/infrastructure-design#1/n-01-4",
+      "stepKey": "construction/u9-consistency-check/infrastructure-design#1",
+      "findingId": "N-01-4",
+      "severity": "Minor",
+      "text": "The target is the hand-ticked content review group (launch routine step 8). The NFR design proves this requirement with by-hand.test.ts (every listed path exists, every other copy.ts is listed), which runs in the check.",
+      "outcome": "raised",
+      "reviewPath": "aidlc/spaces/default/intents/261213-personal-site/construction/u9-consistency-check/infrastructure-design/reviews/review-01.md"
     },
     {
       "findingRef": "construction/u9-consistency-check/code-generation#1/r-01",
@@ -6842,147 +7055,147 @@
     {
       "stepKey": "construction/u6-diagrams/nfr-design#1",
       "decisions": 143,
-      "findingsRaised": 314,
+      "findingsRaised": 317,
       "findingsSettled": 47,
       "reviews": 64
     },
     {
       "stepKey": "construction/u6-diagrams/infrastructure-design#1",
       "decisions": 143,
-      "findingsRaised": 317,
+      "findingsRaised": 320,
       "findingsSettled": 47,
       "reviews": 65
     },
     {
       "stepKey": "construction/u6-diagrams/code-generation#1",
       "decisions": 143,
-      "findingsRaised": 341,
+      "findingsRaised": 345,
       "findingsSettled": 62,
       "reviews": 71
     },
     {
       "stepKey": "construction/u7-github-profile/functional-design#1",
       "decisions": 151,
-      "findingsRaised": 341,
+      "findingsRaised": 345,
       "findingsSettled": 62,
       "reviews": 73
     },
     {
       "stepKey": "construction/u7-github-profile/nfr-requirements#1",
       "decisions": 151,
-      "findingsRaised": 341,
+      "findingsRaised": 345,
       "findingsSettled": 62,
       "reviews": 74
     },
     {
       "stepKey": "construction/u7-github-profile/nfr-design#1",
       "decisions": 151,
-      "findingsRaised": 341,
+      "findingsRaised": 345,
       "findingsSettled": 62,
       "reviews": 75
     },
     {
       "stepKey": "construction/u7-github-profile/infrastructure-design#1",
       "decisions": 151,
-      "findingsRaised": 341,
+      "findingsRaised": 345,
       "findingsSettled": 62,
       "reviews": 76
     },
     {
       "stepKey": "construction/u7-github-profile/code-generation#1",
       "decisions": 151,
-      "findingsRaised": 341,
+      "findingsRaised": 345,
       "findingsSettled": 62,
       "reviews": 77
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/functional-design#1",
       "decisions": 159,
-      "findingsRaised": 347,
+      "findingsRaised": 353,
       "findingsSettled": 62,
       "reviews": 79
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/nfr-requirements#1",
       "decisions": 159,
-      "findingsRaised": 353,
+      "findingsRaised": 359,
       "findingsSettled": 68,
       "reviews": 81
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/nfr-design#1",
       "decisions": 159,
-      "findingsRaised": 353,
+      "findingsRaised": 365,
       "findingsSettled": 68,
       "reviews": 82
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/infrastructure-design#1",
       "decisions": 159,
-      "findingsRaised": 356,
+      "findingsRaised": 368,
       "findingsSettled": 68,
       "reviews": 83
     },
     {
       "stepKey": "construction/u8-linkedin-checklist/code-generation#1",
       "decisions": 159,
-      "findingsRaised": 359,
+      "findingsRaised": 371,
       "findingsSettled": 68,
       "reviews": 84
     },
     {
       "stepKey": "construction/u9-consistency-check/functional-design#1",
       "decisions": 166,
-      "findingsRaised": 363,
+      "findingsRaised": 376,
       "findingsSettled": 68,
       "reviews": 86
     },
     {
       "stepKey": "construction/u9-consistency-check/nfr-requirements#1",
       "decisions": 166,
-      "findingsRaised": 372,
+      "findingsRaised": 385,
       "findingsSettled": 68,
       "reviews": 87
     },
     {
       "stepKey": "construction/u9-consistency-check/nfr-design#1",
       "decisions": 166,
-      "findingsRaised": 372,
+      "findingsRaised": 389,
       "findingsSettled": 68,
       "reviews": 88
     },
     {
       "stepKey": "construction/u9-consistency-check/infrastructure-design#1",
       "decisions": 166,
-      "findingsRaised": 372,
+      "findingsRaised": 393,
       "findingsSettled": 68,
       "reviews": 89
     },
     {
       "stepKey": "construction/u9-consistency-check/code-generation#1",
       "decisions": 166,
-      "findingsRaised": 377,
+      "findingsRaised": 398,
       "findingsSettled": 68,
       "reviews": 90
     },
     {
       "stepKey": "operation/deployment-pipeline#1",
       "decisions": 168,
-      "findingsRaised": 377,
+      "findingsRaised": 398,
       "findingsSettled": 68,
       "reviews": 90
     },
     {
       "stepKey": "operation/environment-provisioning#1",
       "decisions": 173,
-      "findingsRaised": 377,
+      "findingsRaised": 398,
       "findingsSettled": 68,
       "reviews": 90
     },
     {
       "stepKey": "operation/deployment-execution#1",
       "decisions": 178,
-      "findingsRaised": 377,
+      "findingsRaised": 398,
       "findingsSettled": 68,
       "reviews": 90
     }
@@ -7350,7 +7563,7 @@
       "stepKey": "ideation/rough-mockups#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 7,
+      "findings": 5,
       "reviewer": "aidlc-product-lead-agent",
       "cause": "oskari-changes",
       "fixSource": null,
@@ -7374,7 +7587,7 @@
       "stepKey": "inception/requirements-analysis#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 9,
+      "findings": 2,
       "reviewer": "aidlc-product-lead-agent",
       "cause": "oskari-changes",
       "fixSource": null,
@@ -7410,7 +7623,7 @@
       "stepKey": "inception/refined-mockups#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 9,
+      "findings": 2,
       "reviewer": "aidlc-product-lead-agent",
       "cause": "oskari-changes",
       "fixSource": null,
@@ -7452,7 +7665,7 @@
       "stepKey": "inception/refined-mockups#1",
       "lap": 5,
       "verdict": "NOT-READY",
-      "findings": 16,
+      "findings": 9,
       "reviewer": "aidlc-product-lead-agent",
       "cause": "oskari-changes",
       "fixSource": {
@@ -7479,7 +7692,7 @@
       "stepKey": "inception/domain-design#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 6,
+      "findings": 1,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "oskari-changes",
       "fixSource": null,
@@ -7491,7 +7704,7 @@
       "stepKey": "inception/domain-design#1",
       "lap": 3,
       "verdict": "NOT-READY",
-      "findings": 13,
+      "findings": 8,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "revisited",
       "fixSource": {
@@ -7518,7 +7731,7 @@
       "stepKey": "inception/units-generation#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 7,
+      "findings": 2,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "oskari-changes",
       "fixSource": null,
@@ -7530,7 +7743,7 @@
       "stepKey": "inception/units-generation#1",
       "lap": 3,
       "verdict": "READY",
-      "findings": 12,
+      "findings": 7,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "revisited",
       "fixSource": null,
@@ -7812,7 +8025,7 @@
       "stepKey": "construction/u3-receipts/functional-design#1",
       "lap": 3,
       "verdict": "READY",
-      "findings": 12,
+      "findings": 3,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -7851,7 +8064,7 @@
       "stepKey": "construction/u3-receipts/nfr-requirements#1",
       "lap": 3,
       "verdict": "READY",
-      "findings": 9,
+      "findings": 5,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -8073,7 +8286,7 @@
       "stepKey": "construction/u6-diagrams/functional-design#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 11,
+      "findings": 3,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -8112,7 +8325,7 @@
       "stepKey": "construction/u6-diagrams/nfr-design#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 0,
+      "findings": 3,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -8151,7 +8364,7 @@
       "stepKey": "construction/u6-diagrams/code-generation#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 0,
+      "findings": 1,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -8175,7 +8388,7 @@
       "stepKey": "construction/u6-diagrams/code-generation#1",
       "lap": 4,
       "verdict": "NOT-READY",
-      "findings": 11,
+      "findings": 8,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "reworked",
       "fixSource": {
@@ -8190,7 +8403,7 @@
       "stepKey": "construction/u6-diagrams/code-generation#1",
       "lap": 5,
       "verdict": "NOT-READY",
-      "findings": 17,
+      "findings": 8,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": {
@@ -8205,7 +8418,7 @@
       "stepKey": "construction/u6-diagrams/code-generation#1",
       "lap": 6,
       "verdict": "READY",
-      "findings": 24,
+      "findings": 9,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -8307,7 +8520,7 @@
       "stepKey": "construction/u8-linkedin-checklist/functional-design#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 0,
+      "findings": 2,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -8334,7 +8547,7 @@
       "stepKey": "construction/u8-linkedin-checklist/nfr-requirements#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 6,
+      "findings": 0,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -8346,7 +8559,7 @@
       "stepKey": "construction/u8-linkedin-checklist/nfr-design#1",
       "lap": 1,
       "verdict": "READY",
-      "findings": 0,
+      "findings": 6,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "first",
       "fixSource": null,
@@ -8397,7 +8610,7 @@
       "stepKey": "construction/u9-consistency-check/functional-design#1",
       "lap": 2,
       "verdict": "READY",
-      "findings": 0,
+      "findings": 1,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "fix",
       "fixSource": null,
@@ -8421,7 +8634,7 @@
       "stepKey": "construction/u9-consistency-check/nfr-design#1",
       "lap": 1,
       "verdict": "READY",
-      "findings": 0,
+      "findings": 4,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "first",
       "fixSource": null,
@@ -8433,7 +8646,7 @@
       "stepKey": "construction/u9-consistency-check/infrastructure-design#1",
       "lap": 1,
       "verdict": "READY",
-      "findings": 0,
+      "findings": 4,
       "reviewer": "aidlc-architecture-reviewer-agent",
       "cause": "first",
       "fixSource": null,
@@ -12241,8 +12454,8 @@
     "loops": 51,
     "checks": 90,
     "checksFailed": 17,
-    "fixedCheckedAgain": 120,
-    "fixedNotCheckedAgain": 29,
+    "fixedCheckedAgain": 108,
+    "fixedNotCheckedAgain": 17,
     "approvedByOskari": 19,
     "resultsApproved": 11
   },

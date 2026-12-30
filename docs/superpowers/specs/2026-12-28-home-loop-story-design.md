@@ -14,7 +14,7 @@ The site should show strong frontend work and make agent loops easy to understan
 
 ### Home
 
-1. **Opening.** The whole build as a ring, then the camera dives into one step. The identity line is readable at once.
+1. **Opening.** The whole build as a ring, then the camera dives into one step. The identity line is readable at once, with a line on where Oskari works and a link to About. One text follows the next without an empty stretch between them.
 2. **One loop.** Scrolling follows a real step: written, checked, 12 problems, fixed, checked again, 9 more, passed. Red turns green only when a later check passes.
 3. **All loops.** The camera pulls back until the thread closes into a ring around the totals.
 4. **Explore.** Pointing, tapping or using the arrow keys selects a curl. Selecting shows which check it was, with a link to its review. Dragging turns the ring.
@@ -31,7 +31,7 @@ A "Skip the story" link comes first for keyboard and screen reader users.
 
 ## Honesty rules
 
-- Every curl is one recorded check. Its size comes from the number of findings.
+- Every curl is one recorded check. Its size comes from the number of findings that were open at that check. Findings that a review repeats only to confirm them as solved are left out (counting rule 3).
 - Gold marks only steps that ended with Oskari's recorded approval.
 - Checks that found problems and were never run again stay red, and the page says so.
 - Numbers in the story come from the record at build time. The build fails if the chosen step no longer has the checks its text describes.

@@ -14,6 +14,7 @@ import {
 } from '../lib/diagrams/camera.ts';
 import {
   chapterMoment,
+  CHAPTER_FADE,
   CHAPTERS,
   EXPLORE_FROM,
   hush,
@@ -30,7 +31,7 @@ import { staysOpen, threadInParts, unpackSteps, type Thread } from '../lib/diagr
 import { ease, mix, unitClamp, type Vec } from '../lib/diagrams/vec.ts';
 import type { ThreadPayload } from '../lib/site/views/thread.ts';
 import { startPainter, type Painter } from './loop-gl.ts';
-import { fadeIn, inParts, make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
+import { fadeIn, inParts, make, move, pixelRatio, rest, show, sizeCanvas } from './page.ts';
 
 /**
  * Brings one thread section to life (home loop story design, "What the
@@ -293,9 +294,9 @@ async function begin(section: HTMLElement): Promise<boolean> {
     let strongest = -1;
     let to: readonly [number, number, number, number] = [-999, -999, -999, -999];
     chapters.forEach(({ element, window, rect }) => {
-      const seen = presence(window, progress, 0.028);
+      const seen = presence(window, progress, CHAPTER_FADE);
       const before = progress < (window[0] + Math.min(window[1], 1)) / 2;
-      element.style.opacity = seen.toFixed(3);
+      show(element, seen);
       element.classList.toggle('current', seen > 0.5);
       move(element, 0, calm ? 0 : (1 - seen) * (before ? 18 : -18));
       if (seen > strongest) [strongest, to] = [seen, rect];
@@ -315,7 +316,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
     const edge = Math.max(...own.flatMap(curlPoints).map((point) => point[0]));
     for (const { element, point, window, width } of tags) {
       const seen = intro < 1 ? 0 : presence(window, progress, 0.02);
-      element.style.opacity = seen.toFixed(3);
+      show(element, seen);
       const at = thread.points[point];
       if (seen === 0 || at === undefined) continue;
       const [x, y] = place(at);
@@ -329,7 +330,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
       const top = y + (beside ? 0 : (dy / away) * 24) - 12;
       // A label fades out before it reaches the chapter's words, which start at the left.
       if (left < box[2]) {
-        element.style.opacity = (seen * unitClamp((screen.height - box[3] - top) / 12)).toFixed(3);
+        show(element, seen * unitClamp((screen.height - box[3] - top) / 12));
       }
       move(
         element,
@@ -340,7 +341,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
     const seen = intro < 1 ? 0 : unitClamp((progress - 0.9) / 0.05);
     const hub = place([0, 0, 0]);
     for (const { element, at } of names) {
-      element.style.opacity = seen.toFixed(3);
+      show(element, seen);
       if (seen === 0) continue;
       const [x, y] = place(at);
       const side = Math.max(-1, Math.min(1, (x - hub[0]) / 260)) * 50 - 50;

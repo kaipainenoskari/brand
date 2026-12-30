@@ -90,8 +90,8 @@ function columnOf(header: readonly string[], ...names: string[]): number {
 
 /**
  * `parseReview(text, path)`: the rows of the first table after the anchor,
- * placeholders skipped. That table must have a `Finding` column and a `#` or
- * `ID` column.
+ * placeholders skipped. That table must have a `Finding` column. Without a `#`
+ * or `ID` column, a row is named after its review file and its place in it.
  */
 export function parseReview(text: string, path: string): Parsed<ReviewRow[]> {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
@@ -118,15 +118,16 @@ export function parseReview(text: string, path: string): Parsed<ReviewRow[]> {
   const header = splitRow(lines[headerIndex] ?? '');
   const idColumn = columnOf(header, '#', 'ID');
   const findingColumn = columnOf(header, 'Finding');
-  if (idColumn === -1 || findingColumn === -1) {
+  if (findingColumn === -1) {
     notices.push({
       path,
-      reason: 'the findings table has no Finding and # or ID columns; 0 findings read',
+      reason: 'the findings table has no Finding column; 0 findings read',
     });
     return { result: [], notices };
   }
   const severityColumn = columnOf(header, 'Severity');
   const statusColumn = columnOf(header, 'Status');
+  const file = /review-(\d+)\.md$/.exec(path)?.[1] ?? '0';
 
   const result: ReviewRow[] = [];
   for (let index = headerIndex + 2; index < lines.length; index += 1) {
@@ -142,7 +143,8 @@ export function parseReview(text: string, path: string): Parsed<ReviewRow[]> {
         `findings row has ${cells.length} cells but the header has ${header.length}`,
       );
     }
-    const id = plainCell(cells[idColumn] ?? '');
+    const id =
+      idColumn === -1 ? `N-${file}-${result.length + 1}` : plainCell(cells[idColumn] ?? '');
     const finding = plainCell(cells[findingColumn] ?? '');
     if (PLACEHOLDER.test(finding) || id === '-' || id === '—') {
       continue;

@@ -2,6 +2,7 @@ import type { Guide } from '../../writing/types.ts';
 import { stepName } from '../names.ts';
 import { shown } from '../shown.ts';
 import type { SiteData, WorkedStepView } from '../types.ts';
+import { findingTotals } from './findings.ts';
 import { loopRow, runningTotals, stepApproval, stepCount, stepRecordHref } from './loop.ts';
 
 /**
@@ -37,5 +38,6 @@ export function workedStepView(data: SiteData, guide: Guide, page: string): Work
     honestCount: shown(page, { kind: 'loopExits', exit: 'no-gate' }, 'steps'),
     row: loopRow(data, step, page),
     running: runningTotals(data, page),
+    totals: findingTotals(page),
   };
 }

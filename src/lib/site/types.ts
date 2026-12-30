@@ -185,6 +185,8 @@ export interface WorkedStepView {
   honestCount: ShownNumber | undefined;
   row: LoopRow | undefined;
   running: RunningTotalRow[];
+  /** Every finding of the build and what happened to it. */
+  totals: FindingTotalsView;
 }
 
 /** One agent that worked on the build (FR2.8). */
@@ -242,7 +244,10 @@ export interface FindingGroupView {
 export interface FindingTotalsView {
   total: ShownNumber | undefined;
   settled: ShownNumber | undefined;
-  unsettled: ShownNumber | undefined;
+  /** Not confirmed as solved, from checks that sent the work back. */
+  sentBack: ShownNumber | undefined;
+  /** Not confirmed as solved, from checks that passed. */
+  notes: ShownNumber | undefined;
 }
 
 /** One agent line on an open timeline step. */

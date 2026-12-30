@@ -81,6 +81,11 @@ main .notes-heading {
   display: none;
 }
 
+/* What happened to the findings: whole sentences, so they may take two lines. */
+.findings-account .shown {
+  white-space: normal;
+}
+
 /* About */
 .me {
   display: grid;

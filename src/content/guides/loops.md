@@ -1,7 +1,7 @@
 ---
 title: Loops
 date: '2026-12-29'
-gist: One agent writes, another checks, and a person decides when it’s enough.
+gist: One agent writes, another checks, and a person decides how far they can go alone.
 sources:
   - label: Lean verification of the Riemann Hypothesis
     href: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/

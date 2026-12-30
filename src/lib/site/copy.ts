@@ -8,9 +8,17 @@ import type { ApprovalKind } from '../receipts/schema.ts';
  * counts are never typed (BR2.1).
  */
 
-/** BR3.5, word for word: after the first "settled" or "raised" on a page. */
+/** After the first "settled" or "raised" on a page (BR3.5, reworded 2026-12-30). */
 export const OUTCOME_NOTE =
-  "Raised means the review flagged it and the record does not mark it resolved. Most were fixed in the next draft, but only a review's own status counts here.";
+  'Settled means a later review confirmed that the problem was solved. Raised means no review said so, even if it was fixed.';
+/** What happened to every finding: each label follows its own count. */
+export const FINDINGS_ACCOUNT = {
+  lead: 'in all, and what happened to them:',
+  settled: 'confirmed as solved by a later review',
+  sentBack: 'more from checks that failed and sent the work back',
+  notes: 'notes on work that passed',
+  rest: 'The record doesn’t say what happened to every note.',
+} as const;
 
 /** The `home-hero` slot's fallback until U6 fills it (frontend-components "Diagram slots"). */
 export const HOME_HERO_FALLBACK =
@@ -19,7 +27,7 @@ export const HOME_HERO_LINK = 'See every loop on the Work page';
 
 /** The honest line after its count (a ShownCount of `loopExits.no-gate`). */
 export const HONEST_LINE_AFTER_COUNT =
-  "moved on by themselves under Oskari's Construction setting, so they show 'approval not in record' in the full record.";
+  'moved on by themselves, because I let that part of the build run on its own. The full record shows them as “approval not in record”.';
 
 /** The full record's approvals line (mockups L1). */
 export const APPROVALS_LINE = 'Approvals are shown on each step where the record has them.';
@@ -87,13 +95,11 @@ export const FIX_NOT_RECORDED = 'fix not recorded';
 export const MOVED_ON = 'moved on by itself';
 export const REOPENED_LINE = 'approved earlier · reopened';
 export const NO_LOOPS_YET = 'No loops in the record yet';
-/** The six numbers of BR3.1, as their ShownCount labels. */
+/** The numbers that open the full record, as their ShownCount labels. */
 export const LOOP_NUMBER_LABELS = {
   loops: 'loops',
   checks: 'checks',
   checksFailed: 'checks found problems',
-  fixedCheckedAgain: 'findings fixed and checked again',
-  fixedNotCheckedAgain: 'findings fixed, not checked again',
   approved: 'results approved by a human',
 } as const;
 /** The words of one pass line: "pass N · reviewer · N findings · ready". */
@@ -125,9 +131,11 @@ export const THREAD_WORDS = {
 /** The parts of the build that are not a buildable piece. */
 export const THREAD_PARTS = { planning: 'Planning', release: 'Release' } as const;
 export const SKIP_STORY = 'Skip the story';
+/** Home's first screen: the way to the facts. */
+export const ABOUT_LINK = 'More about me';
 /** What the picture of the thread shows, for readers who cannot see it. */
 export const THREAD_FIGCAPTION =
-  'One thread that loops once for every check in this build, in the order the steps ran. The more a review lists, the bigger its loop. Green checks passed or were followed by one that did, red ones have no later check that passed, and gold marks each result a human approved.';
+  'One thread with a loop for every step in this build, in the order the steps ran. Each turn of the loop is one check, and the more problems it lists, the bigger the turn. Green turns passed or were followed by one that did, red ones have no later check that passed, and gold marks each result a human approved.';
 
 /** The Work page's scene (work scene design); Oskari approved this wording on the design. */
 export const SCENE_TEXT = {
@@ -197,12 +205,11 @@ export const SCENE_WORDS = {
 } as const;
 
 export const CHART_FIGCAPTION =
-  'Decisions, findings raised and findings settled, added up step by step across the build, with its phases shaded.';
+  'Decisions and findings, added up step by step across the build, with its phases shaded.';
 /** The chart's lines, by their class. */
 export const CHART_KEY = [
-  ['raised', 'Findings raised'],
+  ['raised', 'Findings'],
   ['decisions', 'Decisions'],
-  ['settled', 'Findings settled'],
 ] as const;
 export const CHART_MARKER_LABEL = 'this step';
 export const AGENT_GRAPH_FIGCAPTION =
@@ -257,6 +264,7 @@ export const GENERAL_FACING: readonly string[] = [
   ...Object.values(THREAD_WORDS),
   ...Object.values(THREAD_PARTS),
   SKIP_STORY,
+  ABOUT_LINK,
   THREAD_FIGCAPTION,
   ...Object.values(SCENE_TEXT),
   ...Object.values(OUTCOMES),

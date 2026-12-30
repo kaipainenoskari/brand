@@ -16,7 +16,6 @@ describe('layoutLoopChart', () => {
     expect(ends.map(({ part }) => [part.text, part.num?.value])).toEqual([
       ['81', 81],
       ['54', 54],
-      ['27', 27],
     ]);
   });
 
@@ -24,11 +23,7 @@ describe('layoutLoopChart', () => {
     const paths = placed(layoutLoopChart(chartModel(5), 'full', 'wide')).filter(({ part }) =>
       part.classes.includes('sr'),
     );
-    expect(paths.map(({ part }) => part.attrs['stroke-dasharray'])).toEqual([
-      undefined,
-      '6 3',
-      '2 2',
-    ]);
+    expect(paths.map(({ part }) => part.attrs['stroke-dasharray'])).toEqual([undefined, '6 3']);
     for (const { part } of paths) {
       expect(String(part.attrs['d'])).toMatch(/^M[\d.]+ [\d.]+(l-?[\d.]+ -?[\d.]+){4}$/);
     }

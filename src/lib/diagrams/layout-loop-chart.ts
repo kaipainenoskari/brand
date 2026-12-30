@@ -4,7 +4,7 @@ import type { Breakpoint, ChartModel, DiagramLayout, Part } from './types.ts';
 import { VIEWBOX } from './viewbox.ts';
 
 /**
- * The loop chart's layout (u6 FR4.4, BR3.3, NFR1.8, NFR1.13): three running
+ * The loop chart's layout (u6 FR4.4, BR3.3, NFR1.8, NFR1.13): two running
  * series as relative paths with one decimal and their own dash patterns,
  * end labels carrying the last values, phase bands over every step, and in
  * the compact size the worked step's marker. Pure.
@@ -13,7 +13,6 @@ import { VIEWBOX } from './viewbox.ts';
 const DASH: Record<string, string | undefined> = {
   decisions: undefined,
   raised: '6 3',
-  settled: '2 2',
 };
 
 interface Plot {

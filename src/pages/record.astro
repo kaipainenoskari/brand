@@ -3,13 +3,13 @@ import AgentTable from '../components/AgentTable.astro';
 import CountedOn from '../components/CountedOn.astro';
 import DiagramSlot from '../components/DiagramSlot.astro';
 import FindingRow from '../components/FindingRow.astro';
+import FindingsAccount from '../components/FindingsAccount.astro';
 import GuideBackLink from '../components/GuideBackLink.astro';
 import LoopTable from '../components/LoopTable.astro';
 import OutcomeNote from '../components/OutcomeNote.astro';
 import PhaseHeading from '../components/PhaseHeading.astro';
 import RunningTotalsTable from '../components/RunningTotalsTable.astro';
 import ShownCount from '../components/ShownCount.astro';
-import ShownCounts from '../components/ShownCounts.astro';
 import TimelineStep from '../components/TimelineStep.astro';
 import LoopNumbers from '../components/diagrams/LoopNumbers.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -110,9 +110,7 @@ const numbers = loopsView(data, RECORD_PAGE)?.numbers ?? [];
   ))}
 
   <h2 id="findings">Review findings</h2>
-  <p>
-    <ShownCounts numbers={[totals.total, totals.settled, totals.unsettled]} />
-  </p>
+  <FindingsAccount totals={totals} />
   {findings.length > 0 && (
     <>
       {findings.map((group) => (

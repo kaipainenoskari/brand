@@ -261,7 +261,7 @@ describe('receipts export schema', () => {
   it('accepts a valid v2 export', () => {
     expect(receiptsExportSchema.safeParse(validExport).success).toBe(true);
     expect(validExport.formatVersion).toBe(2);
-    expect(validExport.countingRuleVersion).toBe(2);
+    expect(validExport.countingRuleVersion).toBe(3);
   });
 
   it('refuses formatVersion 1', () => {
@@ -270,7 +270,7 @@ describe('receipts export schema', () => {
     expect(issuePaths(result)).toContain('formatVersion');
   });
 
-  it.each([1, 3])('refuses countingRuleVersion %i (NFR11.3)', (version) => {
+  it.each([2, 4])('refuses countingRuleVersion %i (NFR11.3)', (version) => {
     const result = receiptsExportSchema.safeParse({ ...validExport, countingRuleVersion: version });
     expect(result.success).toBe(false);
     expect(issuePaths(result)).toEqual(['countingRuleVersion']);

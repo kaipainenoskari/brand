@@ -7,11 +7,11 @@ Software Engineer making AI agents earn their trust.
 ## The method
 
 - **Agent graph**: [Agent graphs](https://oskarikaipainen.dev/guides/agent-graphs/) · Split the work when it needs more than one kind of expertise.
-- **Loop**: [Loops](https://oskarikaipainen.dev/guides/loops/) · One agent writes, another checks, and a person decides when it’s enough.
+- **Loop**: [Loops](https://oskarikaipainen.dev/guides/loops/) · One agent writes, another checks, and a person decides how far they can go alone.
 
 ## The proof
 
-- **Ownership**: How a team works is part of the work. [See the record](https://oskarikaipainen.dev/record#timeline)
+- **Ownership**: How a team works is part of the work. [More about me](https://oskarikaipainen.dev/about)
 - **Trust**: Trust comes from evidence. [See the record](https://oskarikaipainen.dev/record#findings)
 - **Applied AI**: I build with agents, and I study what they change. [See the notes](https://oskarikaipainen.dev/guides#notes)
 - **Scaling to team**: The best teams own their work. [See my experience](https://oskarikaipainen.dev/about#experience)
@@ -25,7 +25,7 @@ Building software at Smartly.io, writing a thesis on code review during AI tool 
 ## Latest guides and notes
 
 - [Agent graphs](https://oskarikaipainen.dev/guides/agent-graphs/): Split the work when it needs more than one kind of expertise.
-- [Loops](https://oskarikaipainen.dev/guides/loops/): One agent writes, another checks, and a person decides when it’s enough.
+- [Loops](https://oskarikaipainen.dev/guides/loops/): One agent writes, another checks, and a person decides how far they can go alone.
 - [Choosing an agent workflow](https://oskarikaipainen.dev/guides/choosing-an-agent-workflow/): Start with the task, not the tool.
 
 ## Contact

@@ -24,7 +24,7 @@ import { staysOpen, threadInParts } from '../lib/diagrams/thread.ts';
 import { add, ease, mix, mixVec, scale, unitClamp, type Vec } from '../lib/diagrams/vec.ts';
 import type { ScenePayload } from '../lib/site/views/scene.ts';
 import { startPainter } from './loop-gl.ts';
-import { fadeIn, inParts, make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
+import { fadeIn, inParts, make, move, pixelRatio, rest, show, sizeCanvas } from './page.ts';
 import { startStrands, type Ink } from './strands.ts';
 
 /**
@@ -412,7 +412,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
       const under = project(steady, add(at, [0, -size * 0.3, size * 1.25]), screen)[1] + 8;
       label.style.transform = `translate(${x.toFixed(1)}px, ${under.toFixed(1)}px) translateX(${-100 * nameLean(id, screen)}%)`;
       const seen = w < 0.2 || y < 60 ? 0 : out * (isNarrow(screen) ? warm : 0.62 + 0.38 * warm);
-      label.style.opacity = seen.toFixed(3);
+      show(label, seen);
     }
   };
 

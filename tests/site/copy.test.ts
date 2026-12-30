@@ -19,9 +19,9 @@ function allStrings(): string[] {
 }
 
 describe('the fixed sentences', () => {
-  it('holds the outcome note word for word as BR3.5 writes it', () => {
+  it('says what settled and raised mean, word for word', () => {
     expect(copy.OUTCOME_NOTE).toBe(
-      "Raised means the review flagged it and the record does not mark it resolved. Most were fixed in the next draft, but only a review's own status counts here.",
+      'Settled means a later review confirmed that the problem was solved. Raised means no review said so, even if it was fixed.',
     );
   });
 

@@ -48,16 +48,16 @@ claims:
   - id: ownership
     label: Ownership
     statement: How a team works is part of the work.
-    summary: At Smartly.io I’ve taken ownership of updating my team’s ways of working. This site is my own project, and the record shows how it was built.
-    receiptKeys: [stages-done, decisions, review-findings]
+    summary: At Smartly.io I’ve taken ownership of updating my team’s ways of working. I’ve held workshops for my team and one other.
+    receiptKeys: []
     link:
-      text: See the record
-      href: /record#timeline
+      text: More about me
+      href: /about
   - id: trust
     label: Trust
     statement: Trust comes from evidence.
     summary: The checks behind this site are in the record, including the ones that failed. I expect the same openness from agents and from myself.
-    receiptKeys: [review-findings]
+    receiptKeys: [reviews, review-findings]
     link:
       text: See the record
       href: /record#findings

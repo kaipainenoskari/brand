@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   chapterMoment,
+  CHAPTER_FADE,
   CHAPTERS,
   EXPLORE_FROM,
   hush,
@@ -29,8 +30,19 @@ describe('the chapters', () => {
   it('are each fully in view at their own still, and alone', () => {
     expect(STILLS).toHaveLength(names.length);
     for (const name of names) {
-      const seen = names.map((other) => presence(CHAPTERS[other], chapterMoment(name), 0.028));
+      const seen = names.map((other) =>
+        presence(CHAPTERS[other], chapterMoment(name), CHAPTER_FADE),
+      );
       expect(seen).toEqual(names.map((other) => (other === name ? 1 : 0)));
+    }
+  });
+
+  it('leave no stretch without text, only a short change from one to the next', () => {
+    let faint = 0;
+    for (let at = 0; at <= 1000; at += 1) {
+      const seen = names.map((name) => presence(CHAPTERS[name], at / 1000, CHAPTER_FADE));
+      faint = Math.max(...seen) < 0.5 ? faint + 1 : 0;
+      expect(faint).toBeLessThan(15);
     }
   });
 

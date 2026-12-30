@@ -12,7 +12,7 @@ describe('fading the moving picture in over the still one', () => {
 
   it('hides the unpainted canvas, then takes the still picture away once it is covered', () => {
     const { canvas, names, fade } = start(false);
-    expect(canvas.style.opacity).toBe('0');
+    expect(canvas.style.opacity).toBe('0.000');
     fade(0.2);
     expect(Number(canvas.style.opacity)).toBeCloseTo(0.444);
     expect(names).toEqual([]);

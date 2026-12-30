@@ -21,7 +21,8 @@ import type {
  */
 export type StepMeasure = 'decisions' | 'reviews' | 'findings' | 'settled' | 'unsettled';
 export type GroupMeasure = 'steps' | 'decisions' | 'findings' | 'settled' | 'reviews';
-export type FindingsMeasure = 'total' | 'settled' | 'unsettled';
+/** `sentBack` and `notes` split the unsettled ones by whether their check failed or passed. */
+export type FindingsMeasure = 'total' | 'settled' | 'unsettled' | 'sentBack' | 'notes';
 export type RunningMeasure = 'decisions' | 'findings' | 'settled' | 'reviews';
 
 export type ShownSource =
@@ -250,15 +251,19 @@ function resolve(exported: ReceiptsExport, source: ShownSource): ResolvedSource 
     case 'group':
       return resolveGroup(exported, source);
     case 'findings': {
-      const settled = exported.findings.filter((finding) => finding.outcome === 'settled').length;
-      const total = exported.findings.length;
-      const value =
-        source.measure === 'total'
-          ? total
-          : source.measure === 'settled'
-            ? settled
-            : total - settled;
-      return inFolder(recordFolder(exported), value);
+      const failed = new Set(
+        exported.laps.filter((lap) => lap.verdict !== 'READY').map((lap) => lap.reviewHref),
+      );
+      const open = exported.findings.filter((finding) => finding.outcome !== 'settled');
+      const sentBack = open.filter((finding) => failed.has(finding.reviewPath)).length;
+      const values: Record<FindingsMeasure, number> = {
+        total: exported.findings.length,
+        settled: exported.findings.length - open.length,
+        unsettled: open.length,
+        sentBack,
+        notes: open.length - sentBack,
+      };
+      return inFolder(recordFolder(exported), values[source.measure]);
     }
     case 'loopExits': {
       const value = exported.loops.filter((loop) => loop.exit === source.exit).length;

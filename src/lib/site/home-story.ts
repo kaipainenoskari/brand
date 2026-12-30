@@ -24,7 +24,7 @@ const chapter = z.strictObject({ heading: line, text: line });
 
 export const homeStorySchema = z.strictObject({
   step: z.string().min(1),
-  opening: z.strictObject({ text: line }),
+  opening: z.strictObject({ me: line, text: line }),
   write: chapter,
   found: chapter.extend({ why: line, proof: line }),
   again: chapter,

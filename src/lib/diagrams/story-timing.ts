@@ -11,14 +11,16 @@ export type ChapterName = 'opening' | 'write' | 'found' | 'again' | 'passed' | '
 
 /** Each chapter's first and last moment, in order. */
 export const CHAPTERS: Readonly<Record<ChapterName, readonly [number, number]>> = {
-  opening: [-1, 0.075],
-  write: [0.115, 0.2],
-  found: [0.235, 0.33],
-  again: [0.365, 0.46],
-  passed: [0.49, 0.6],
-  onward: [0.655, 0.76],
-  whole: [0.9, 2],
+  opening: [-1, 0.094],
+  write: [0.095, 0.214],
+  found: [0.215, 0.346],
+  again: [0.347, 0.489],
+  passed: [0.49, 0.624],
+  onward: [0.625, 0.884],
+  whole: [0.885, 2],
 };
+/** Short, and one chapter starts as the last one ends, so there is always something to read. */
+export const CHAPTER_FADE = 0.012;
 
 /** With reduced motion the story stands still at these moments, one per chapter. */
 export const STILLS: readonly number[] = [0, 0.17, 0.29, 0.42, 0.56, 0.7, 1];

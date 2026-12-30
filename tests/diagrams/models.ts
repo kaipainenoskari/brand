@@ -35,14 +35,14 @@ export function agentModel(count: number, name = (at: number) => `agent ${at}`):
   };
 }
 
-/** A chart of `steps` steps: three straight running series, two phase bands, and an optional marker. */
+/** A chart of `steps` steps: two straight running series, two phase bands, and an optional marker. */
 export function chartModel(steps: number, marker?: number): ChartModel {
   const run = (step: number) => Array.from({ length: steps }, (_, at) => (at + 1) * step);
   const third = Math.max(1, Math.floor(steps / 3));
-  const values = { decisions: run(3), raised: run(2), settled: run(1) };
+  const values = { decisions: run(3), raised: run(2) };
   return {
     steps,
-    series: (['decisions', 'raised', 'settled'] as const).map((name) => ({
+    series: (['decisions', 'raised'] as const).map((name) => ({
       name,
       values: values[name],
       end: { key: `total:${name}`, value: values[name].at(-1) ?? 0 },

@@ -1,6 +1,6 @@
 {
   "formatVersion": 2,
-  "countingRuleVersion": 2,
+  "countingRuleVersion": 3,
   "generatedAt": "2026-12-15T23:30:00.000Z",
   "commit": "0123456789abcdef0123456789abcdef01234567",
   "recordsDigest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
@@ -137,7 +137,7 @@
     { "stepKey": "construction/u1-demo/code-generation#1", "exit": "not-checked-again", "approval": { "kind": "plan", "at": "2026-12-15T09:00:00Z", "href": "tests/fixtures/record/construction/u1-demo/code-generation/code-generation-questions.md" } }
   ],
   "laps": [
-    { "lapRef": "ideation/intent-capture#1/lap-1", "stepKey": "ideation/intent-capture#1", "lap": 1, "verdict": "READY", "findings": 2, "reviewer": "aidlc-product-lead-agent", "cause": "first", "fixSource": null, "at": "2026-12-14T09:00:00Z", "reviewHref": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md" },
+    { "lapRef": "ideation/intent-capture#1/lap-1", "stepKey": "ideation/intent-capture#1", "lap": 1, "verdict": "READY", "findings": 1, "reviewer": "aidlc-product-lead-agent", "cause": "first", "fixSource": null, "at": "2026-12-14T09:00:00Z", "reviewHref": "tests/fixtures/record/ideation/intent-capture/reviews/review-01.md" },
     { "lapRef": "ideation/rough-mockups#1/lap-1", "stepKey": "ideation/rough-mockups#1", "lap": 1, "verdict": "READY", "findings": 0, "reviewer": "aidlc-product-lead-agent", "cause": "first", "fixSource": null, "at": "2026-12-14T10:00:00Z", "reviewHref": "tests/fixtures/record/ideation/rough-mockups/reviews/review-01.md" },
     { "lapRef": "inception/requirements-analysis#1/lap-1", "stepKey": "inception/requirements-analysis#1", "lap": 1, "verdict": "NOT-READY", "findings": 1, "reviewer": "aidlc-product-lead-agent", "cause": "first", "fixSource": null, "at": "2026-12-14T11:00:00Z", "reviewHref": "tests/fixtures/record/inception/requirements-analysis/reviews/review-01.md" },
     { "lapRef": "construction/u1-demo/functional-design#1/lap-1", "stepKey": "construction/u1-demo/functional-design#1", "lap": 1, "verdict": "NOT-READY", "findings": 1, "reviewer": "aidlc-architecture-reviewer-agent", "cause": "first", "fixSource": { "kind": "review", "href": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-02.md" }, "at": "2026-12-15T08:00:00Z", "reviewHref": "tests/fixtures/record/construction/u1-demo/functional-design/reviews/review-01.md" },

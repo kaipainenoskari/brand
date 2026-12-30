@@ -1,5 +1,6 @@
 import { buildRecordUrl } from '../../receipts/link.ts';
 import type { ReviewFinding } from '../../receipts/schema.ts';
+import { FINDINGS_ACCOUNT } from '../copy.ts';
 import { firstSentence } from '../first-sentence.ts';
 import { stepName, unitName } from '../names.ts';
 import { shown } from '../shown.ts';
@@ -49,7 +50,8 @@ export function findingGroups(data: SiteData): FindingGroupView[] {
 export function findingTotals(page: string = RECORD_PAGE): FindingTotalsView {
   return {
     total: shown(page, { kind: 'findings', measure: 'total' }, 'findings'),
-    settled: shown(page, { kind: 'findings', measure: 'settled' }, 'settled'),
-    unsettled: shown(page, { kind: 'findings', measure: 'unsettled' }, 'raised'),
+    settled: shown(page, { kind: 'findings', measure: 'settled' }, FINDINGS_ACCOUNT.settled),
+    sentBack: shown(page, { kind: 'findings', measure: 'sentBack' }, FINDINGS_ACCOUNT.sentBack),
+    notes: shown(page, { kind: 'findings', measure: 'notes' }, FINDINGS_ACCOUNT.notes),
   };
 }

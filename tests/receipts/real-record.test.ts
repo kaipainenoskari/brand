@@ -44,7 +44,7 @@ describe('the committed export', () => {
   it('is a valid, consistent v2 export', async () => {
     const exported = await loadReceiptsExport();
     expect(exported.formatVersion).toBe(2);
-    expect(exported.countingRuleVersion).toBe(2);
+    expect(exported.countingRuleVersion).toBe(3);
   });
 
   it('keeps the v1 rule for stages-done: one file, the state file, counted by Stage Progress boxes', async () => {
