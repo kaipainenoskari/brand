@@ -6,12 +6,19 @@
 export interface Loose {
   width: number;
   d: string;
+  /** The line's whole length. */
+  total: number;
+  /** How much of the line is out when its end hangs `down` pixels from the top. */
+  outAt: (down: number) => number;
 }
 
 type Spot = [number, number];
 
 const LAST_DROP = 90;
+const GLIDE_SECONDS = 0.28;
 const SMOOTHING = 9;
+/** A curl is drawn over this much scrolling above and below it, not all at once. */
+const SPREAD = { narrow: 90, wide: 130 };
 
 /** `tops` are where the curls start, in pixels from the top; `height` is the whole length. */
 export function looseLine(tops: readonly number[], height: number, narrow: boolean): Loose {
@@ -41,7 +48,53 @@ export function looseLine(tops: readonly number[], height: number, narrow: boole
     const t = k / 40;
     spots.push([x() + t * t * tail, y + Math.sin(t * 2.3) * 62]);
   }
-  return { width: narrow ? 36 : 210, d: pathOf(smooth(spots)) };
+  const line = smooth(spots);
+  return {
+    width: narrow ? 36 : 210,
+    d: pathOf(line),
+    ...pace(line, Math.ceil(height), narrow ? SPREAD.narrow : SPREAD.wide),
+  };
+}
+
+/** The length of line above each pixel row, evened out so that a curl takes its time. */
+function pace(line: readonly Spot[], rows: number, spread: number): Pick<Loose, 'total' | 'outAt'> {
+  const above: number[] = [];
+  let total = 0;
+  line.forEach((spot, index) => {
+    const before = line[index - 1] ?? spot;
+    total += Math.hypot(spot[0] - before[0], spot[1] - before[1]);
+    while (above.length < rows && above.length < spot[1]) above.push(total);
+  });
+  while (above.length <= rows) above.push(total);
+  above[0] = 0;
+  const sums = [0];
+  above.forEach((length, row) => sums.push(sums[row]! + length));
+  let most = 0;
+  const even = above.map((_, row) => {
+    const near = Math.min(spread, row, rows - row);
+    most = Math.max(most, (sums[row + near + 1]! - sums[row - near]!) / (2 * near + 1));
+    return most;
+  });
+  return {
+    total,
+    outAt: (down) => even[Math.round(Math.min(rows, Math.max(0, down)))]!,
+  };
+}
+
+/**
+ * Where on the screen the line's end hangs: the middle on a phone, so it is
+ * drawn where the reader looks. Near the foot of the page it sinks to the
+ * bottom, or the last part could never be drawn.
+ */
+export function endOnScreen(screen: number, room: number, narrow: boolean): number {
+  const place = screen * (narrow ? 0.5 : 0.65);
+  return Math.max(place, screen - Math.max(0, room));
+}
+
+/** One frame of the line gliding from `from` to `to` pixels; it lands exactly. */
+export function glide(from: number, to: number, seconds: number): number {
+  const next = to + (from - to) * Math.exp(-seconds / GLIDE_SECONDS);
+  return Math.abs(to - next) < 0.5 ? to : next;
 }
 
 function smooth(spots: Spot[]): Spot[] {

@@ -57,7 +57,7 @@ describe('timelineStepView', () => {
     expect(view.line).toBe('Settled who the site is for.');
     expect(view.fallbackCounts).toEqual([]);
     expect(view.loop.reviewed).toBe(true);
-    expect(view.loop.approval.text).toBe('approved by Oskari (gate)');
+    expect(view.loop.approval.text).toBe('approved by a human (gate)');
     expect(view.findingsId).toBe('findings-ideation-intent-capture-1');
     expect(view.agents.map((agent) => [agent.role, agent.name, agent.runs.value])).toEqual([
       ['lead', 'orchestrator', 1],

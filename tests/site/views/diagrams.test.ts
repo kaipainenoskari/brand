@@ -27,7 +27,7 @@ describe('loopsView', () => {
       'Code Generation',
     ]);
     expect(view?.rings.map((ring) => ring.decision.text)).toEqual([
-      'approved by Oskari (gate)',
+      'approved by a human (gate)',
       REOPENED_LINE,
       WAITING,
       MOVED_ON,

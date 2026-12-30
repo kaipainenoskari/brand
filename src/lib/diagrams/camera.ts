@@ -121,6 +121,22 @@ export function viewAt(
   };
 }
 
+/**
+ * The opening: one straight move in from the whole thread (`back` 1) to `near`
+ * (`back` 0). The middle of the picture travels with the zoom, so nothing
+ * swings across the screen on the way.
+ */
+export function openingView(near: View, whole: View, back: number): View {
+  const distance = Math.exp(mix(Math.log(near.distance), Math.log(whole.distance), back));
+  const travelled = (distance - near.distance) / (whole.distance - near.distance || 1);
+  return {
+    target: mixVec(near.target, whole.target, travelled),
+    direction: unit(mixVec(near.direction, whole.direction, back)),
+    distance,
+    far: mix(near.far, whole.far, back),
+  };
+}
+
 /** The same view, leaning towards the pointer: `x` and `y` between -1 and 1. */
 export function lean(view: View, x: number, y: number): View {
   const amount = mix(0.16, 0.07, view.far);

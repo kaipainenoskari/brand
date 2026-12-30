@@ -153,15 +153,9 @@ export const isNarrow = (screen: Screen): boolean => screen.width <= NARROW_WIDT
 
 /**
  * The camera: `near` is 0 for the whole build and 1 for one loop, `width` is
- * that loop's own width, and `born` runs 0 to 1 while the page opens.
+ * that loop's own width.
  */
-export function sceneView(
-  ring: number,
-  screen: Screen,
-  near: number,
-  width: number,
-  born: number,
-): View {
+export function sceneView(ring: number, screen: Screen, near: number, width: number): View {
   const narrow = isNarrow(screen);
   const room = Math.min(1, (screen.width / screen.height) * (narrow ? 1 : 0.59));
   const whole = ((ring + (narrow ? 6 : 8)) / (0.3153 * room)) * (narrow ? 0.98 : 0.96);
@@ -169,7 +163,7 @@ export function sceneView(
   return {
     target: mixVec([0, 0, 0], [0, 0, ring * (narrow ? 0.3 : 0.42)], near),
     direction: unit(mixVec([0, 0.86, 0.62], [0, narrow ? 0.86 : 0.7, 1], near)),
-    distance: Math.exp(mix(Math.log(whole), Math.log(close), near)) * (1 + (1 - ease(born)) * 0.35),
+    distance: Math.exp(mix(Math.log(whole), Math.log(close), near)),
     far: 1 - near,
   };
 }

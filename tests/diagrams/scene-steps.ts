@@ -6,7 +6,7 @@ export const SCENE_STEPS: readonly SceneStep[] = STEPS.map((step, index) => ({
   ...step,
   line: index === 1 ? 'Wrote the counting rule.' : '',
   writer: index === 2 ? null : 'orchestrator',
-  outcome: step.approved ? 'Oskari approved the result.' : 'Moved on by itself.',
+  outcome: step.approved ? 'A human approved the result.' : 'Moved on by itself.',
   checks: step.checks.map((check, at) => ({
     ...check,
     by: index === 0 ? ('product-lead' as const) : ('architecture-reviewer' as const),

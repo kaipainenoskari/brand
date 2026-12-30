@@ -109,7 +109,7 @@ describe('the real site data', () => {
     const wordsEnd = pad + Math.min(Number(rem) * 16, (Number(share) / 100) * width);
     const screen = { width, height };
     const thread = buildThread(sceneSteps(assembled.data));
-    const view = sceneView(thread.ring, screen, 0, 0, 1);
+    const view = sceneView(thread.ring, screen, 0, 0);
     const matrix = matrixFor(view, screen, sceneShift(screen, 0));
     let nearest = Infinity;
     for (let turn = 0; turn < 90; turn += 1) {

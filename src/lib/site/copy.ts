@@ -27,14 +27,14 @@ export const APPROVALS_LINE = 'Approvals are shown on each step where the record
 // Loop and approval wording (BR4.5).
 export const NOT_REVIEWED = 'not reviewed';
 export const REVIEWED = 'reviewed';
-export const WAITING = "waiting for Oskari's review";
+export const WAITING = 'waiting for human review';
 export const NOT_IN_RECORD = 'approval not in record';
 export const NOT_CHECKED_AGAIN = 'fixed, not checked again';
 export const NOT_PASSED_LAST = 'last check found problems';
 export const NO_FINDINGS = 'No review findings';
 
 export function approvedBy(kind: ApprovalKind): string {
-  return `approved by Oskari (${kind})`;
+  return `approved by a human (${kind})`;
 }
 
 /** BR4.6: the line under the receipt grid and the full record's story. */
@@ -93,7 +93,7 @@ export const LOOP_NUMBER_LABELS = {
   checksFailed: 'checks found problems',
   fixedCheckedAgain: 'findings fixed and checked again',
   fixedNotCheckedAgain: 'findings fixed, not checked again',
-  approved: 'results approved by Oskari',
+  approved: 'results approved by a human',
 } as const;
 /** The words of one pass line: "pass N · reviewer · N findings · ready". */
 export const PASS_WORDS = {
@@ -126,7 +126,7 @@ export const THREAD_PARTS = { planning: 'Planning', release: 'Release' } as cons
 export const SKIP_STORY = 'Skip the story';
 /** What the picture of the thread shows, for readers who cannot see it. */
 export const THREAD_FIGCAPTION =
-  'One thread that curls once for every check in this build, in the order the steps ran. A bigger curl lists more findings. Green checks passed or were followed by one that did, red ones have no later check that passed, and gold marks each result Oskari approved.';
+  'One thread that curls once for every check in this build, in the order the steps ran. A bigger curl lists more findings. Green checks passed or were followed by one that did, red ones have no later check that passed, and gold marks each result a human approved.';
 
 /** The Work page's scene (work scene design); Oskari approved this wording on the design. */
 export const SCENE_TEXT = {
@@ -144,13 +144,13 @@ export const SCENE_TEXT = {
 } as const;
 /** How a step ended, as the scene's panel says it. */
 export const OUTCOMES = {
-  approved: 'Oskari approved the result.',
-  planOnly: 'Oskari approved the plan first. The result moved on by itself.',
+  approved: 'A human approved the result.',
+  planOnly: 'A human approved the plan first. The result moved on by itself.',
   notCheckedAgain: 'Fixed after the last check, and not checked again.',
   noFixRecorded: 'The last check found problems, and no fix is recorded.',
-  movedOnAsSet: 'Moved on by itself. Oskari had set these steps to run without stopping.',
+  movedOnAsSet: 'Moved on by itself. These steps were set to run without stopping.',
   movedOn: 'Moved on by itself.',
-  waiting: 'Waiting for Oskari to look at it.',
+  waiting: 'Waiting for a human to look at it.',
   reopened: 'Approved earlier, then opened again.',
 } as const;
 /** The words the scene's script writes. */
@@ -191,7 +191,7 @@ export const SCENE_WORDS = {
     'architecture-reviewer': 'Architecture reviewer',
     developer: 'Developer',
     record: 'Shared record',
-    oskari: 'Oskari',
+    oskari: 'Human',
   },
 } as const;
 
@@ -209,7 +209,7 @@ export const AGENT_GRAPH_FIGCAPTION =
 export const GENERAL_AGENT_GRAPH_FIGCAPTION =
   'An orchestrator directs a lead agent, a reviewer agent and a developer agent; it writes a shared record that each of them reads.';
 export const GENERAL_LOOP_FIGCAPTION =
-  'One loop: an agent writes, a reviewer agent verifies, a problem found is fixed and verified again, then Oskari reviews and the next loop starts.';
+  'One loop: an agent writes, a reviewer agent verifies, a problem found is fixed and verified again, then a human reviews it and the next loop starts.';
 
 /** The links at the top of the full record. */
 export const RECORD_SECTIONS = [

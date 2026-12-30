@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { matrixFor, project } from '../../src/lib/diagrams/camera.ts';
-import { looseLine } from '../../src/lib/diagrams/loose.ts';
+import { endOnScreen, glide, looseLine } from '../../src/lib/diagrams/loose.ts';
 import {
   ballPoints,
   checkAt,
@@ -19,6 +19,7 @@ import {
   strandPoint,
   turnTo,
 } from '../../src/lib/diagrams/scene.ts';
+import { STILL_SCREEN, stillPicture } from '../../src/lib/diagrams/still.ts';
 import { buildThread } from '../../src/lib/diagrams/thread.ts';
 import { SCENE_STEPS } from './scene-steps.ts';
 
@@ -122,7 +123,7 @@ describe('strands and turning', () => {
         const curl = build.curls.find((one) => one.step === index)!;
         const spot = onRing(build, curl.at, spin);
         expect(spot[2]).toBeGreaterThan(0);
-        const view = sceneView(build.ring, screen, 1, build.spans[index]!.width, 1);
+        const view = sceneView(build.ring, screen, 1, build.spans[index]!.width);
         const [x, y, depth] = project(matrixFor(view, screen, sceneShift(screen, 1)), spot, screen);
         expect(depth).toBeGreaterThan(0);
         expect(x).toBeGreaterThan(0);
@@ -135,9 +136,18 @@ describe('strands and turning', () => {
     expect(onRing(thread, 1e6, 1)).toEqual([0, 0, 0]);
   });
 
-  it('starts further away while the page opens', () => {
-    const at = (born: number) => sceneView(thread.ring, WIDE, 0, 0, born).distance;
-    expect(at(0)).toBeGreaterThan(at(1));
+  it('stands exactly where the still picture stands before the script starts', () => {
+    const matrix = matrixFor(
+      sceneView(thread.ring, STILL_SCREEN, 0, 0),
+      STILL_SCREEN,
+      sceneShift(STILL_SCREEN, 0),
+    );
+    const [x, y] = project(matrix, thread.points[0]!, STILL_SCREEN);
+    const drawn = stillPicture(thread, 'scene')
+      .lines.map((line) => line.d)
+      .join('');
+    expect(drawn).toContain(`${Math.round(x)} ${Math.round(y)}`);
+    expect(stillPicture(thread).lines).not.toEqual(stillPicture(thread, 'scene').lines);
   });
 });
 
@@ -153,7 +163,7 @@ describe('a narrow screen', () => {
 });
 
 describe('curlUnder', () => {
-  const matrix = matrixFor(sceneView(thread.ring, WIDE, 0, 0, 1), WIDE, sceneShift(WIDE, 0));
+  const matrix = matrixFor(sceneView(thread.ring, WIDE, 0, 0), WIDE, sceneShift(WIDE, 0));
 
   it('finds the curl under a place, and none on empty ground', () => {
     const [x, y] = project(matrix, thread.points[thread.curls[3]!.from]!, WIDE);
@@ -184,5 +194,36 @@ describe('the loose thread', () => {
     const back = ys.findIndex((y, at) => at > 0 && y < ys[at - 1]!);
     expect(ys[back]).toBeGreaterThan(150);
     expect(ys[back]).toBeLessThan(320);
+  });
+
+  it.each([true, false])('is drawn evenly down to where its end hangs (narrow: %s)', (narrow) => {
+    const line = looseLine([60, 500, 900], 1400, narrow);
+    const rows = Array.from({ length: 1401 }, (_, row) => line.outAt(row));
+    expect(rows[0]).toBe(0);
+    expect(rows[1400]).toBeCloseTo(line.total);
+    expect(line.outAt(-50)).toBe(0);
+    expect(line.outAt(9999)).toBeCloseTo(line.total);
+    const steps = rows.slice(1).map((length, row) => length - rows[row]!);
+    expect(Math.min(...steps)).toBeGreaterThanOrEqual(0);
+    // A curl never appears all at once.
+    expect(Math.max(...steps.slice(130, 1270))).toBeLessThan(narrow ? 5 : 9);
+  });
+
+  it('hangs in the middle of a phone screen until the page runs out', () => {
+    expect(endOnScreen(800, 5000, true)).toBe(400);
+    expect(endOnScreen(800, 5000, false)).toBe(520);
+    expect(endOnScreen(800, 100, true)).toBe(700);
+    expect(endOnScreen(800, 0, true)).toBe(800);
+    expect(endOnScreen(800, -30, true)).toBe(800);
+  });
+
+  it('glides after a flick and lands exactly', () => {
+    let out = 0;
+    out = glide(out, 1000, 0.016);
+    expect(out).toBeGreaterThan(20);
+    expect(out).toBeLessThan(120);
+    for (let frame = 0; frame < 180; frame += 1) out = glide(out, 1000, 0.016);
+    expect(out).toBe(1000);
+    expect(glide(1000, 0, 0.016)).toBeLessThan(1000);
   });
 });

@@ -26,5 +26,23 @@ export const move = (element: HTMLElement, x: number, y: number) => {
   element.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
 };
 
+const FADE_SECONDS = 0.45;
+
+/**
+ * Lets the canvas come up over the still picture, which goes once it is
+ * covered. An unpainted canvas is black, so it starts out invisible. Call the
+ * answer once a frame, after painting.
+ */
+export function fadeIn(canvas: HTMLElement, section: HTMLElement, calm: boolean) {
+  let seen = 0;
+  canvas.style.opacity = '0';
+  return (dt: number): void => {
+    if (seen === 1) return;
+    seen = calm ? 1 : Math.min(1, seen + dt / FADE_SECONDS);
+    canvas.style.opacity = seen.toFixed(3);
+    if (seen === 1) section.classList.add('drawn');
+  };
+}
+
 /** Gives the page a moment, so that starting up never holds back a tap or a scroll. */
 export const rest = (ms = 0) => new Promise<void>((resolve) => setTimeout(resolve, ms));

@@ -5,6 +5,7 @@ import {
   isPhone,
   lean,
   matrixFor,
+  openingView,
   project,
   shiftFor,
   spun,
@@ -48,6 +49,25 @@ describe('the camera', () => {
   it('holds still outside the story, before 0 and after 1', () => {
     expect(viewAt(stops, thread.ring, DESKTOP, 2)).toEqual(viewAt(stops, thread.ring, DESKTOP, 1));
     expect(viewAt(stops, thread.ring, DESKTOP, -1)).toEqual(viewAt(stops, thread.ring, DESKTOP, 0));
+  });
+
+  it('opens with one straight move from the whole thread to the step', () => {
+    const near = viewAt(stops, thread.ring, DESKTOP, 0);
+    const whole = viewAt(stops, thread.ring, DESKTOP, 1);
+    const views = Array.from({ length: 21 }, (_, at) => openingView(near, whole, 1 - at / 20));
+    expect(views[0]!.distance).toBeCloseTo(whole.distance);
+    expect(views[20]!.distance).toBeCloseTo(near.distance);
+    near.target.forEach((value, axis) => expect(views[20]!.target[axis]).toBeCloseTo(value));
+    // The step's place on the screen never turns back on the way.
+    const shift = shiftFor(DESKTOP, 0);
+    const xs = views.map((view) => project(matrixFor(view, DESKTOP, shift), near.target, DESKTOP));
+    for (const axis of [0, 1]) {
+      const moves = xs.slice(1).map((spot, at) => spot[axis]! - xs[at]![axis]!);
+      const against = moves.filter(
+        (move) => Math.sign(move) !== Math.sign(xs[20]![axis]! - xs[0]![axis]!),
+      );
+      expect(against.every((move) => Math.abs(move) < 6)).toBe(true);
+    }
   });
 
   it('refuses to look at nothing', () => {

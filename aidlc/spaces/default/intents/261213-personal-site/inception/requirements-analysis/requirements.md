@@ -275,3 +275,11 @@ Oskari asked for these changes (messages b9367340 and 29d6a6cd):
 - Education names the master's programme, Software Engineering, and the minor, Machine Learning, Data Science and Artificial Intelligence (message dc43e915). The bachelor's programme is Computer Science (message 5e0c3d73), with a minor in Industrial Engineering and Management (message 567da1ed).
 - The photo has no background. It is a WebP file, because a JPEG cannot be transparent, and the metadata check now covers WebP too.
 - The "Scaling to team" claim links to the experience list on About.
+
+### Note from Deployment Execution, openings, line and wording (2026-12-30)
+
+Oskari asked for these changes (messages 001a9f45 and ebe1633d):
+
+- The line beside the texts on About and Work keeps its end near the middle of a phone screen, and glides after a flick.
+- Home opens with one move in from the whole thread. Work opens with the ring already lit, and the agents grow inside it. Both fade from the still picture to the moving one.
+- The graphs, their captions and the approval lines say "a human" in place of Oskari's name. Review texts quoted from the record keep the name.

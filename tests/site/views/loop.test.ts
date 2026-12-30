@@ -38,10 +38,10 @@ describe('loopRows', () => {
   it('gives each step its BR4.5 approval wording', async () => {
     const rows = loopRows(await fixtureSite());
     expect(rows.map((row) => row.approval.text)).toEqual([
-      'approved by Oskari (gate)',
+      'approved by a human (gate)',
       'approval not in record',
       'approval not in record',
-      "waiting for Oskari's review",
+      'waiting for human review',
       'approval not in record',
       'fixed, not checked again',
     ]);
@@ -64,7 +64,7 @@ describe('approvalView', () => {
     ).toEqual({
       kind: 'approved',
       approvalKind: 'checkpoint',
-      text: 'approved by Oskari (checkpoint)',
+      text: 'approved by a human (checkpoint)',
       href: `https://github.com/kaipainenoskari/brand/blob/${C}/x/y.md`,
     });
   });
@@ -88,7 +88,7 @@ describe('approvalView', () => {
     const loop = { stepKey: 'a#1', exit: 'not-checked-again' as const, approval };
     expect(approvalView(step(false), loop, C, true)).toMatchObject({
       kind: 'approved',
-      text: 'fixed, not checked again · approved by Oskari (gate)',
+      text: 'fixed, not checked again · approved by a human (gate)',
     });
   });
 
@@ -97,7 +97,7 @@ describe('approvalView', () => {
     expect(approvalView(step(false), loop, C, false).text).toBe('last check found problems');
     const approval = { kind: 'gate' as const, at: '2026-12-14T00:00:00Z', href: 'x/y.md' };
     expect(approvalView(step(false), { ...loop, approval }, C, false).text).toBe(
-      'last check found problems · approved by Oskari (gate)',
+      'last check found problems · approved by a human (gate)',
     );
   });
 

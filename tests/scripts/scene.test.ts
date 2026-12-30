@@ -219,7 +219,7 @@ describe('one loop', () => {
     const gold = buttons.map((one) => one.querySelector('.gold') !== null);
     expect(gold).toEqual(SCENE_STEPS.map((step) => step.approved));
     buttons[0]!.click();
-    expect(find('panel').querySelector('.gold')!.textContent).toBe('Oskari approved the result.');
+    expect(find('panel').querySelector('.gold')!.textContent).toBe('A human approved the result.');
   });
 
   it('shows the checks one after the other, and all of them when paused', async () => {

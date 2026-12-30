@@ -26,8 +26,8 @@
 }
 .scene .still svg {
   position: absolute;
-  top: -6%;
-  left: 14.5%;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
 }
@@ -477,12 +477,18 @@
     height: var(--stage);
   }
   .scene .drawing,
-  .scene .agents,
-  .scene .still svg {
+  .scene .agents {
     top: 0;
     bottom: auto;
     left: 0;
     height: var(--picture);
+  }
+  /* The ring stands right of the middle in the still picture: here it is centred and larger. */
+  .scene .still svg {
+    left: calc(50% - var(--picture) * 1.135);
+    width: calc(var(--picture) * 1.76);
+    max-width: none;
+    height: calc(var(--picture) * 1.1);
   }
   .scene .intro,
   .scene .panel {

@@ -30,7 +30,7 @@ passed:
   text: Only small notes were left. Now the work moves on.
 onward:
   heading: Then the next step, and the next.
-  text: Gold marks the places where Oskari looked at the result and approved it.
+  text: Gold marks the places where a human looked at the result and approved it.
 whole:
   text: This is the whole build. Each curl is a real check, and a bigger curl lists more findings.
   open: The red ones have no later check that passed.

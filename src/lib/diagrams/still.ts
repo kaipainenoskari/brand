@@ -1,4 +1,13 @@
-import { cameraStops, matrixFor, project, shiftFor, viewAt, type Screen } from './camera.ts';
+import {
+  cameraStops,
+  matrixFor,
+  project,
+  shiftFor,
+  viewAt,
+  type Screen,
+  type View,
+} from './camera.ts';
+import { sceneShift, sceneView } from './scene.ts';
 import { staysOpen, type Curl, type Thread } from './thread.ts';
 
 /**
@@ -24,12 +33,25 @@ export interface Still {
 }
 
 export const STILL_SCREEN: Screen = { width: 1440, height: 900 };
+/** Whose moving picture this one stands in for: the same camera, so nothing jumps between them. */
+export type StillPlace = 'story' | 'scene';
+
+function cameraOf(place: StillPlace, thread: Thread, screen: Screen): [View, [number, number]] {
+  return place === 'scene'
+    ? [sceneView(thread.ring, screen, 0, 0), sceneShift(screen, 0)]
+    : [viewAt(cameraStops(thread, 0), thread.ring, screen, 1), shiftFor(screen, 1)];
+}
+
 /** One drawn point for every so many of the curl's own. */
 const EVERY = 5;
 
-export function stillPicture(thread: Thread, screen: Screen = STILL_SCREEN): Still {
-  const view = viewAt(cameraStops(thread, 0), thread.ring, screen, 1);
-  const matrix = matrixFor(view, screen, shiftFor(screen, 1));
+export function stillPicture(
+  thread: Thread,
+  where: StillPlace = 'story',
+  screen: Screen = STILL_SCREEN,
+): Still {
+  const [view, shift] = cameraOf(where, thread, screen);
+  const matrix = matrixFor(view, screen, shift);
   const place = (index: number): string => {
     const point = thread.points[index];
     if (point === undefined) return '0 0';

@@ -43,8 +43,8 @@ describe('the fixed sentences', () => {
   });
 
   it('builds the approval and back-link wording exactly', () => {
-    expect(copy.approvedBy('plan')).toBe('approved by Oskari (plan)');
-    expect(copy.approvedBy('checkpoint')).toBe('approved by Oskari (checkpoint)');
+    expect(copy.approvedBy('plan')).toBe('approved by a human (plan)');
+    expect(copy.approvedBy('checkpoint')).toBe('approved by a human (checkpoint)');
     expect(copy.guideBackLink('Loops')).toBe('How this works in general: Loops guide');
   });
 
@@ -56,7 +56,7 @@ describe('the fixed sentences', () => {
 
   it('keeps the approval wording of BR4.5', () => {
     expect(copy.NOT_REVIEWED).toBe('not reviewed');
-    expect(copy.WAITING).toBe("waiting for Oskari's review");
+    expect(copy.WAITING).toBe('waiting for human review');
     // It follows a count that already ends in "steps".
     expect(copy.HONEST_LINE_AFTER_COUNT).toMatch(/^moved on by themselves/);
     expect(copy.NOT_IN_RECORD).toBe('approval not in record');

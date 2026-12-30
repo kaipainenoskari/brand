@@ -24,7 +24,7 @@ import { buildThread, staysOpen } from '../lib/diagrams/thread.ts';
 import { add, ease, mix, mixVec, scale, unitClamp, type Vec } from '../lib/diagrams/vec.ts';
 import type { ScenePayload } from '../lib/site/views/scene.ts';
 import { startPainter } from './loop-gl.ts';
-import { make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
+import { fadeIn, make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
 import { startStrands, type Ink } from './strands.ts';
 
 /**
@@ -43,7 +43,8 @@ const INKS: Readonly<Record<Reach['ink'], Ink>> = {
   bad: [1, 0.478, 0.478],
   gold: GOLD,
 };
-const OPENING_SECONDS = 2.6;
+/** The agents take this long to grow inside the ring; then the replay starts. */
+const OPENING_SECONDS = 2.2;
 const STRAND_PIECES = 44;
 /** A replay time by which every strand of a step is out. */
 const ALL_OUT = 99;
@@ -95,6 +96,8 @@ async function begin(section: HTMLElement): Promise<boolean> {
   section.classList.add('on');
   await rest();
   const canvas = make('canvas', 'drawing', stage);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fade = fadeIn(canvas, section, calm);
   const gone = new AbortController();
   let stop = () => {};
   // The browser can take the graphics away at any time, also while the scene starts.
@@ -119,7 +122,6 @@ async function begin(section: HTMLElement): Promise<boolean> {
   const strands = weaving.create();
   await rest();
 
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const curlsOf = steps.map((_, index) => thread.curls.filter((curl) => curl.step === index));
   const reachOf = steps.map((_, index) => reaches(steps, thread, index));
 
@@ -164,7 +166,6 @@ async function begin(section: HTMLElement): Promise<boolean> {
   let playing = !calm;
   let clock = 0;
   let drift = 0;
-  let light = calm ? end : 0;
   let born = calm ? 1 : 0;
   let near = 0;
   let spin = calm ? frontOf(thread, 0) : 0;
@@ -358,14 +359,13 @@ async function begin(section: HTMLElement): Promise<boolean> {
 
   /** Moves everything one frame on. */
   const advance = (dt: number) => {
-    if (light < end) light = Math.min(end, light + (dt * end) / OPENING_SECONDS);
-    born = Math.min(1, born + dt / 2.2);
+    born = Math.min(1, born + dt / OPENING_SECONDS);
     near = settle(near, chosen >= 0 ? 1 : 0, calm ? 1 : 1 - Math.exp(-dt * 3.4));
     const step = steps[act];
     if (playing) {
       clock += dt;
       drift += dt;
-      if (chosen < 0 && light < end) clock = 0;
+      if (chosen < 0 && born < 1) clock = 0;
       if (chosen < 0 && step !== undefined && clock > stepSeconds(step)) {
         act = (act + 1) % steps.length;
         clock = 0;
@@ -375,7 +375,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
     // The step on show comes round to the front.
     const away = turnTo(spin, frontOf(thread, act) + (chosen >= 0 || isNarrow(screen) ? 0 : 0.5));
     if (chosen >= 0) spin += settle(0, away, calm ? 1 : 1 - Math.exp(-dt * 3.2));
-    else if (playing) spin += away * (1 - Math.exp(-dt * 0.7));
+    else if (playing) spin += away * (1 - Math.exp(-dt * 0.7 * ease(born)));
     spin += push * dt;
     push = Math.abs(push) < 1e-3 ? 0 : push * Math.exp(-dt * 3);
   };
@@ -425,10 +425,10 @@ async function begin(section: HTMLElement): Promise<boolean> {
 
   const draw = (now: number) => {
     request = requestAnimationFrame(draw);
-    const dt = Math.min(0.12, (now - last) / 1000);
+    const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     advance(dt);
-    const time = light < end && chosen < 0 ? -1 : clock;
+    const time = born < 1 && chosen < 0 ? -1 : clock;
     const reach = (reachOf[act] ?? []).filter((one) => grown(time, one.begin) > 0);
     const active = new Set<KnotId>(reach.map((one) => one.from));
     if (active.size > 0) active.add('record');
@@ -438,24 +438,27 @@ async function begin(section: HTMLElement): Promise<boolean> {
     }
     // Nothing moved since the last picture: leave it.
     const warmth = knots.map((one) => one.warm).join();
-    const state = [light, born, near, act, chosen, clock, drift, spin, hover, warmth].join();
-    if (state === painted) return;
+    const state = [born, near, act, chosen, clock, drift, spin, hover, warmth].join();
+    if (state === painted) {
+      fade(dt);
+      return;
+    }
     painted = state;
 
     const zoom = ease(near);
-    const view = sceneView(thread.ring, screen, zoom, thread.spans[act]?.width ?? 0, born);
+    const view = sceneView(thread.ring, screen, zoom, thread.spans[act]?.width ?? 0);
     const steady = matrixFor(view, screen, sceneShift(screen, zoom));
     matrix = spun(steady, spin);
     const curls = curlsOf[act] ?? [];
-    const replaying = light >= end && playing;
+    const replaying = playing ? ease(born) : 0;
     painter.paint({
       matrix,
-      light,
+      light: end,
       distance: view.distance * mix(1, 1.35, zoom),
       hush: {
         from: (curls[0]?.from ?? 0) - 30,
         to: (curls.at(-1)?.to ?? end) + 40,
-        amount: Math.max(zoom * 0.62, replaying ? 0.34 : 0),
+        amount: Math.max(zoom * 0.62, replaying * 0.34),
       },
       chosen: thread.curls[hover] ?? null,
       quiet,
@@ -478,7 +481,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
       // Only the mark waits for its strand; the words can be read from the start.
       element.classList.toggle('ahead', grown(time, begin) === 0);
     }
-    const onShow = light >= end && (chosen >= 0 || !calm) ? act : -1;
+    const onShow = born === 1 && (chosen >= 0 || !calm) ? act : -1;
     if (onShow !== shownStep) {
       buttons[shownStep]?.classList.remove('now');
       buttons[onShow]?.classList.add('now');
@@ -486,7 +489,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
       const step = steps[onShow];
       nowStep.textContent = step === undefined ? '' : `${step.part}: ${step.name}`;
     }
-    section.classList.add('drawn');
+    fade(dt);
   };
 
   const run = (on: boolean) => {

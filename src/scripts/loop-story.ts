@@ -4,6 +4,7 @@ import {
   isPhone,
   lean,
   matrixFor,
+  openingView,
   project,
   shiftFor,
   spun,
@@ -29,7 +30,7 @@ import { buildThread, staysOpen, unpackSteps, type Thread } from '../lib/diagram
 import { ease, mix, unitClamp, type Vec } from '../lib/diagrams/vec.ts';
 import type { ThreadPayload } from '../lib/site/views/thread.ts';
 import { startPainter, type Painter } from './loop-gl.ts';
-import { make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
+import { fadeIn, make, move, pixelRatio, rest, sizeCanvas } from './page.ts';
 
 /**
  * Brings one thread section to life (home loop story design, "What the
@@ -111,6 +112,8 @@ async function begin(section: HTMLElement): Promise<boolean> {
     stop();
     leave(section);
   });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fade = fadeIn(canvas, section, calm);
   sizeCanvas(canvas, stage.clientWidth, stage.clientHeight);
   const starting = startPainter(canvas);
   if (starting === null) return false;
@@ -124,7 +127,6 @@ async function begin(section: HTMLElement): Promise<boolean> {
   await rest();
 
   // The parts only this script needs: the canvas, the words on it, and Pause.
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const labels = make('div', 'labels', stage);
   labels.setAttribute('aria-hidden', 'true');
   stage.append(canvas);
@@ -360,31 +362,33 @@ async function begin(section: HTMLElement): Promise<boolean> {
     last = now;
     advance(dt);
     const back = 1 - ease(unitClamp((intro - 0.12) / 0.88));
-    const seenFrom = intro < 1 ? mix(progress, 1, back) : progress;
     const box = showChapters(dt);
     // Nothing moved since the last picture: leave it.
-    const state = [seenFrom, spin, pointer.x, pointer.y, chosen, ...box].join();
-    if (state === painted) return;
+    const state = [progress, back, spin, pointer.x, pointer.y, chosen, ...box].join();
+    if (state === painted) {
+      fade(dt);
+      return;
+    }
     painted = state;
 
     const free = exploring();
     pause.hidden = !free || calm;
-    const view = viewAt(stops, thread.ring, screen, seenFrom);
+    const here = viewAt(stops, thread.ring, screen, progress);
+    const view = back > 0 ? openingView(here, viewAt(stops, thread.ring, screen, 1), back) : here;
     const leaning = calm ? view : lean(view, pointer.x, pointer.y);
     // The words stay beside the thread all through the opening.
-    const room = intro < 1 ? viewAt(stops, thread.ring, screen, progress).far : view.far;
-    const shift = shiftFor(screen, room);
+    const shift = shiftFor(screen, here.far);
     matrix = spun(matrixFor(leaning, screen, shift), spin);
-    const opening = mix(light[0]?.[1] ?? end, end, ease(unitClamp(back * 1.6 - 0.3)));
     const curl = thread.curls[chosen];
     paint({
       matrix,
-      light: intro < 1 && progress < 0.02 ? opening : lightAt(light, progress),
+      // The whole thread is lit at first; the light runs back to where the story starts.
+      light: mix(lightAt(light, progress), end, back * back),
       distance: view.distance,
       hush: {
         from: held[0].from - 40,
         to: held[2].to + 20,
-        amount: intro < 1 ? 0 : hush(progress),
+        amount: hush(progress) * (1 - back),
       },
       chosen: curl ?? null,
       quiet: box,
@@ -393,7 +397,7 @@ async function begin(section: HTMLElement): Promise<boolean> {
     });
     showLabels();
     showTip();
-    section.classList.add('drawn');
+    fade(dt);
   };
 
   const run = (on: boolean) => {

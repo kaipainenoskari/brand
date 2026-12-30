@@ -75,12 +75,12 @@ lines:
   construction/u7-github-profile/functional-design#1: Designed the profile page and the order it is published in.
   construction/u7-github-profile/nfr-requirements#1: Set the rules that keep the publishing key safe.
   construction/u7-github-profile/nfr-design#1: Chose how a run stops before it can change the wrong thing.
-  construction/u7-github-profile/infrastructure-design#1: Planned one publishing job that only Oskari can start.
+  construction/u7-github-profile/infrastructure-design#1: Planned one publishing job that only a human can start.
   construction/u7-github-profile/code-generation#1: Built the profile page and the job that publishes it.
   construction/u8-linkedin-checklist/functional-design#1: Matched each LinkedIn field to the brand file and its limit.
   construction/u8-linkedin-checklist/nfr-requirements#1: Set rules so an outdated checklist is always noticed.
   construction/u8-linkedin-checklist/nfr-design#1: Chose how the checklist is written without losing the old one.
-  construction/u8-linkedin-checklist/infrastructure-design#1: Kept it on Oskari’s computer, with nothing sent anywhere.
+  construction/u8-linkedin-checklist/infrastructure-design#1: Kept it on one computer, with nothing sent anywhere.
   construction/u8-linkedin-checklist/code-generation#1: Built the checklist to copy into LinkedIn by hand.
   construction/u9-consistency-check/functional-design#1: Designed one last check that the site and profiles agree.
   construction/u9-consistency-check/nfr-requirements#1: Set rules so the check reads everything and changes nothing.

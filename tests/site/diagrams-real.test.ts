@@ -94,7 +94,7 @@ describe('the thread over the real export', () => {
     const market = data.exported.timeline.find((step) => step.stage === 'market-research');
     expect(market && stepApproval(data, market)).toMatchObject({
       kind: 'approved',
-      text: 'approved by Oskari (gate)',
+      text: 'approved by a human (gate)',
     });
   });
 

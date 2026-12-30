@@ -83,7 +83,7 @@ describe('the graph in sentences', () => {
 
 describe('the general loop', () => {
   it('goes round once for the problem and once for the fix, and ends with a person', () => {
-    expect(LOOP_MOMENTS).toEqual(['Write', 'Problem found', 'Fix', 'Passed', 'Oskari approves']);
+    expect(LOOP_MOMENTS).toEqual(['Write', 'Problem found', 'Fix', 'Passed', 'Human approves']);
   });
 
   it('holds no digit anywhere', () => {

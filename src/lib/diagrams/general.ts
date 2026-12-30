@@ -40,4 +40,4 @@ export const GRAPH_SENTENCES: readonly string[] = [
 ];
 
 /** The moments of one loop, in order, as the guide's drawing names them. */
-export const LOOP_MOMENTS = ['Write', 'Problem found', 'Fix', 'Passed', 'Oskari approves'] as const;
+export const LOOP_MOMENTS = ['Write', 'Problem found', 'Fix', 'Passed', 'Human approves'] as const;

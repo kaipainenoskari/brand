@@ -23,7 +23,7 @@ describe('workedStepView', () => {
     expect(view.approval).toEqual({
       kind: 'approved',
       approvalKind: 'gate',
-      text: 'approved by Oskari (gate)',
+      text: 'approved by a human (gate)',
       href: `https://github.com/kaipainenoskari/brand/blob/${C}/tests/fixtures/record/aidlc-state.md`,
     });
     expect(view.showOutcomeNote).toBe(true);
@@ -77,7 +77,7 @@ describe('workedStepView', () => {
       index: { ...data.index, loopByStep: new Map(exported.loops.map((l) => [l.stepKey, l])) },
     };
     expect(workedStepView(changed, loopGuide(data), PAGE)?.approval.text).toBe(
-      'approved by Oskari (plan)',
+      'approved by a human (plan)',
     );
   });
 
